@@ -59,12 +59,13 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
+<li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne clair au bureau. Le bouton « Soir » allume l’ambiance chaude (2700 K).</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
 <div class="dock">
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><button id="cx" aria-label="Fermer">×</button></div>
-<div class="tools"><button id="edit" aria-pressed="false">Modifier</button><button id="rot" hidden disabled>Pivoter 90°</button><button id="rst" hidden>Remettre</button></div>
+<div class="tools"><button id="night" aria-pressed="false">Soir</button><button id="edit" aria-pressed="false">Modifier</button><button id="rot" hidden disabled>Pivoter 90°</button><button id="rst" hidden>Remettre</button></div>
 <nav aria-label="Points de vue">
 <button data-v="ensemble" aria-pressed="true">Vue d'ensemble</button>
 <button data-v="plan" aria-pressed="false">Plan</button>
@@ -286,7 +287,9 @@ const backChannel = lines(128, 256, (g, w, h) => { g.beginPath(); g.moveTo(w / 2
 
 // ---------- materials ----------
 const M = {
-  wall: std('#e9ebee', { roughness: 0.95 }),
+  wall: std('#d6d3cd', { roughness: 0.95 }),
+  ceil: std('#f4f3f0', { roughness: 0.95 }),
+  band: std('#5e6268', { roughness: 0.9 }),
   slab: std('#cdc7bb'),
   floor: std('#ffffff', { map: tex(parquet(), [W / 1.2, L / 1.2]), roughness: 0.55 }),
   velvet: new THREE.MeshPhysicalMaterial({ color: '#151f48', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#5068b8') }),
@@ -315,17 +318,19 @@ function tag(obj, name, note) {
 // ---------- room shell (each wall group hides when the camera is behind it) ----------
 const G = { left: group(), right: group(), far: group(), near: group(), ceil: group() };
 const outside = { left: p => p.x < -W / 2, right: p => p.x > W / 2, far: p => p.z < -L / 2, near: p => p.z > L / 2, ceil: p => p.y > H };
-const wall = (g, w, h, d, x, y, z) => { mesh(box(w, h, d), M.wall, x, y, z, g).castShadow = false; };
+const wall = (g, w, h, d, x, y, z, m = M.wall) => { mesh(box(w, h, d), m, x, y, z, g).castShadow = false; };
 wall(G.far, W + 0.2, H, 0.1, 0, H / 2, -L / 2 - 0.05);
 wall(G.near, W + 0.2, H, 0.1, 0, H / 2, L / 2 + 0.05);
 wall(G.left, 0.1, H, L, -W / 2 - 0.05, H / 2, 0);
 wall(G.right, 0.1, H, L, W / 2 + 0.05, H / 2, 0);
-wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0);
+wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
+mesh(box(W, 1.2, 0.008), M.band, 0, 0.6, -L / 2 + 0.004, G.far).castShadow = false; // anthracite band behind the bed
 mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
 mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene).castShadow = false;
 
 // ---------- lights ----------
-scene.add(new THREE.HemisphereLight('#ffffff', '#b89a74', 0.75));
+const hemi = new THREE.HemisphereLight('#ffffff', '#b89a74', 0.75);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff3e2', 2.1);
 sun.position.set(-3.4, 3.1, 0.7);
 sun.target.position.set(0.5, 0, 0);
@@ -355,7 +360,7 @@ tag(bed, 'Lit 120 × 200', "Contre le mur du fond, tête vers la porte-fenêtre 
 // Desk 120×80 against the right wall, right after the door's swing; the user faces the wall, window behind
 const DD = 0.8, DX = W / 2 - 0.01 - DD / 2, DZ = 0.2;
 const desk = group(scene, DX, 0, DZ, Math.PI / 2);
-mesh(rbox(1.2, 0.035, DD, 0.01), std('#eeebe4', { roughness: 0.6 }), 0, 0.74, 0, desk); // matte warm white: lifts a small room, goes with the grey bed and the black/grey chair
+mesh(rbox(1.2, 0.035, DD, 0.01), std('#ffffff', { map: tex(woodCanvas('#cdb08a')), roughness: 0.55 }), 0, 0.74, 0, desk); // light oak: the wood of the grey-and-wood palette
 for (const sx of [-1, 1]) {
   for (const sz of [-1, 1]) mesh(box(0.04, 0.72, 0.04), M.black, sx * 0.56, 0.36, sz * (DD / 2 - 0.04), desk);
   for (const y of [0.015, 0.705]) mesh(box(0.04, 0.03, DD - 0.04), M.black, sx * 0.56, y, 0, desk);
@@ -421,11 +426,12 @@ for (const s of [-1, 1]) { const f = mesh(new THREE.PlaneGeometry(1.6, 0.05), fr
 tag(rug, 'Tapis 230 × 160', "Votre tapis à médaillon, le long de la porte-fenêtre. Il commence à environ 30 cm du placard et passe environ 55 cm sous le lit. La chaise de bureau roule sur son bord ; il reste de la place dessus pour la prière, le sport ou s'habiller.");
 
 // ---------- window and sheer curtains (left wall) ----------
+const panes = [];
 const win = group(G.left, -W / 2);
 const WZ = 0.36, WH = 2.05, WY = 0.04 + WH / 2; // 116 × 205 French window from the plan, 4 cm above the floor
 const wb = (dz, dy, y, z) => { mesh(box(0.05, dy, dz), M.white, 0.025, y, z, win).castShadow = false; };
 wb(1.16, 0.07, 0.04 + WH - 0.035, WZ); wb(1.16, 0.07, 0.075, WZ); wb(0.07, WH, WY, WZ - 0.545); wb(0.07, WH, WY, WZ + 0.545); wb(0.08, WH - 0.1, WY, WZ);
-for (const dz of [-0.275, 0.275]) { const g = mesh(new THREE.PlaneGeometry(0.46, WH - 0.2), M.glass, 0.006, WY, WZ + dz, win); g.rotation.y = Math.PI / 2; g.castShadow = false; }
+for (const dz of [-0.275, 0.275]) { const g = mesh(new THREE.PlaneGeometry(0.46, WH - 0.2), M.glass, 0.006, WY, WZ + dz, win); g.rotation.y = Math.PI / 2; g.castShadow = false; panes.push(g); }
 mesh(box(0.045, 0.2, 1.3), M.white, 0.022, 0.04 + WH + 0.13, WZ, win).castShadow = false;
 mesh(box(0.03, 0.12, 0.02), M.white, 0.06, 1.0, WZ - 0.06, win);
 // sheer curtain: just wider than the window, and stopping before the bed head
@@ -448,6 +454,38 @@ const crystal = std('#ffffff', { metalness: 0.2, roughness: 0.05, transparent: t
 for (let i = 0; i < 16; i++) { const a = rand() * TAU, rr = rand() * 0.08; mesh(new THREE.OctahedronGeometry(0.022 + rand() * 0.02), crystal, Math.cos(a) * rr, H - 0.4 + rand() * 0.12, Math.sin(a) * rr, pend).castShadow = false; }
 mesh(new THREE.SphereGeometry(0.025, 16, 12), std('#fff1d6', { emissive: '#ffd79a', emissiveIntensity: 2 }), 0, H - 0.35, 0, pend).castShadow = false;
 tag(pend, 'Suspension en cristal', 'Petit lustre à pampilles au plafond.');
+
+// ---------- evening mood (« Soir »): warm 2700 K layers, ceiling light off ----------
+const gradTex = radial => {
+  const c = cv(128, 128), g = c.getContext('2d');
+  const gr = radial ? g.createRadialGradient(64, 64, 0, 64, 64, 64) : g.createLinearGradient(0, 128, 0, 0);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return tex(c);
+};
+const halos = []; // [material, full opacity]
+const halo = (w, h, radial, color, op, x, y, z, ry, parent) => {
+  const m = new THREE.MeshBasicMaterial({ map: gradTex(radial), color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const p = mesh(new THREE.PlaneGeometry(w, h), m, x, y, z, parent); p.rotation.y = ry; p.castShadow = false; p.renderOrder = 3;
+  halos.push([m, op]);
+};
+const lamps = []; // [light, full intensity]
+const lamp = (c, i, x, y, z) => { const l = new THREE.PointLight(c, 0, 0, 2); l.position.set(x, y, z); scene.add(l); lamps.push([l, i]); };
+const warm = std('#000000', { emissive: '#ffb468', emissiveIntensity: 0 });
+mesh(box(W - 0.06, 0.012, 0.012), warm, 0, 1.206, -L / 2 + 0.014, G.far).castShadow = false; // LED strip on top of the band
+halo(W - 0.06, 0.9, false, '#ff9a45', 0.55, 0, 1.65, -L / 2 + 0.012, 0, G.far);
+lamp('#ffb468', 0.9, 0, 1.45, -L / 2 + 0.55);
+const sc = group(G.left, -W / 2, 1.3, -L / 2 + 0.6); // reading sconce at the bed head
+mesh(box(0.02, 0.1, 0.06), M.black, 0.01, 0, 0, sc);
+mesh(box(0.1, 0.015, 0.015), M.black, 0.06, 0, 0, sc);
+mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.1, 20, 1, true), warm, 0.12, 0.02, 0, sc).material.side = THREE.DoubleSide;
+halo(0.9, 0.9, true, '#ffa850', 0.5, 0.004, 0.05, 0, Math.PI / 2, sc);
+lamp('#ffb468', 0.5, -W / 2 + 0.2, 1.3, -L / 2 + 0.6);
+halo(1.3, 0.85, true, '#7fa8ff', 0.28, W / 2 - 0.004, MY, DZ, -Math.PI / 2, G.right); // bias light behind the monitor
+lamp('#9fbcff', 0.25, W / 2 - 0.12, MY, DZ);
+let night = false, nk = 0;
+const mix = (a, b) => a + (b - a) * nk;
+$('night').addEventListener('click', () => { night = !night; $('night').setAttribute('aria-pressed', night); });
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
@@ -646,6 +684,13 @@ renderer.setAnimationLoop(now => {
     if (k === 1) tw = null;
   }
   controls.update();
+  nk += ((night ? 1 : 0) - nk) * 0.08;
+  hemi.intensity = mix(0.75, 0.1); sun.intensity = mix(2.1, 0.05); bulb.intensity = mix(2.5, 0);
+  scene.environmentIntensity = mix(0.45, 0.08);
+  warm.emissiveIntensity = nk * 2.5;
+  for (const [l, i] of lamps) l.intensity = nk * i;
+  for (const [m, o] of halos) m.opacity = nk * o;
+  for (const g of panes) g.material.emissiveIntensity = mix(0.35, 0.03);
   for (const k in G) G[k].visible = !outside[k](camera.position);
   renderer.render(scene, camera);
   if (!document.body.dataset.ready) { document.body.dataset.ready = 1; $('load').remove(); }
