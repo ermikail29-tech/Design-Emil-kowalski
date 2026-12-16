@@ -30,9 +30,11 @@ header p{margin:0;color:var(--mut);font-size:15px}
 header small{display:block;margin-top:6px;color:var(--mut);font-size:13px}
 @media(max-width:600px){header p{font-size:14px}}
 .dock{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px clamp(16px,3vw,32px) max(16px,env(safe-area-inset-bottom));pointer-events:none}
-nav{display:flex;flex-wrap:wrap;gap:8px}
+nav,.tools{display:flex;flex-wrap:wrap;gap:8px}
 button{font:600 15px/1 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;pointer-events:auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .15s ease,color .15s ease,transform .12s ease-out}
 button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+nav[hidden]{display:none}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #card{position:relative;width:min(360px,100%);padding:14px 52px 14px 16px;background:var(--pane);border:1px solid var(--line);border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto;animation:in .2s ease-out}
@@ -50,7 +52,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <div id="scene" role="img" aria-label="Maquette 3D de la chambre réaménagée : lit gris 120 × 200 tête contre le mur de droite et tourné vers la porte-fenêtre, bureau avec PC contre le mur du fond, chaise de bureau, tapis dans le coin libre et placard en chêne encastré près de la porte."><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1>
-<p>La même pièce, réaménagée avec un lit, un bureau et un PC. Glissez pour tourner, pincez ou faites défiler pour zoomer, touchez un meuble pour savoir pourquoi il est là.</p>
+<p>La même pièce, réaménagée avec un lit, un bureau et un PC. Glissez pour tourner, pincez ou faites défiler pour zoomer, touchez un meuble pour savoir pourquoi il est là. « Modifier » vous laisse déplacer et pivoter les meubles, sans détection de collision.</p>
 <details><summary>Pourquoi ce placement</summary><ul>
 <li>Lit tête contre le mur de droite, tourné vers la porte-fenêtre : au réveil, vous avez le jour en face.</li>
 <li>Bureau à l'horizontale contre le mur du fond, dans le coin de droite : la fenêtre éclaire par la gauche, sans reflet dans l'écran.</li>
@@ -61,6 +63,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </header>
 <div class="dock">
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><button id="cx" aria-label="Fermer">×</button></div>
+<div class="tools"><button id="edit" aria-pressed="false">Modifier</button><button id="rot" hidden disabled>Pivoter 90°</button><button id="rst" hidden>Remettre</button></div>
 <nav aria-label="Points de vue">
 <button data-v="ensemble" aria-pressed="true">Vue d'ensemble</button>
 <button data-v="plan" aria-pressed="false">Plan</button>
@@ -425,7 +428,7 @@ mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, 0.27, desk);
 tag(desk, 'Bureau 120 × 60', "À l'horizontale contre le mur du fond, dans le coin de droite. La porte-fenêtre est sur votre gauche : la lumière du jour arrive par le côté, sans reflet dans l'écran, et la main droite ne fait pas d'ombre.");
 
 // PC: monitor, keyboard, mouse on the desk, tower on the floor against the wall
-const pc = group(scene, DX, 0, DZ, Math.PI);
+const pc = group(desk);
 mesh(rbox(0.9, 0.004, 0.36, 0.002), std('#1b1f2a', { roughness: 1 }), 0, 0.759, -0.1, pc);
 mesh(rbox(0.25, 0.012, 0.18, 0.006), M.black, 0, 0.763, 0.15, pc);
 mesh(box(0.04, 0.3, 0.03), M.black, 0, 0.9, 0.17, pc);
@@ -453,7 +456,7 @@ for (const sx of [-1, 1]) { mesh(box(0.03, 0.2, 0.03), M.black, sx * 0.27, 0.6, 
 tag(chair, 'Chaise de bureau', "Près d'1,4 m entre le bureau et le lit : on recule et on se lève librement.");
 
 // White wireless headset, standing on the desk
-const hs = group(scene, DX + 0.48, 0.835, DZ - 0.1, Math.PI);
+const hs = group(desk, -0.48, 0.835, 0.1);
 mesh(new THREE.TorusGeometry(0.085, 0.016, 10, 32, Math.PI), M.white, 0, 0, 0, hs);
 for (const s of [-1, 1]) {
   mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.035, 24), M.white, s * 0.085, -0.02, 0, hs).rotation.z = Math.PI / 2;
@@ -577,12 +580,14 @@ function glow(o) {
   }
 }
 function setHover(o) { if (o === hovered) return; const prev = hovered; hovered = o; glow(prev); glow(o); }
-function select(o) {
+function select(o, stay) {
   const prev = selected; selected = o; glow(prev); glow(o);
   $('card').hidden = !o;
+  $('rot').disabled = !movableOf(o);
   if (!o) return;
   $('cname').textContent = o.userData.label.name;
-  $('cnote').textContent = o.userData.label.note;
+  $('cnote').textContent = stay ? '' : o.userData.label.note; // while editing, keep the card small so it doesn't hide the room
+  if (stay) return;
   const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3());
   const dir = camera.position.clone().sub(controls.target).normalize();
   press(null);
@@ -593,12 +598,17 @@ $('cx').addEventListener('click', () => select(null));
 
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), el = renderer.domElement, tip = $('tip');
 const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
-function pick(e) {
+function aim(e) {
   const r = el.getBoundingClientRect();
   ndc.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
   ray.setFromCamera(ndc, camera);
+}
+let grab = 0;
+function pick(e) {
+  aim(e);
   for (const h of ray.intersectObjects(scene.children, true)) {
     if (!shown(h.object)) continue;
+    grab = h.point.y;
     for (let o = h.object; o; o = o.parent) if (o.userData.label) return o;
     return null;
   }
@@ -610,7 +620,7 @@ el.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse' || e.buttons) return;
   const o = pick(e);
   setHover(o);
-  el.style.cursor = o ? 'pointer' : 'grab';
+  el.style.cursor = o ? (editing && movableOf(o) ? 'move' : 'pointer') : 'grab';
   tip.textContent = o ? o.userData.label.name : '';
   tip.style.opacity = o ? 1 : 0;
   tip.style.left = e.clientX + 'px';
@@ -621,6 +631,61 @@ el.addEventListener('pointerup', e => {
   if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) select(pick(e));
   down = null;
 });
+
+// ---------- edit mode: drag on the floor, rotate 90°, reset ----------
+const movables = [bed, desk, chair, rug];
+movables.forEach(o => { o.userData.home = [o.position.clone(), o.rotation.y]; });
+function movableOf(o) { for (; o; o = o.parent) if (o.userData.home) return o; return null; }
+function fit(o) { // shortcut: keeps each piece inside the walls only; no collision between pieces, wardrobe or door swing
+  const b = new THREE.Box3().setFromObject(o);
+  o.position.x += Math.max(-W / 2 - b.min.x, 0) - Math.max(b.max.x - W / 2, 0);
+  o.position.z += Math.max(-L / 2 - b.min.z, 0) - Math.max(b.max.z - L / 2, 0);
+}
+let editing = false, drag = null;
+const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0)), at = new THREE.Vector3();
+const onFloor = e => { aim(e); return ray.ray.intersectPlane(floor, at); };
+el.addEventListener('pointerdown', e => {
+  if (!editing) return;
+  const o = movableOf(pick(e));
+  if (!o) return;
+  floor.constant = -grab; // drag in the horizontal plane through the grabbed point, so the piece follows the finger
+  const p = onFloor(e);
+  if (!p) return;
+  e.stopImmediatePropagation(); // keeps OrbitControls from rotating the camera
+  controls.enabled = false;
+  el.setPointerCapture(e.pointerId);
+  drag = { o, dx: o.position.x - p.x, dz: o.position.z - p.z, x: e.clientX, y: e.clientY, moved: false };
+  select(o, true);
+}, true);
+el.addEventListener('pointermove', e => {
+  if (!drag) return;
+  drag.moved ||= Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6;
+  const p = drag.moved && onFloor(e);
+  if (!p) return;
+  drag.o.position.x = Math.round((p.x + drag.dx) / 0.05) * 0.05;
+  drag.o.position.z = Math.round((p.z + drag.dz) / 0.05) * 0.05;
+  fit(drag.o);
+});
+const drop = () => { drag = null; controls.enabled = true; };
+el.addEventListener('pointerup', drop);
+el.addEventListener('pointercancel', drop);
+$('edit').addEventListener('click', () => {
+  editing = !editing;
+  $('edit').setAttribute('aria-pressed', editing);
+  $('rot').hidden = $('rst').hidden = !editing;
+  document.querySelector('nav').hidden = editing; // frees the screen on phones; the plan view is what you edit in
+  select(null);
+  if (!editing) return;
+  shrink(); press('plan'); fly(...view('plan'));
+  $('cname').textContent = 'Glissez un meuble pour le déplacer';
+  $('cnote').textContent = '';
+  $('card').hidden = false;
+});
+$('rot').addEventListener('click', () => {
+  const o = movableOf(selected);
+  if (o) { o.rotation.y += Math.PI / 2; fit(o); }
+});
+$('rst').addEventListener('click', () => movables.forEach(o => { o.position.copy(o.userData.home[0]); o.rotation.y = o.userData.home[1]; }));
 
 new ResizeObserver(() => {
   const w = host.clientWidth, h = host.clientHeight;
