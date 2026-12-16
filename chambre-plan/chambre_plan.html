@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan de chambre 2,45 × 3,46 m — options A et B</title>
+<meta name="claude:search" content="Interactive 2D floor plan to scale of a small bedroom (245 × 346 cm): two layouts (A and B) with a bed 120×200, a free desk, a 27-inch monitor on a wall arm, a PlayStation shelf, a night mode showing lamp and LED glows, and a grey-and-wood moodboard with a budget summary.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f1efea;--card:#fbfaf7;--ink:#1f2226;--mut:#5d6168;--line:#e0ddd5}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.plan{padding:6px;overflow-x:auto;transition:background .25s,border-color .25s}
+.plan.night{--card:#12151a;background:#12151a;border-color:#12151a}
+svg{display:block;width:100%;min-width:540px;height:auto;max-height:88vh}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;border:1px solid #cfcbc1;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid #3b6fd4;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+label.chk{display:inline-flex;align-items:center;gap:6px;padding:8px 4px;color:var(--mut)}
+.side>.card+.card{margin-top:14px}
+ol.leg{margin:0;padding:0;list-style:none}
+ol.leg li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13.5px}
+ol.leg li:first-child{border-top:0}
+ol.leg b.n{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px}
+ol.leg span{color:var(--mut);display:block}
+ul.chk{margin:0;padding:0;list-style:none;font-size:13.5px}
+ul.chk li{padding:4px 0 4px 22px;position:relative}
+ul.chk li::before{position:absolute;left:0;content:"✓";color:#2f7d4f;font-weight:700}
+ul.chk li.w::before{content:"!";color:#b4483a}
+ul.chk.plain li::before{content:none}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#e5efe8;color:#2f6b45;margin-left:6px;vertical-align:middle}
+.mood{margin-top:22px}
+.sw{display:flex;gap:0;height:140px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw>div{display:flex;flex-direction:column}
+.sw i{flex:1;display:block}
+.cap{display:grid;grid-template-columns:6fr 3fr 1fr;gap:0;font-size:12.5px;color:var(--mut);margin-top:6px}
+.cap p{margin:0;padding-right:8px}
+.cap b{color:var(--ink);display:block;font-size:13.5px}
+@media(max-width:700px){.cap{grid-template-columns:1fr;gap:8px}.sw{height:110px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.rows{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13.5px}
+.rows span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.rows .t{font-weight:700;border-top:1px solid var(--line);padding-top:4px}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+/* plan */
+svg text{font:600 6px system-ui,sans-serif;fill:#1f2226}
+svg .lbl{paint-order:stroke;stroke:#fbfaf7;stroke-width:1.4px;stroke-linejoin:round}
+svg .dim line,svg .dim path{stroke:#6a6e75;stroke-width:.6;fill:none}
+svg .dim text{fill:#6a6e75;font-size:6px}
+svg .mk circle{fill:#1f2226;stroke:#fff;stroke-width:1}
+svg .mk text{fill:#fff;font-size:6px;text-anchor:middle}
+svg.night .dim text{fill:#e8e3d6}
+svg.night .lbl{fill:#e8e3d6;stroke:#12151a}
+svg.night .dim line,svg.night .dim path{stroke:#9a9ea6}
+svg.night text.nl{fill:#e8e3d6}
+.dark{opacity:0;transition:opacity .4s;pointer-events:none}
+svg.night .dark{opacity:.74}
+.glows{opacity:0;transition:opacity .4s;pointer-events:none}
+svg.night .glows{opacity:1}
+svg[data-opt=A] .B,svg[data-opt=B] .A{display:none}
+svg.nocirc .circ{display:none}
+.circ{fill:rgba(60,150,95,.13);stroke:#3c8a58;stroke-width:.7;stroke-dasharray:3 2}
+</style>
+</head>
+<body>
+<main>
+<h1>Plan de la chambre, à l'échelle</h1>
+<p class="sub">245 × 346 cm, hauteur 2,55 m. Nord = mur de la porte et du placard (en haut), est = mur de la fenêtre (à droite).</p>
+
+<div class="bar" role="group" aria-label="Choix de l'agencement">
+  <button id="bA" aria-pressed="true">Option A · Optimisée</button>
+  <button id="bB" aria-pressed="false">Option B · Audacieuse</button>
+  <button id="night" aria-pressed="false">Mode nuit / éclairage</button>
+  <label class="chk"><input id="circ" type="checkbox" checked> Zones de circulation</label>
+</div>
+
+<div class="grid">
+<div class="card plan" id="planCard">
+<svg id="plan" data-opt="A" viewBox="-34 -32 313 424" role="img" aria-label="Plan à l'échelle de la chambre de 245 par 346 centimètres avec lit, bureau, chaise, tapis, étagère PlayStation et écran sur bras mural">
+<defs>
+  <pattern id="parq" width="48" height="16" patternUnits="userSpaceOnUse">
+    <rect width="48" height="16" fill="#ead0a2"/>
+    <path d="M0 0H48M0 8H48M24 0V8M0 8V16M48 8V16" stroke="#d4b07a" stroke-width=".5" fill="none"/>
+  </pattern>
+  <radialGradient id="gW"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".95"/><stop offset="1" stop-color="#ffb255" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gD"><stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gS"><stop offset="0" stop-color="#9fc4ff" stop-opacity=".85"/><stop offset="1" stop-color="#7aa7ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gL" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffc77d" stop-opacity=".95"/><stop offset="1" stop-color="#ffc77d" stop-opacity="0"/></linearGradient>
+</defs>
+
+<!-- sol + murs -->
+<rect x="0" y="0" width="245" height="346" fill="url(#parq)"/>
+<path d="M-6 -6H251V352H-6Z M0 0V346H245V0Z" fill="#35383d" fill-rule="evenodd"/>
+<!-- porte 81, 3 cm du mur ouest ; sens d'ouverture supposé -->
+<rect x="3" y="-6" width="81" height="6.2" style="fill:var(--card)"/>
+<path d="M3 0H84A81 81 0 0 1 3 81Z" fill="rgba(138,122,98,.1)"/>
+<path d="M84 0A81 81 0 0 1 3 81" fill="none" stroke="#8a7a62" stroke-width=".8" stroke-dasharray="3 2"/>
+<line x1="3" y1="0" x2="3" y2="81" stroke="#8a7a62" stroke-width="2.4"/>
+<!-- fenêtre 116, mur est -->
+<rect x="245" y="79" width="6.2" height="116" style="fill:var(--card)"/>
+<path d="M247 79V195M249.5 79V195M245 137H251" stroke="#6fa0c4" stroke-width=".8" fill="none"/>
+<!-- placard et son dégagement -->
+<rect x="117" y="18" width="128" height="64" fill="rgba(190,70,50,.07)" stroke="#b4483a" stroke-width=".7" stroke-dasharray="3 2"/>
+<rect x="117" y="0" width="128" height="18" fill="#c9a574" stroke="#6e5430" stroke-width=".8"/>
+<path d="M181 0V18" stroke="#6e5430" stroke-width=".6"/>
+<rect x="97" y="0" width="6" height="2.6" fill="#fff" stroke="#777" stroke-width=".4"/>
+
+<!-- tapis 230 x 160 (à toi) -->
+<rect x="84" y="48" width="160" height="230" rx="3" fill="#efe7d6" stroke="#cdbf9e" stroke-width=".8"/>
+<ellipse cx="164" cy="163" rx="52" ry="70" fill="none" stroke="#cdbf9e" stroke-width=".8"/>
+<ellipse cx="164" cy="163" rx="30" ry="40" fill="none" stroke="#cdbf9e" stroke-width=".8"/>
+
+<!-- bureau 120 x 80 (mur ouest) -->
+<rect x="1" y="93" width="80" height="120" fill="#d3b88f" stroke="#7b6240" stroke-width=".8"/>
+<g fill="#1c1d20"><rect x="2" y="94" width="3.2" height="3.2"/><rect x="77" y="94" width="3.2" height="3.2"/><rect x="2" y="208.8" width="3.2" height="3.2"/><rect x="77" y="208.8" width="3.2" height="3.2"/></g>
+<rect x="30" y="139" width="24" height="32" rx="1.5" fill="#3a3d43"/>
+<rect x="31.5" y="140.5" width="21" height="14" fill="#5b6068"/>
+<rect x="0" y="104" width="22" height="98" fill="none" stroke="#7b6240" stroke-width=".7" stroke-dasharray="2 1.5"/>
+<rect x="0" y="138" width="2.6" height="30" fill="#3a2a22"/>
+<rect x="125" y="343.4" width="34" height="2.6" fill="#3a2a22"/>
+<!-- chaise ergonomique -->
+<rect x="98" y="127" width="24" height="5" rx="2" fill="#17181b"/><rect x="98" y="174" width="24" height="5" rx="2" fill="#17181b"/>
+<circle cx="110" cy="153" r="25" fill="#2b2d31"/><circle cx="110" cy="153" r="19" fill="#3d4046"/>
+<rect x="131" y="133" width="9" height="40" rx="4" fill="#17181b"/><rect x="141" y="144" width="4" height="18" rx="2" fill="#17181b"/>
+<!-- rideau + voile -->
+<rect x="241.5" y="62" width="3.6" height="150" fill="#a9adb4" stroke="#8d9097" stroke-width=".3"/>
+
+<!-- ===== Option A : lit tête à l'est, jeu au pied du lit (mur ouest) ===== -->
+<g class="A">
+  <rect x="38" y="226" width="200" height="120" rx="4" fill="#6f737a" stroke="#4b4e54" stroke-width=".8"/>
+  <rect x="38" y="229" width="166" height="114" rx="3" fill="#b9bcc2"/>
+  <rect x="206" y="232" width="28" height="50" rx="6" fill="#ece9e2" stroke="#b9b5ab" stroke-width=".5"/>
+  <rect x="206" y="290" width="28" height="50" rx="6" fill="#ece9e2" stroke="#b9b5ab" stroke-width=".5"/>
+  <rect x="238" y="226" width="7" height="120" fill="#3f4146"/>
+  <rect x="0" y="245" width="28" height="80" fill="#d3b88f" stroke="#7b6240" stroke-width=".8"/>
+  <rect x="1.5" y="261" width="25" height="39" rx="2" fill="#f4f4f1" stroke="#9a9a96" stroke-width=".4"/>
+  <rect x="12.5" y="261" width="3" height="39" fill="#1a1b1e"/>
+  <path d="M24 248.6A42 42 0 0 1 24 321.4" fill="none" stroke="#3b6fd4" stroke-width=".7" stroke-dasharray="2.5 2"/>
+  <rect x="0" y="281" width="3" height="8" fill="#222"/>
+  <path d="M3 285H44" stroke="#222" stroke-width="2.2"/><circle cx="24" cy="285" r="2.2" fill="#444"/>
+  <rect x="44" y="254.5" width="5" height="61" fill="#17181b"/><rect x="48.4" y="256" width="1.2" height="58" fill="#7fb0ff"/>
+  <path class="vw" d="M200 285H52" stroke="#3b6fd4" stroke-width=".6" stroke-dasharray="2 2" fill="none"/>
+  <g class="circ"><rect x="38" y="166" width="200" height="60"/><rect x="81" y="123" width="60" height="60"/></g>
+</g>
+
+<!-- ===== Option B : lit tête à l'ouest, jeu sur le mur de la fenêtre ===== -->
+<g class="B">
+  <rect x="7" y="226" width="200" height="120" rx="4" fill="#6f737a" stroke="#4b4e54" stroke-width=".8"/>
+  <rect x="41" y="229" width="163" height="114" rx="3" fill="#b9bcc2"/>
+  <rect x="10" y="232" width="28" height="50" rx="6" fill="#ece9e2" stroke="#b9b5ab" stroke-width=".5"/>
+  <rect x="10" y="290" width="28" height="50" rx="6" fill="#ece9e2" stroke="#b9b5ab" stroke-width=".5"/>
+  <rect x="0" y="226" width="7" height="120" fill="#3f4146"/>
+  <rect x="217" y="245" width="28" height="80" fill="#d3b88f" stroke="#7b6240" stroke-width=".8"/>
+  <rect x="218.5" y="261" width="25" height="39" rx="2" fill="#f4f4f1" stroke="#9a9a96" stroke-width=".4"/>
+  <rect x="229.5" y="261" width="3" height="39" fill="#1a1b1e"/>
+  <path d="M221 321.4A42 42 0 0 1 221 248.6" fill="none" stroke="#3b6fd4" stroke-width=".7" stroke-dasharray="2.5 2"/>
+  <rect x="242" y="281" width="3" height="8" fill="#222"/>
+  <path d="M242 285H201" stroke="#222" stroke-width="2.2"/><circle cx="221" cy="285" r="2.2" fill="#444"/>
+  <rect x="196" y="254.5" width="5" height="61" fill="#17181b"/><rect x="195.4" y="256" width="1.2" height="58" fill="#7fb0ff"/>
+  <path d="M44 285H192" stroke="#3b6fd4" stroke-width=".6" stroke-dasharray="2 2" fill="none"/>
+  <g class="circ"><rect x="7" y="166" width="200" height="60"/><rect x="81" y="123" width="60" height="60"/></g>
+</g>
+
+<!-- prises à prévoir (positions réelles inconnues) -->
+<g fill="#fff4c2" stroke="#c79b00" stroke-width=".7" stroke-dasharray="1.5 1">
+  <circle cx="-3" cy="153" r="2.8"/>
+  <g class="A"><circle cx="-3" cy="300" r="2.8"/><circle cx="248" cy="236" r="2.8"/></g>
+  <g class="B"><circle cx="248" cy="300" r="2.8"/><circle cx="-3" cy="240" r="2.8"/></g>
+</g>
+
+<!-- nuit -->
+<rect class="dark" x="-6" y="-6" width="257" height="358" fill="#0a0c10"/>
+<g class="glows">
+  <circle cx="10" cy="203" r="46" fill="url(#gD)"/>
+  <g class="A">
+    <rect x="38" y="318" width="200" height="28" fill="url(#gL)"/>
+    <circle cx="236" cy="236" r="36" fill="url(#gW)"/>
+    <circle cx="14" cy="285" r="34" fill="url(#gW)" opacity=".7"/>
+    <circle cx="68" cy="285" r="52" fill="url(#gS)"/>
+  </g>
+  <g class="B">
+    <rect x="7" y="318" width="200" height="28" fill="url(#gL)"/>
+    <circle cx="10" cy="240" r="36" fill="url(#gW)"/>
+    <circle cx="231" cy="285" r="34" fill="url(#gW)" opacity=".7"/>
+    <circle cx="178" cy="285" r="52" fill="url(#gS)"/>
+  </g>
+</g>
+
+<!-- étiquettes -->
+<g>
+  <text class="lbl" x="164" y="104" text-anchor="middle">Tapis 230 × 160</text>
+  <text class="lbl" transform="translate(44 153) rotate(-90)" text-anchor="middle" style="font-size:7px">Bureau 120 × 80</text>
+  <text class="lbl" x="181" y="12" text-anchor="middle" style="font-size:5.5px">Placard 128 × 18</text>
+  <text class="lbl" x="181" y="52" text-anchor="middle" style="font-size:5.5px">64 cm libres : ouverture du placard</text>
+  <text class="lbl" x="44" y="-9" text-anchor="middle">Porte 81</text>
+  <g class="A">
+    <text class="lbl" x="150" y="289" text-anchor="middle" style="font-size:8px">Lit 120 × 200</text>
+    <text class="nl" x="150" y="206" text-anchor="middle" style="font-size:5.5px;fill:#2f6b45">passage 60 cm</text>
+    <text class="lbl" x="54" y="282" style="font-size:5px;font-weight:500">≈ 1,7 m</text>
+  </g>
+  <g class="B">
+    <text class="lbl" x="92" y="289" text-anchor="middle" style="font-size:8px">Lit 120 × 200</text>
+    <text class="nl" x="110" y="206" text-anchor="middle" style="font-size:5.5px;fill:#2f6b45">passage 60 cm</text>
+    <text class="lbl" x="150" y="282" style="font-size:5px;font-weight:500">≈ 1,7 m</text>
+  </g>
+</g>
+
+<!-- repères numérotés -->
+<g class="mk">
+  <g class="A"><circle cx="60" cy="238" r="5"/><text x="60" y="240">1</text>
+    <circle cx="14" cy="238" r="5"/><text x="14" y="240">5</text>
+    <circle cx="47" cy="324" r="5"/><text x="47" y="326">6</text></g>
+  <g class="B"><circle cx="60" cy="238" r="5"/><text x="60" y="240">1</text>
+    <circle cx="231" cy="238" r="5"/><text x="231" y="240">5</text>
+    <circle cx="198" cy="324" r="5"/><text x="198" y="326">6</text></g>
+  <circle cx="68" cy="102" r="5"/><text x="68" y="104">2</text>
+  <circle cx="110" cy="153" r="5"/><text x="110" y="155">3</text>
+  <circle cx="228" cy="62" r="5"/><text x="228" y="64">4</text>
+  <circle cx="11" cy="110" r="5"/><text x="11" y="112">7</text>
+  <circle cx="233" cy="205" r="5"/><text x="233" y="207">8</text>
+  <circle cx="125" cy="9" r="5"/><text x="125" y="11">9</text>
+</g>
+
+<!-- cotes -->
+<g class="dim">
+  <path d="M0 -22H245M0 -25V-19M245 -25V-19"/><text x="122" y="-25" text-anchor="middle">245</text>
+  <path d="M-22 0V346M-25 0H-19M-25 346H-19"/><text transform="translate(-26 173) rotate(-90)" text-anchor="middle">346</text>
+  <path d="M117 -14H245M117 -17V-11M245 -17V-11"/><text x="181" y="-16" text-anchor="middle">128</text>
+  <path d="M3 -14H84M3 -17V-11M84 -17V-11"/>
+  <path d="M262 79V195M259 79H265M259 195H265"/><text transform="translate(272 137) rotate(-90)" text-anchor="middle">fenêtre 116</text>
+  <path d="M262 226V346M259 226H265M259 346H265"/><text transform="translate(272 286) rotate(-90)" text-anchor="middle">120</text>
+  <g class="A"><path d="M38 362H238M38 359V365M238 359V365"/><text x="138" y="371" text-anchor="middle">200</text></g>
+  <g class="B"><path d="M7 362H207M7 359V365M207 359V365"/><text x="107" y="371" text-anchor="middle">200</text></g>
+</g>
+</svg>
+</div>
+
+<div class="side">
+  <div class="card">
+    <h2 id="optName">Option A</h2>
+    <ol class="leg" id="leg"></ol>
+  </div>
+  <div class="card">
+    <h2>Vérifications</h2>
+    <ul class="chk" id="chk"></ul>
+  </div>
+  <div class="card">
+    <h2>Lumière (mode nuit)</h2>
+    <ul class="chk plain" style="font-size:13px">
+      <li style="padding-left:0">● 2700 K, ambiance : LED sur le mur sud, applique, sous l'étagère PS5</li>
+      <li style="padding-left:0">● 4000 K, travail : lampe de bureau à gauche (côté sud)</li>
+      <li style="padding-left:0">● Écran + bandeau 6500 K ; plafonnier éteint</li>
+    </ul>
+    <p class="note">Radiateur, prises et plafonnier ne sont pas relevés : je n'en ai dessiné aucun. Les ronds jaunes en pointillés sont les prises à prévoir, pas des prises existantes. Le sens d'ouverture de la porte est supposé.</p>
+  </div>
+</div>
+</div>
+
+<section class="mood card" aria-labelledby="mh">
+  <h2 id="mh">Moodboard · sobre gris et bois</h2>
+  <div class="sw" role="img" aria-label="Palette 60-30-10 : gris perle chaud, gris moyen, chêne clair, anthracite, noir mat et lumière ambre">
+    <div style="flex:6;background:#d6d3cd"></div>
+    <div style="flex:3"><i style="background:#7b7f86"></i><i style="background:#cdb08a"></i><i style="background:#5e6268"></i></div>
+    <div style="flex:1"><i style="background:#1f2023"></i><i style="background:#ffc77d"></i></div>
+  </div>
+  <div class="cap">
+    <p><b>60 % · gris perle chaud #D6D3CD</b>Murs, mat, à faire teinter au code HEX. Plafond blanc #F4F3F0. Le parquet miel existant reste.</p>
+    <p><b>30 %</b>Gris moyen #7B7F86 (rideaux, linge) · chêne clair mat #CDB08A (bureau, étagères) · anthracite #5E6268 (bande basse du mur sud, 1,20 m).</p>
+    <p><b>10 %</b>Noir mat #1F2023 (chaise, pieds, bras, lampes) · ambre 2700 K.</p>
+  </div>
+  <div class="two">
+    <div>
+      <h2 style="font-size:15px">Matières clés</h2>
+      <p class="note" style="margin:0">Peinture mate poudrée · stratifié ou placage chêne clair, finition mate · résille technique et coton gris · métal noir mat · voile blanc et tapis crème existants.</p>
+    </div>
+    <div>
+      <h2 style="font-size:15px">Budget estimé (hors lit et matelas)</h2>
+      <div class="rows">
+        <span>Peinture et fournitures</span><span>105 €</span>
+        <span>Bureau, chaise, 2 étagères</span><span>270 €</span>
+        <span>Bras d'écran, câbles</span><span>70 €</span>
+        <span>Lumière</span><span>103 €</span>
+        <span>Rideaux, linge, rangement</span><span>145 €</span>
+        <span>Déco</span><span>20 €</span>
+        <span class="t">Confort</span><span class="t">≈ 713 €</span>
+        <span>Version low-cost</span><span>≈ 432 €</span>
+      </div>
+      <p class="note">Prix estimés, à vérifier en magasin. Ils ne comptent pas le lit ni le matelas, ni l'outillage.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+const D = {
+  A: {
+    name: 'Option A · Optimisée & équilibrée', rec: 'recommandée',
+    items: [
+      ['Lit 120 × 200', 'Long côté contre le mur sud, tête à l\'est. On monte côté tapis, 60 cm libres.'],
+      ['Bureau 120 × 80', 'Mur ouest, 12 cm après le battement de la porte. Chêne clair, pieds noirs. Vide pour les devoirs.'],
+      ['Chaise ergonomique', 'Noire et grise, 60 cm de recul avant le tapis et le lit.'],
+      ['Tapis 230 × 160 (à toi)', 'Passe 52 cm sous le lit, commence à 30 cm du placard : prends-le fin.'],
+      ['Étagère PS5 80 × 28', 'Pied du lit, mur ouest, dessus à 45 cm. PS5 couchée, 10 cm d\'air autour.'],
+      ['Écran 27″ sur bras mural', 'Axe à 1,05 m, bras sorti de 45 cm : environ 1,7 m des yeux, assis contre la tête de lit.'],
+      ['Étagère murale 100 × 22', 'Au-dessus du bureau, à 1,45 m.'],
+      ['Rideau gris + voile', 'Rail de 160 cm à 2,45 m, rideau jusqu\'au sol.'],
+      ['Placard (de ta mère)', '128 × 18 cm. 64 cm de dégagement devant : aucun meuble, tapis fin.']
+    ],
+    chk: [
+      ['Entrée libre : battement de porte 81 cm et dégagement placard 64 cm.'],
+      ['60 cm de passage le long du lit, côté tapis.'],
+      ['Écran à environ 1,7 m des yeux ; son bas à 85 cm, au-dessus du pied du lit (57 cm).'],
+      ['Tête de lit à environ 30 cm du verre de la porte-fenêtre : zone froide, lumière tôt le matin.', 1],
+      ['L\'écran fait face à la fenêtre : reflets possibles le matin, rideau à tirer. Dépend de l\'orientation.', 1],
+      ['Aucun rangement pour tes vêtements : bacs sous le lit.', 1]
+    ]
+  },
+  B: {
+    name: 'Option B · Audacieuse : écran côté fenêtre', rec: '',
+    items: [
+      ['Lit 120 × 200', 'Long côté contre le mur sud, tête à l\'ouest, loin de la vitre. On monte côté tapis.'],
+      ['Bureau 120 × 80', 'Identique à l\'option A.'],
+      ['Chaise ergonomique', 'Identique à l\'option A.'],
+      ['Tapis 230 × 160 (à toi)', 'Identique à l\'option A.'],
+      ['Étagère PS5 80 × 28', 'Pied du lit, mur est (sous la fenêtre, à 50 cm de la vitre), dessus à 45 cm.'],
+      ['Écran 27″ sur bras mural', 'Sur le mur de la fenêtre : pas de reflet de la vitre sur la dalle. Environ 1,7 m des yeux, assis contre la tête de lit.'],
+      ['Étagère murale 100 × 22', 'Au-dessus du bureau, à 1,45 m.'],
+      ['Rideau gris + voile', 'Rail de 160 cm à 2,45 m, rideau jusqu\'au sol.'],
+      ['Placard (de ta mère)', '128 × 18 cm. 64 cm de dégagement devant : aucun meuble, tapis fin.']
+    ],
+    chk: [
+      ['Entrée libre : battement de porte 81 cm et dégagement placard 64 cm.'],
+      ['60 cm de passage le long du lit, côté tapis.'],
+      ['Tête de lit à plus de 2 m de la vitre : plus sombre et plus chaud la nuit.'],
+      ['Écran sur le même mur que la fenêtre : aucun reflet direct sur la dalle.'],
+      ['Le bureau et la tête de lit sont à 13 cm l\'un de l\'autre : bruit de clavier et lumière près du dormeur.', 1],
+      ['Le pied du lit est à 38 cm du mur est : on n\'y passe pas, on monte uniquement par le côté nord.', 1],
+      ['Aucun rangement pour tes vêtements : bacs sous le lit.', 1]
+    ]
+  }
+};
+const $ = id => document.getElementById(id), svg = $('plan');
+function show(o) {
+  svg.dataset.opt = o;
+  $('bA').setAttribute('aria-pressed', o === 'A'); $('bB').setAttribute('aria-pressed', o === 'B');
+  const d = D[o];
+  $('optName').innerHTML = d.name + (d.rec ? '<span class="tag">' + d.rec + '</span>' : '');
+  $('leg').innerHTML = d.items.map(([t, s], i) => '<li><b class="n">' + (i + 1) + '</b><div>' + t + '<span>' + s + '</span></div></li>').join('');
+  $('chk').innerHTML = d.chk.map(([t, w]) => '<li' + (w ? ' class="w"' : '') + '>' + t + '</li>').join('');
+}
+$('bA').onclick = () => show('A'); $('bB').onclick = () => show('B');
+$('night').onclick = e => { const on = !svg.classList.contains('night'); svg.classList.toggle('night', on); $('planCard').classList.toggle('night', on); e.currentTarget.setAttribute('aria-pressed', on); };
+$('circ').onchange = e => svg.classList.toggle('nocirc', !e.target.checked);
+show('A');
+</script>
+</body>
+</html>
