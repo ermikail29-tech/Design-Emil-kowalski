@@ -340,8 +340,8 @@ Object.assign(sun.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 scene.add(sun, sun.target);
-const bulb = new THREE.PointLight('#ffd7a3', 2.5, 0, 2);
-bulb.position.set(-0.05, 2.15, 0);
+const bulb = new THREE.PointLight('#ffd7a3', 3, 0, 2);
+bulb.position.set(0, 2.4, 0);
 scene.add(bulb);
 
 // ---------- bedroom furniture ----------
@@ -446,14 +446,12 @@ curtain.renderOrder = 2;
 mesh(box(0.03, 0.03, CW + 0.04), M.white, -W / 2 + 0.085, 2.57, CZ, G.left).castShadow = false;
 tag(G.left, 'Porte-fenêtre 116 × 205', 'Rien n’est posé devant : le tapis longe la fenêtre et le lit s’arrête à environ 25 cm de son bord, côté fond de la pièce.');
 
-// ---------- ceiling pendant ----------
+// ---------- ceiling light: flat round opal LED fixture, dimmable 2700 K ----------
 const pend = group(G.ceil, bulb.position.x, 0, bulb.position.z);
-mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.03, 24), M.white, 0, H - 0.015, 0, pend);
-mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.3, 6), M.metal, 0, H - 0.18, 0, pend);
-const crystal = std('#ffffff', { metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.6, envMapIntensity: 2.5 });
-for (let i = 0; i < 16; i++) { const a = rand() * TAU, rr = rand() * 0.08; mesh(new THREE.OctahedronGeometry(0.022 + rand() * 0.02), crystal, Math.cos(a) * rr, H - 0.4 + rand() * 0.12, Math.sin(a) * rr, pend).castShadow = false; }
-mesh(new THREE.SphereGeometry(0.025, 16, 12), std('#fff1d6', { emissive: '#ffd79a', emissiveIntensity: 2 }), 0, H - 0.35, 0, pend).castShadow = false;
-tag(pend, 'Suspension en cristal', 'Petit lustre à pampilles au plafond.');
+mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.015, 48), M.black, 0, H - 0.0075, 0, pend);
+const disc = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.045, 48), std('#f6f2ea', { emissive: '#ffe9c8', emissiveIntensity: 1, roughness: 0.6 }), 0, H - 0.0375, 0, pend);
+disc.castShadow = false;
+tag(pend, 'Plafonnier LED rond', "Disque opale de 40 cm, lumière chaude 2700 K, avec variateur. Le soir il s'éteint : le ruban LED et l'applique prennent le relais.");
 
 // ---------- evening mood (« Soir »): warm 2700 K layers, ceiling light off ----------
 const gradTex = radial => {
@@ -461,7 +459,9 @@ const gradTex = radial => {
   const gr = radial ? g.createRadialGradient(64, 64, 0, 64, 64, 64) : g.createLinearGradient(0, 128, 0, 0);
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-  return tex(c);
+  const t = tex(c);
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; // repeat would bleed the bright bottom row onto the top edge
+  return t;
 };
 const halos = []; // [material, full opacity]
 const halo = (w, h, radial, color, op, x, y, z, ry, parent) => {
@@ -685,7 +685,7 @@ renderer.setAnimationLoop(now => {
   }
   controls.update();
   nk += ((night ? 1 : 0) - nk) * 0.08;
-  hemi.intensity = mix(0.75, 0.1); sun.intensity = mix(2.1, 0.05); bulb.intensity = mix(2.5, 0);
+  hemi.intensity = mix(0.75, 0.1); sun.intensity = mix(2.1, 0.05); bulb.intensity = mix(3, 0); disc.material.emissiveIntensity = mix(1, 0);
   scene.environmentIntensity = mix(0.45, 0.08);
   warm.emissiveIntensity = nk * 2.5;
   for (const [l, i] of lamps) l.intensity = nk * i;
