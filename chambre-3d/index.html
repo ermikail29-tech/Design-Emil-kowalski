@@ -56,10 +56,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <details><summary>Pourquoi ce placement</summary><ul>
 <li>Lit tête contre le mur de droite, tourné vers la porte-fenêtre : au réveil, vous avez le jour en face.</li>
 <li>Bureau à l'horizontale contre le mur du fond, dans le coin de droite : la fenêtre éclaire par la gauche, sans reflet dans l'écran.</li>
-<li>Près d'1,4 m entre le bureau et le lit pour la chaise, et un coin libre devant la fenêtre pour le tapis.</li>
+<li>Près d'1,4 m entre le bureau et le lit pour la chaise, et le tapis 230 × 160 dans le coin devant la fenêtre, en partie sous le bord du lit.</li>
 <li>Au pied du lit, environ 48 cm jusqu'au mur de la fenêtre : c'est le passage entre la porte et le bureau.</li>
 </ul></details>
-<small>Dimensions estimées d'après vos photos (environ 2,6 × 4,2 m). Lit 120 × 200, bureau 120 × 60.</small>
+<small>Dimensions estimées d'après vos photos (environ 2,6 × 4,2 m). Lit 120 × 200, bureau 120 × 60, tapis 230 × 160.</small>
 </header>
 <div class="dock">
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><button id="cx" aria-label="Fermer">×</button></div>
@@ -467,11 +467,11 @@ mesh(new THREE.SphereGeometry(0.022, 12, 10), M.black, -0.125, 0.075, 0.06, hs);
 tag(hs, 'Casque blanc', 'Votre casque, rangé sur le bureau à portée de main.');
 
 // ---------- rug ----------
-const rug = group(scene, -0.62, 0, -1.07);
-mesh(box(1.2, 0.012, 1.72), std('#ffffff', { map: tex(rugCanvas()), roughness: 1 }), 0, 0.006, 0, rug).castShadow = false;
+const rug = group(scene, -0.48, 0, -0.9); // 230×160: too big for the free corner, so it runs ~30 cm under the bed edge
+mesh(box(1.6, 0.012, 2.3), std('#ffffff', { map: tex(rugCanvas()), roughness: 1 }), 0, 0.006, 0, rug).castShadow = false;
 const frMat = std('#ffffff', { map: tex(fringe()), alphaTest: 0.3, roughness: 1 });
-for (const s of [-1, 1]) { const f = mesh(new THREE.PlaneGeometry(1.2, 0.05), frMat, 0, 0.004, s * 0.885, rug); f.rotation.set(-Math.PI / 2, 0, s > 0 ? 0 : Math.PI); f.castShadow = false; }
-tag(rug, 'Espace libre', "Le coin à côté du bureau reste libre, environ 1,3 × 2 m devant la fenêtre : de la place pour la prière, le sport ou s'habiller. Votre tapis à médaillon y trouve sa place.");
+for (const s of [-1, 1]) { const f = mesh(new THREE.PlaneGeometry(1.6, 0.05), frMat, 0, 0.004, s * 1.175, rug); f.rotation.set(-Math.PI / 2, 0, s > 0 ? 0 : Math.PI); f.castShadow = false; }
+tag(rug, 'Tapis 230 × 160', "Votre tapis à médaillon. Trop grand pour le seul coin libre devant la fenêtre (environ 1,4 × 2 m) : il passe d'environ 30 cm sous le bord du lit et frôle le pied gauche du bureau. Il reste de la place dessus pour la prière, le sport ou s'habiller.");
 
 // ---------- calligraphy frames ----------
 function framed(parent, x, y, z, ry) {
