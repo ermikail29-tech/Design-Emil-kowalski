@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a free desk against the side wall, a 27-inch monitor on a wall arm and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap it to read why it sits there. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efe8d9,#0e1630);--ink:light-dark(#15214b,#f1ead8);--mut:light-dark(#4d577a,#aab3cf);--pane:light-dark(rgb(255 255 255/.8),rgb(21 33 75/.78));--line:light-dark(rgb(21 33 75/.14),rgb(241 234 216/.16));--acc:#9bb53a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -90,7 +90,7 @@ const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 await Promise.race([
-  Promise.all([document.fonts.load('700 90px Amiri', 'بسم'), document.fonts.load('800 24px Figtree')]),
+  Promise.all([document.fonts.load('800 24px Figtree')]),
   new Promise(r => setTimeout(r, 2500))
 ]).catch(() => {});
 
@@ -219,23 +219,6 @@ function rugCanvas() {
   return c;
 }
 
-function calligraphy() {
-  const w = 1024, h = 376, c = cv(w, h), g = c.getContext('2d');
-  const gr = g.createLinearGradient(0, 0, w, h);
-  gr.addColorStop(0, '#cfccc4'); gr.addColorStop(1, '#9b978e');
-  g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 12000; i++) { g.fillStyle = rand() < 0.5 ? `rgba(40,38,34,${rand() * 0.2})` : `rgba(255,255,250,${rand() * 0.2})`; g.fillRect(rand() * w, rand() * h, 2, 2); }
-  const t = 'بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ';
-  g.font = '700 150px Amiri, "Noto Naskh Arabic", serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
-  const s = Math.min(1, 940 / g.measureText(t).width);
-  g.setTransform(s, 0, 0, s, w / 2, h / 2);
-  g.fillStyle = '#3b3832'; g.fillText(t, 4, 5);
-  g.fillStyle = '#f6f3ec'; g.fillText(t, -2, -2);
-  g.fillStyle = '#c2beb5'; g.fillText(t, 0, 0);
-  return c;
-}
-
 function sheet(title) {
   const c = cv(256, 330), g = c.getContext('2d');
   g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, 256, 330);
@@ -314,15 +297,11 @@ const M = {
   white: std('#f4f4f1', { roughness: 0.45 }),
   cream: std('#efe7d6', { roughness: 0.45 }),
   black: std('#18191b', { roughness: 0.5 }),
-  frame: std('#2a1c18', { roughness: 0.4 }),
-  gold: std('#c9a65a', { metalness: 0.85, roughness: 0.3 }),
-  mount: std('#d8c39a', { roughness: 0.9 }),
   metal: std('#c6c9ce', { metalness: 0.8, roughness: 0.3 }),
   glass: std('#9fb3c2', { emissive: '#b8c9d6', emissiveIntensity: 0.35, roughness: 0.2 }),
 };
 M.panel = Object.assign(M.oak.clone(), { color: new THREE.Color('#d6bd9c') });
 const bumped = (c, rep, scale = 1.2, base = M.velvet) => Object.assign(base.clone(), { bumpMap: tex(c, rep, false), bumpScale: scale });
-const callTex = tex(calligraphy());
 
 // ---------- picking registry ----------
 function tag(obj, name, note) {
@@ -440,18 +419,6 @@ mesh(box(1.6, 0.012, 2.3), std('#ffffff', { map: tex(rugCanvas()), roughness: 1 
 const frMat = std('#ffffff', { map: tex(fringe()), alphaTest: 0.3, roughness: 1 });
 for (const s of [-1, 1]) { const f = mesh(new THREE.PlaneGeometry(1.6, 0.05), frMat, 0, 0.004, s * 1.175, rug); f.rotation.set(-Math.PI / 2, 0, s > 0 ? 0 : Math.PI); f.castShadow = false; }
 tag(rug, 'Tapis 230 × 160', "Votre tapis à médaillon, le long de la porte-fenêtre. Il commence à environ 30 cm du placard et passe environ 55 cm sous le lit. La chaise de bureau roule sur son bord ; il reste de la place dessus pour la prière, le sport ou s'habiller.");
-
-// ---------- calligraphy frames ----------
-function framed(parent, x, y, z, ry) {
-  const f = group(parent, x, y, z, ry), w = 0.84, h = 0.46;
-  mesh(box(w, h, 0.03), M.frame, 0, 0, 0.015, f);
-  mesh(box(w - 0.07, h - 0.07, 0.006), M.mount, 0, 0, 0.032, f);
-  mesh(box(w * 0.62 + 0.02, h * 0.42 + 0.02, 0.004), M.gold, 0, 0, 0.036, f);
-  mesh(new THREE.PlaneGeometry(w * 0.62, h * 0.42), std('#ffffff', { map: callTex, bumpMap: callTex, bumpScale: 1.5, metalness: 0.7, roughness: 0.38 }), 0, 0, 0.0385, f);
-  return tag(f, 'Calligraphie', 'Vos Basmala en relief argenté : une au-dessus du lit, une au-dessus du bureau.');
-}
-framed(G.far, -0.2, 1.55, -L / 2, 0);
-framed(G.right, W / 2, 1.75, DZ, -Math.PI / 2);
 
 // ---------- window and sheer curtains (left wall) ----------
 const win = group(G.left, -W / 2);
