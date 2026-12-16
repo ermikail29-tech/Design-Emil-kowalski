@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a free desk against the side wall, a TV and PlayStation on a low unit at the foot of the bed, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap it to read why it sits there. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a free desk against the side wall, a 27-inch monitor on a wall arm and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap it to read why it sits there. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200 contre le mur du fond, bureau libre contre le mur de droite, chaise ergonomique, TV et PlayStation sur un meuble bas au pied du lit, tapis 230 × 160 le long de la porte-fenêtre et placard en chêne près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
+<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200 contre le mur du fond, bureau libre contre le mur de droite, chaise ergonomique, écran 27″ sur bras mural et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard en chêne près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1>
 <p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, touchez un meuble pour savoir pourquoi il est là, ou « Modifier » pour le déplacer (sans détection de collision).</p>
@@ -57,7 +57,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Pièce 2,45 × 3,46 m, porte 81 cm, fenêtre 116 cm, placard 128 cm : votre plan.</li>
 <li>Lit contre le mur du fond, tête côté fenêtre, loin de la porte ; on y monte côté tapis.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
-<li>TV et PlayStation sur un meuble bas au pied du lit ; le placard encastré reste à sa place.</li>
+<li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
@@ -384,16 +384,22 @@ for (const sx of [-1, 1]) {
 mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, DD / 2 - 0.03, desk);
 tag(desk, 'Bureau 120 × 80', "Contre le mur de droite, juste après la zone où s'ouvre la porte (environ 10 cm de marge). Il laisse le placard et la porte libres, et le tapis devant la fenêtre. Il reste vide pour les devoirs.");
 
-// TV + PlayStation on a low unit along the right wall at the foot of the bed (front faces the bed), so the desk stays free for homework and the wardrobe stays clear
-const tv = group(scene, W / 2 - 0.01 - 0.15, 0, -1.13, -Math.PI / 2);
-mesh(rbox(1.15, 0.4, 0.3, 0.015), std('#34373c', { roughness: 0.6 }), 0, 0.2, 0, tv);
-mesh(box(0.26, 0.012, 0.16), M.black, -0.27, 0.406, 0, tv);
-mesh(box(0.04, 0.07, 0.025), M.black, -0.27, 0.447, -0.02, tv);
-mesh(rbox(0.72, 0.43, 0.035, 0.008), M.black, -0.27, 0.69, -0.02, tv);
-mesh(new THREE.PlaneGeometry(0.69, 0.4), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.3 }), -0.27, 0.69, 0, tv);
-mesh(rbox(0.05, 0.385, 0.25, 0.012), M.black, 0.27, 0.5925, 0, tv); // PS5: black core between two white plates
-for (const sx of [-1, 1]) mesh(rbox(0.03, 0.39, 0.26, 0.014), M.white, 0.27 + sx * 0.04, 0.595, 0, tv);
-tag(tv, 'TV et PlayStation', "Au pied du lit, contre le mur de droite, dans l'espace qui ne servait à rien : on joue allongé ou assis sur le lit, à environ 2 m. Le bureau reste vide pour les devoirs, et le placard reste dégagé.");
+// 27" monitor on a full-motion wall arm above the desk, PlayStation on a stand under it: the desk top stays free for homework
+const mon = group(scene, W / 2 - 0.005, 0, DZ), MY = 1.15;
+mesh(box(0.012, 0.12, 0.09), M.black, 0, MY, 0, mon);
+mesh(box(0.15, 0.035, 0.035), M.black, -0.085, MY, 0, mon);
+mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.06, 14), M.black, -0.165, MY, 0, mon);
+mesh(box(0.13, 0.035, 0.035), M.black, -0.235, MY, 0, mon);
+mesh(box(0.012, 0.1, 0.1), M.black, -0.3, MY, 0, mon);
+mesh(rbox(0.03, 0.37, 0.62, 0.008), M.black, -0.322, MY, 0, mon);
+mesh(new THREE.PlaneGeometry(0.6, 0.34), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.3 }), -0.3385, MY, 0, mon).rotation.y = -Math.PI / 2;
+tag(mon, 'Écran 27″ sur bras mural', "Fixé au mur au-dessus du bureau, à environ 70 cm des yeux : vous jouez depuis la chaise, et le plateau reste libre. Bras replié contre le mur pour les devoirs.");
+
+const ps5 = group(desk, 0.46, 0, 0.22); // bed-side end of the desk, against the wall, clear of the legroom
+mesh(rbox(0.16, 0.025, 0.3, 0.008), M.black, 0, 0.0125, 0, ps5);
+mesh(rbox(0.05, 0.385, 0.25, 0.012), M.black, 0, 0.2175, 0, ps5); // PS5: black core between two white plates
+for (const sx of [-1, 1]) mesh(rbox(0.03, 0.39, 0.26, 0.014), M.white, sx * 0.04, 0.22, 0, ps5);
+tag(ps5, 'PlayStation 5 sur son support', "Sous le bureau, côté lit, contre le mur : rien sur le plateau. Le HDMI et l'alimentation montent le long du mur jusqu'au bras d'écran. Gardez 10 cm d'air autour pour la ventilation.");
 
 // Ergonomic desk chair, black frame and grey mesh, facing the desk
 const chair = group(scene, DX - DD / 2 - 0.22, 0, DZ, Math.PI / 2);
@@ -416,8 +422,9 @@ mesh(rbox(0.26, 0.12, 0.05, 0.025), M.black, 0, 0.47, 0.005, back); // headrest
 for (const sx of [-1, 1]) { mesh(box(0.03, 0.2, 0.03), M.black, sx * 0.27, 0.58, -0.05, chair); mesh(rbox(0.06, 0.03, 0.26, 0.012), M.black, sx * 0.27, 0.69, -0.02, chair); }
 tag(chair, 'Chaise ergonomique', "Noire et grise : dossier résille avec soutien lombaire, appui-tête, accoudoirs, hauteur réglable. Elle roule sur le bord du tapis. Environ 40 cm entre la chaise et le lit : on se lève sans le toucher.");
 
-// White wireless headset, standing on the TV unit next to the PlayStation
-const hs = group(tv, 0.47, 0.485, 0.02);
+// White wireless headset, hanging on a wall hook beside the monitor
+const HY = 1.0, HZ = 0.62, hs = group(scene, W / 2 - 0.06, HY, HZ, Math.PI / 2);
+mesh(box(0.08, 0.012, 0.012), M.black, W / 2 - 0.04, HY + 0.063, HZ, scene);
 mesh(new THREE.TorusGeometry(0.085, 0.016, 10, 32, Math.PI), M.white, 0, 0, 0, hs);
 for (const s of [-1, 1]) {
   mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.035, 24), M.white, s * 0.085, -0.02, 0, hs).rotation.z = Math.PI / 2;
@@ -425,7 +432,7 @@ for (const s of [-1, 1]) {
 }
 mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.12, 6), M.black, -0.11, 0.02, 0.03, hs).rotation.set(0.5, 0, 0.3);
 mesh(new THREE.SphereGeometry(0.022, 12, 10), M.black, -0.125, 0.075, 0.06, hs);
-tag(hs, 'Casque blanc', 'Votre casque, rangé sur le meuble TV à côté de la PlayStation.');
+tag(hs, 'Casque blanc', 'Votre casque, accroché au mur à côté de l\'écran : le bureau reste libre.');
 
 // ---------- rug ----------
 const rug = group(scene, -W / 2 + 0.01 + 0.8, 0, 0.1); // 230×160 along the window wall: z -1.05..1.25, so ~55 cm sit under the bed
@@ -517,8 +524,8 @@ const V = {
   ensemble: [[-2.9, 3.7, 4.0], [0, 0.4, 0]],
   plan: [[0, 7.2, -0.01], [0, 0, 0]], // same orientation as the user's plan app: door and wardrobe on top, window on the right
   porte: [[1.1, 2.3, 1.68], [-0.4, 0.3, -0.5]],
-  bureau: [[-0.45, 1.5, 1.05], [0.85, 0.55, 0.05]],
-  lit: [[-1.0, 1.25, -1.1], [1.0, 0.65, -1.3]],
+  bureau: [[-0.3, 1.35, 1.0], [1.0, 0.85, 0.15]],
+  lit: [[-1.0, 1.0, -1.1], [0.9, 0.95, 0.2]],
 };
 const view = name => {
   const [p, t] = V[name].map(a => new THREE.Vector3(...a));
@@ -597,7 +604,7 @@ el.addEventListener('pointerup', e => {
 });
 
 // ---------- edit mode: drag on the floor, rotate 90°, reset ----------
-const movables = [bed, desk, chair, rug, tv];
+const movables = [bed, desk, chair, rug]; // the PlayStation follows the desk; the monitor stays on its wall
 movables.forEach(o => { o.userData.home = [o.position.clone(), o.rotation.y]; });
 function movableOf(o) { for (; o; o = o.parent) if (o.userData.home) return o; return null; }
 function fit(o) { // shortcut: keeps each piece inside the walls only; no collision between pieces, wardrobe or door swing
