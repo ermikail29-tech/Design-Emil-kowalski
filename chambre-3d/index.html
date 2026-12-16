@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout for a small room: a double bed in the far corner facing a French window, a desk with a gaming PC flat against the side wall, a built-in wardrobe and an open area with a rug. Orbit, switch viewpoints including a top-down plan, and tap furniture to read why it sits there. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout for a small room: a 120 × 200 bed in the far corner facing a French window, a desk with a gaming PC flat against the side wall, a built-in wardrobe and an open area with a rug. Orbit, switch viewpoints including a top-down plan, and tap furniture to read why it sits there. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Maquette 3D de la chambre réaménagée : lit double dans le coin du fond tourné vers la porte-fenêtre, bureau avec PC contre le mur de droite, chaise de bureau, table de chevet, tapis devant la fenêtre et placard en chêne près de la porte."><div id="load">Chargement du modèle 3D…</div></div>
+<div id="scene" role="img" aria-label="Maquette 3D de la chambre réaménagée : lit 120 × 200 dans le coin du fond tourné vers la porte-fenêtre, bureau avec PC contre le mur de droite, chaise de bureau, table de chevet, tapis devant la fenêtre et placard en chêne près de la porte."><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1>
 <p>La même pièce, réaménagée avec un lit, un bureau et un PC. Glissez pour tourner, pincez ou faites défiler pour zoomer, touchez un meuble pour savoir pourquoi il est là.</p>
@@ -55,9 +55,9 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Lit tête contre le mur de droite, tourné vers la porte-fenêtre : au réveil, vous avez le jour en face.</li>
 <li>Lit calé dans le coin du fond, loin de la porte : les battants de la fenêtre s'ouvrent sans toucher le pied du lit.</li>
 <li>Bureau à plat contre le mur de droite, entre le lit et la porte : il ne bloque aucun passage et la chaise recule vers l'espace libre.</li>
-<li>Porte, placard et porte-fenêtre restent dégagés : environ 1,3 × 2 m libres devant la fenêtre.</li>
+<li>Porte, placard et porte-fenêtre restent dégagés : environ 1,3 × 2,4 m libres devant la fenêtre.</li>
 </ul></details>
-<small>Dimensions estimées d'après vos photos (environ 2,6 × 4,2 m). Lit 140 × 190, bureau 120 × 60.</small>
+<small>Dimensions estimées d'après vos photos (environ 2,6 × 4,2 m). Lit 120 × 200, bureau 120 × 60.</small>
 </header>
 <div class="dock">
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><button id="cx" aria-label="Fermer">×</button></div>
@@ -398,18 +398,18 @@ function pillowGeo(s, t) {
   return geo;
 }
 
-// Bed 140×190 in the far corner: head on the right wall, feet toward the window, long side on the far wall
-const BW = 1.45, BL = 1.95, HB = 0.06;
+// Bed 120×200 in the far corner: head on the right wall, feet toward the window, long side on the far wall
+const BW = 1.25, BL = 2.05, HB = 0.06;
 const bed = group(scene, W / 2 - 0.01 - HB - BL / 2, 0, -L / 2 + 0.01 + BW / 2, -Math.PI / 2);
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(box(0.05, 0.08, 0.05), M.black, sx * (BW / 2 - 0.08), 0.04, sz * (BL / 2 - 0.08), bed);
 mesh(rbox(BW, 0.24, BL, 0.04), M.velvet, 0, 0.2, 0, bed);
 mesh(rbox(BW - 0.05, 0.2, BL - 0.05, 0.06, 4), M.white, 0, 0.41, 0, bed);
 mesh(rbox(BW + 0.04, 0.07, BL * 0.72, 0.035, 4), M.linen, 0, 0.52, BL * 0.14, bed);
 mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), M.velvet, 0, 0.535, BL / 2 - 0.3, bed);
-for (const x of [-0.34, 0.34]) mesh(rbox(0.6, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
+for (const x of [-0.28, 0.28]) mesh(rbox(0.52, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
 mesh(pillowGeo(0.42, 0.17), std('#ffffff', { map: ikat, roughness: 0.85 }), 0.05, 0.7, -BL / 2 + 0.46, bed).rotation.set(-0.35, 0, 0.05);
 mesh(rbox(BW + 0.04, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8), 0, 0.62, -BL / 2 - HB / 2, bed);
-tag(bed, 'Lit 140 × 190', "Tête contre le mur de droite, tourné vers la porte-fenêtre : on se réveille face au jour. Calé contre le mur du fond plutôt que centré sur la fenêtre, pour que les battants s'ouvrent sans toucher le pied du lit.");
+tag(bed, 'Lit 120 × 200', "Tête contre le mur de droite, tourné vers la porte-fenêtre : on se réveille face au jour. Calé contre le mur du fond plutôt que centré sur la fenêtre, pour que les battants s'ouvrent sans toucher le pied du lit.");
 
 // Nightstand with lamp, at the head on the open side of the bed
 const stand = group(scene, W / 2 - 0.01 - 0.18, 0, -L / 2 + 0.01 + BW + 0.03 + 0.2, -Math.PI / 2);
@@ -423,7 +423,7 @@ mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.15, 24, 1, true), std('#f3ead8', {
 tag(stand, 'Table de chevet', 'À la tête du lit, du côté où l’on se couche, avec une lampe de lecture.');
 
 // Desk 120×60 flat against the right wall, between the nightstand and the door swing; user faces the wall
-const DX = W / 2 - 0.01 - 0.3, DZ = 0.47;
+const DX = W / 2 - 0.01 - 0.3, DZ = 0.27; // 8 cm past the nightstand, 43 cm before the door swing
 const desk = group(scene, DX, 0, DZ, Math.PI / 2);
 mesh(rbox(1.2, 0.035, 0.6, 0.01), M.oak, 0, 0.74, 0, desk);
 for (const sx of [-1, 1]) {
@@ -431,7 +431,7 @@ for (const sx of [-1, 1]) {
   for (const y of [0.015, 0.705]) mesh(box(0.04, 0.03, 0.56), M.black, sx * 0.56, y, 0, desk);
 }
 mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, 0.27, desk);
-tag(desk, 'Bureau 120 × 60', "À plat contre le mur de droite, entre le lit et la porte : il ne coupe aucun passage et laisse tout l'espace devant la fenêtre libre. Il s'arrête à plus de 20 cm de la porte ouverte.");
+tag(desk, 'Bureau 120 × 60', "À plat contre le mur de droite, entre le lit et la porte : il ne coupe aucun passage et laisse tout l'espace devant la fenêtre libre. Il s'arrête à plus de 40 cm de la porte ouverte.");
 
 // PC: monitor, keyboard, mouse on the desk, tower on the floor against the wall
 const pc = group(scene, DX, 0, DZ, Math.PI / 2);
@@ -477,7 +477,7 @@ const rug = group(scene, -0.62, 0, 0.35);
 mesh(box(1.2, 0.012, 1.72), std('#ffffff', { map: tex(rugCanvas()), roughness: 1 }), 0, 0.006, 0, rug).castShadow = false;
 const frMat = std('#ffffff', { map: tex(fringe()), alphaTest: 0.3, roughness: 1 });
 for (const s of [-1, 1]) { const f = mesh(new THREE.PlaneGeometry(1.2, 0.05), frMat, 0, 0.004, s * 0.885, rug); f.rotation.set(-Math.PI / 2, 0, s > 0 ? 0 : Math.PI); f.castShadow = false; }
-tag(rug, 'Espace libre', "Environ 1,3 × 2 m dégagés devant la porte-fenêtre : on l'ouvre sans rien déplacer, et il reste de la place pour la prière, le sport ou s'habiller. Votre tapis à médaillon y trouve sa place.");
+tag(rug, 'Espace libre', "Environ 1,3 × 2,4 m dégagés devant la porte-fenêtre : on l'ouvre sans rien déplacer, et il reste de la place pour la prière, le sport ou s'habiller. Votre tapis à médaillon y trouve sa place.");
 
 // ---------- calligraphy frames ----------
 function framed(parent, x, y, z, ry) {
@@ -560,7 +560,7 @@ const V = {
   ensemble: [[-3.3, 4.3, 4.6], [0.1, 0.45, -0.35]],
   plan: [[0, 7.2, 0.01], [0, 0, 0]],
   porte: [[0.6, 1.75, 2.05], [-0.5, 0.6, -1.0]],
-  bureau: [[0.2, 1.2, 0.47], [1.3, 1.05, 0.47]],
+  bureau: [[0.2, 1.2, 0.27], [1.3, 1.05, 0.27]],
   lit: [[0.95, 1.05, -1.4], [-1.3, 0.95, 0.15]],
 };
 const view = name => {
