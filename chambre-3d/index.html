@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout for a small room: a double bed tucked in the far corner, a desk with a gaming PC set perpendicular to a French window, a built-in wardrobe and an open area with a rug. Orbit, switch viewpoints including a top-down plan, and tap furniture to read why it sits there. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout for a small room: a double bed in the far corner facing a French window, a desk with a gaming PC flat against the side wall, a built-in wardrobe and an open area with a rug. Orbit, switch viewpoints including a top-down plan, and tap furniture to read why it sits there. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -47,15 +47,15 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Maquette 3D de la chambre réaménagée : lit double dans le coin du fond, bureau avec PC perpendiculaire à la porte-fenêtre, chaise de bureau, table de chevet, tapis devant la fenêtre et placard en chêne près de la porte."><div id="load">Chargement du modèle 3D…</div></div>
+<div id="scene" role="img" aria-label="Maquette 3D de la chambre réaménagée : lit double dans le coin du fond tourné vers la porte-fenêtre, bureau avec PC contre le mur de droite, chaise de bureau, table de chevet, tapis devant la fenêtre et placard en chêne près de la porte."><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1>
 <p>La même pièce, réaménagée avec un lit, un bureau et un PC. Glissez pour tourner, pincez ou faites défiler pour zoomer, touchez un meuble pour savoir pourquoi il est là.</p>
 <details><summary>Pourquoi ce placement</summary><ul>
-<li>Lit au fond, dans le coin : loin de la porte et du passage, tête contre un mur plein.</li>
-<li>Bureau perpendiculaire à la fenêtre : lumière du jour sur le côté, ni reflet ni contre-jour sur l'écran.</li>
-<li>Assis au bureau, vous voyez la porte et vous tournez le dos au lit.</li>
-<li>Porte, placard et porte-fenêtre restent dégagés, avec au moins 70 cm de passage partout.</li>
+<li>Lit tête contre le mur de droite, tourné vers la porte-fenêtre : au réveil, vous avez le jour en face.</li>
+<li>Lit calé dans le coin du fond, loin de la porte : les battants de la fenêtre s'ouvrent sans toucher le pied du lit.</li>
+<li>Bureau à plat contre le mur de droite, entre le lit et la porte : il ne bloque aucun passage et la chaise recule vers l'espace libre.</li>
+<li>Porte, placard et porte-fenêtre restent dégagés : environ 1,3 × 2 m libres devant la fenêtre.</li>
 </ul></details>
 <small>Dimensions estimées d'après vos photos (environ 2,6 × 4,2 m). Lit 140 × 190, bureau 120 × 60.</small>
 </header>
@@ -398,9 +398,9 @@ function pillowGeo(s, t) {
   return geo;
 }
 
-// Bed 140×190 in the far-right corner: head on the blank far wall, long side on the right wall
+// Bed 140×190 in the far corner: head on the right wall, feet toward the window, long side on the far wall
 const BW = 1.45, BL = 1.95, HB = 0.06;
-const bed = group(scene, W / 2 - BW / 2 - 0.01, 0, -L / 2 + HB + BL / 2);
+const bed = group(scene, W / 2 - 0.01 - HB - BL / 2, 0, -L / 2 + 0.01 + BW / 2, -Math.PI / 2);
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(box(0.05, 0.08, 0.05), M.black, sx * (BW / 2 - 0.08), 0.04, sz * (BL / 2 - 0.08), bed);
 mesh(rbox(BW, 0.24, BL, 0.04), M.velvet, 0, 0.2, 0, bed);
 mesh(rbox(BW - 0.05, 0.2, BL - 0.05, 0.06, 4), M.white, 0, 0.41, 0, bed);
@@ -409,10 +409,10 @@ mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), M.velvet, 0, 0.535, BL / 2 - 0.3, b
 for (const x of [-0.34, 0.34]) mesh(rbox(0.6, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
 mesh(pillowGeo(0.42, 0.17), std('#ffffff', { map: ikat, roughness: 0.85 }), 0.05, 0.7, -BL / 2 + 0.46, bed).rotation.set(-0.35, 0, 0.05);
 mesh(rbox(BW + 0.04, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8), 0, 0.62, -BL / 2 - HB / 2, bed);
-tag(bed, 'Lit 140 × 190', "Au fond, le plus loin de la porte, tête contre un mur plein et à l'écart des courants d'air de la fenêtre. Calé dans le coin, il laisse plus d'un mètre libre côté fenêtre.");
+tag(bed, 'Lit 140 × 190', "Tête contre le mur de droite, tourné vers la porte-fenêtre : on se réveille face au jour. Calé contre le mur du fond plutôt que centré sur la fenêtre, pour que les battants s'ouvrent sans toucher le pied du lit.");
 
-// Nightstand with lamp, on the side you get into bed
-const stand = group(scene, -0.4, 0, -L / 2 + 0.2);
+// Nightstand with lamp, at the head on the open side of the bed
+const stand = group(scene, W / 2 - 0.01 - 0.18, 0, -L / 2 + 0.01 + BW + 0.03 + 0.2, -Math.PI / 2);
 mesh(rbox(0.4, 0.42, 0.36, 0.015), M.white, 0, 0.29, 0, stand);
 mesh(rbox(0.42, 0.03, 0.38, 0.01), M.oak, 0, 0.515, 0, stand);
 mesh(box(0.34, 0.005, 0.01), M.black, 0, 0.36, 0.181, stand);
@@ -420,36 +420,36 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(new THREE.CylinderGeome
 mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.02, 20), M.oakDark, -0.06, 0.54, -0.04, stand);
 mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.26, 8), M.metal, -0.06, 0.67, -0.04, stand);
 mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.15, 24, 1, true), std('#f3ead8', { side: THREE.DoubleSide, emissive: '#ffd79a', emissiveIntensity: 0.35, roughness: 1 }), -0.06, 0.8, -0.04, stand);
-tag(stand, 'Table de chevet', 'Du côté où l’on monte dans le lit, avec une lampe de lecture.');
+tag(stand, 'Table de chevet', 'À la tête du lit, du côté où l’on se couche, avec une lampe de lecture.');
 
-// Desk 120×60 perpendicular to the window: short end on the right wall, user faces the door
-const DZ = 0.98;
-const desk = group(scene, W / 2 - 0.6, 0, DZ);
+// Desk 120×60 flat against the right wall, between the nightstand and the door swing; user faces the wall
+const DX = W / 2 - 0.01 - 0.3, DZ = 0.47;
+const desk = group(scene, DX, 0, DZ, Math.PI / 2);
 mesh(rbox(1.2, 0.035, 0.6, 0.01), M.oak, 0, 0.74, 0, desk);
 for (const sx of [-1, 1]) {
   for (const sz of [-1, 1]) mesh(box(0.04, 0.72, 0.04), M.black, sx * 0.56, 0.36, sz * 0.26, desk);
   for (const y of [0.015, 0.705]) mesh(box(0.04, 0.03, 0.56), M.black, sx * 0.56, y, 0, desk);
 }
 mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, 0.27, desk);
-tag(desk, 'Bureau 120 × 60', "Perpendiculaire à la fenêtre : la lumière arrive par le côté, sans reflet sur l'écran ni contre-jour. Il sépare le coin nuit de l'entrée et s'arrête juste avant le débattement de la porte.");
+tag(desk, 'Bureau 120 × 60', "À plat contre le mur de droite, entre le lit et la porte : il ne coupe aucun passage et laisse tout l'espace devant la fenêtre libre. Il s'arrête à plus de 20 cm de la porte ouverte.");
 
 // PC: monitor, keyboard, mouse on the desk, tower on the floor against the wall
-const pc = group(scene, W / 2 - 0.6, 0, DZ);
+const pc = group(scene, DX, 0, DZ, Math.PI / 2);
 mesh(rbox(0.9, 0.004, 0.36, 0.002), std('#1b1f2a', { roughness: 1 }), 0, 0.759, -0.1, pc);
 mesh(rbox(0.25, 0.012, 0.18, 0.006), M.black, 0, 0.763, 0.15, pc);
 mesh(box(0.04, 0.3, 0.03), M.black, 0, 0.9, 0.17, pc);
 mesh(rbox(0.62, 0.37, 0.03, 0.008), M.black, 0, 1.13, 0.15, pc);
 mesh(new THREE.PlaneGeometry(0.6, 0.34), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.3 }), 0, 1.13, 0.134, pc).rotation.y = Math.PI;
-mesh(rbox(0.44, 0.022, 0.14, 0.006), std('#22252c', { roughness: 0.6 }), -0.05, 0.772, -0.12, pc);
-mesh(rbox(0.065, 0.035, 0.11, 0.02), std('#22252c', { roughness: 0.6 }), 0.3, 0.778, -0.12, pc);
+mesh(rbox(0.44, 0.022, 0.14, 0.006), std('#22252c', { roughness: 0.6 }), 0.05, 0.772, -0.12, pc);
+mesh(rbox(0.065, 0.035, 0.11, 0.02), std('#22252c', { roughness: 0.6 }), -0.3, 0.778, -0.12, pc);
 mesh(box(0.21, 0.46, 0.45), M.black, 0.36, 0.25, 0, pc);
 const glassSide = mesh(new THREE.PlaneGeometry(0.4, 0.38), std('#141a2e', { emissive: '#3b64b4', emissiveIntensity: 0.45, roughness: 0.2 }), 0.252, 0.26, 0, pc);
 glassSide.rotation.y = -Math.PI / 2;
 for (const y of [0.16, 0.36]) mesh(new THREE.TorusGeometry(0.06, 0.008, 8, 28), std('#000000', { emissive: '#8fa6f0', emissiveIntensity: 1.2 }), 0.25, y, 0.05, pc).rotation.y = Math.PI / 2;
-tag(pc, 'PC', "Écran à environ 75 cm des yeux, le haut de l'écran à hauteur du regard. La tour est au sol contre le mur : câbles courts jusqu'à la prise et air libre pour le refroidissement. Depuis la porte, on ne voit que le dos de l'écran.");
+tag(pc, 'PC', "Écran à environ 75 cm des yeux, le haut de l'écran à hauteur du regard. La tour est au sol sous le bureau, côté lit : câbles courts le long du mur. La fenêtre est dans le dos : prenez un écran mat ou tirez le voilage s'il y a des reflets.");
 
 // Desk chair, facing the desk
-const chair = group(scene, W / 2 - 0.65, 0, DZ - 0.66);
+const chair = group(scene, DX - 0.66, 0, DZ, Math.PI / 2);
 for (let i = 0; i < 5; i++) {
   const a = i / 5 * TAU;
   mesh(box(0.3, 0.03, 0.045), M.black, Math.cos(a) * 0.15, 0.07, Math.sin(a) * 0.15, chair).rotation.y = -a;
@@ -459,10 +459,10 @@ mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.36, 12), M.metal, 0, 0.26, 0, ch
 mesh(rbox(0.52, 0.09, 0.5, 0.04), M.velvet, 0, 0.47, 0, chair);
 mesh(rbox(0.5, 0.72, 0.08, 0.04), M.velvet, 0, 0.92, -0.27, chair).rotation.x = -0.12;
 for (const sx of [-1, 1]) { mesh(box(0.03, 0.2, 0.03), M.black, sx * 0.27, 0.6, -0.05, chair); mesh(rbox(0.06, 0.03, 0.26, 0.012), M.black, sx * 0.27, 0.7, -0.02, chair); }
-tag(chair, 'Chaise de bureau', "Près de 80 cm entre le bureau et le pied du lit : on recule et on se lève sans toucher le lit.");
+tag(chair, 'Chaise de bureau', "Elle recule vers l'espace libre devant la fenêtre, pas vers le lit : on se lève sans rien toucher.");
 
 // White wireless headset, standing on the desk
-const hs = group(scene, W / 2 - 0.6 - 0.48, 0.835, DZ + 0.1);
+const hs = group(scene, DX + 0.1, 0.835, DZ + 0.48, Math.PI / 2);
 mesh(new THREE.TorusGeometry(0.085, 0.016, 10, 32, Math.PI), M.white, 0, 0, 0, hs);
 for (const s of [-1, 1]) {
   mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.035, 24), M.white, s * 0.085, -0.02, 0, hs).rotation.z = Math.PI / 2;
@@ -477,7 +477,7 @@ const rug = group(scene, -0.62, 0, 0.35);
 mesh(box(1.2, 0.012, 1.72), std('#ffffff', { map: tex(rugCanvas()), roughness: 1 }), 0, 0.006, 0, rug).castShadow = false;
 const frMat = std('#ffffff', { map: tex(fringe()), alphaTest: 0.3, roughness: 1 });
 for (const s of [-1, 1]) { const f = mesh(new THREE.PlaneGeometry(1.2, 0.05), frMat, 0, 0.004, s * 0.885, rug); f.rotation.set(-Math.PI / 2, 0, s > 0 ? 0 : Math.PI); f.castShadow = false; }
-tag(rug, 'Espace libre', "Environ 1,4 × 2 m dégagés devant la porte-fenêtre : on l'ouvre sans rien déplacer, et il reste de la place pour la prière, le sport ou s'habiller. Votre tapis à médaillon y trouve sa place.");
+tag(rug, 'Espace libre', "Environ 1,3 × 2 m dégagés devant la porte-fenêtre : on l'ouvre sans rien déplacer, et il reste de la place pour la prière, le sport ou s'habiller. Votre tapis à médaillon y trouve sa place.");
 
 // ---------- calligraphy frames ----------
 function framed(parent, x, y, z, ry) {
@@ -488,8 +488,8 @@ function framed(parent, x, y, z, ry) {
   mesh(new THREE.PlaneGeometry(w * 0.62, h * 0.42), std('#ffffff', { map: callTex, bumpMap: callTex, bumpScale: 1.5, metalness: 0.7, roughness: 0.38 }), 0, 0, 0.0385, f);
   return tag(f, 'Calligraphie', 'Basmala en relief argenté, gardée au-dessus du lit.');
 }
-framed(G.far, W / 2 - BW / 2 - 0.01, 1.55, -L / 2, 0);
-framed(G.right, W / 2, 1.6, -0.9, -Math.PI / 2);
+framed(G.far, W / 2 - 0.01 - HB - BL / 2, 1.55, -L / 2, 0);
+framed(G.right, W / 2, 1.6, -L / 2 + 0.01 + BW / 2, -Math.PI / 2);
 
 // ---------- window and sheer curtains (left wall) ----------
 const win = group(G.left, -W / 2);
@@ -506,7 +506,7 @@ curtain.rotation.y = Math.PI / 2;
 curtain.castShadow = false;
 curtain.renderOrder = 2;
 mesh(box(0.03, 0.03, 3.62), M.white, -W / 2 + 0.085, 2.57, -0.29, G.left).castShadow = false;
-tag(G.left, 'Porte-fenêtre', 'Rien n’est posé devant : elle reste accessible et la lumière entre par le côté du bureau.');
+tag(G.left, 'Porte-fenêtre', 'Rien n’est posé devant : les deux battants s’ouvrent en grand. C’est ce que vous voyez depuis le lit.');
 
 // ---------- ceiling pendant ----------
 const pend = group(G.ceil, bulb.position.x, 0, bulb.position.z);
@@ -553,15 +553,15 @@ const door = group(G.near);
 mesh(box(0.8, 2.03, 0.04), M.oak, 0.75, 1.015, L / 2 - 0.005, door);
 for (const [w, h, x, y] of [[0.07, 2.1, 0.315, 1.05], [0.07, 2.1, 1.185, 1.05], [0.94, 0.07, 0.75, 2.065]]) mesh(box(w, h, 0.02), M.oak, x, y, L / 2 - 0.02, door);
 mesh(box(0.12, 0.018, 0.02), M.metal, 0.46, 1.0, L / 2 - 0.045, door);
-tag(door, 'Porte', "Son débattement reste libre : le bureau s'arrête juste avant.");
+tag(door, 'Porte', "Son débattement reste libre : en entrant, on arrive directement dans l'espace dégagé.");
 
 // ---------- interaction ----------
 const V = {
   ensemble: [[-3.3, 4.3, 4.6], [0.1, 0.45, -0.35]],
   plan: [[0, 7.2, 0.01], [0, 0, 0]],
-  porte: [[0.45, 2.05, 2.05], [-0.35, 0.45, -1.2]],
-  bureau: [[0.65, 1.2, 0.24], [0.65, 1.05, 1.6]],
-  lit: [[0.15, 1.1, -1.5], [-0.95, 0.85, 0.95]],
+  porte: [[0.6, 1.75, 2.05], [-0.5, 0.6, -1.0]],
+  bureau: [[0.2, 1.2, 0.47], [1.3, 1.05, 0.47]],
+  lit: [[0.95, 1.05, -1.4], [-1.3, 0.95, 0.15]],
 };
 const view = name => {
   const [p, t] = V[name].map(a => new THREE.Vector3(...a));
