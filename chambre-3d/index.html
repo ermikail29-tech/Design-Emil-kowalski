@@ -514,6 +514,10 @@ for (let k = 0; k <= 5; k++) mesh(box(SD, CT, SW - 2 * CT), WHT, 0, k === 5 ? CH
 [['#d9b98a', -0.08, 0.05, 0.1], ['#e9e5dd', 0, 0.045, 0.12], ['#2a2b2e', 0.08, 0.04, 0.09]].forEach(([c, dz, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), 0, cubY(3) + h / 2, dz, col)); // perfumes
 tag(col, 'Colonne ouverte 32 × 30 × 170', "Dans le creux entre la fenêtre et la tête du lit, collée au mur, face tournée vers la pièce : on y accède debout, depuis le pied du lit. Cinq cases ouvertes pour les cahiers A4 et les parfums. À fixer au mur : une colonne haute et étroite bascule facilement.");
 
+// grey wood deck filling the nook behind the column, up to the bed base height
+const deck = mesh(box(0.36, 0.42, 0.9), std('#ffffff', { map: tex(woodCanvas('#8d8f91')), roughness: 0.6 }), -W / 2 + 0.01 + 0.18, 0.21, -L / 2 + 0.01 + 0.45, scene);
+tag(deck, 'Plancher gris', "Il comble le creux entre l'étagère et le mur du fond, à côté de la tête de lit : un bloc de bois gris plein, à la hauteur du sommier. Il n'y a plus de vide où les affaires tombent.");
+
 // coat/bag rail on the wall strip between the wardrobe and the door
 const hooks = group(G.near, 0.205, 1.6, L / 2);
 mesh(box(0.24, 0.06, 0.015), M.black, 0, 0, -0.0075, hooks);
