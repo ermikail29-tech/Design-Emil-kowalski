@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, des colonnes blanches à cases ouvertes le long du lit côté tête et dans le creux de la tête de lit, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -348,10 +348,10 @@ mesh(rbox(BW + 0.04, 0.07, BL * 0.72, 0.035, 4), M.linen, 0, 0.52, BL * 0.14, be
 mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), M.bedVelvet, 0, 0.535, BL / 2 - 0.3, bed);
 for (const x of [-0.28, 0.28]) mesh(rbox(0.52, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
 mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
-tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. Les colonnes latérales longent la moitié côté tête : on monte dans le lit côté pieds, entre elles et le bureau. Le cadre est à 18 cm du sol : des boîtes à chaussures plates passent dessous. Son bord arrive à environ 10 cm du bout du bureau : la pièce est juste, il n'y a pas de passage entre les deux.");
+tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. Le cadre est à 18 cm du sol : des boîtes à chaussures plates passent dessous. Son bord arrive à environ 10 cm du bout du bureau : la pièce est juste, il n'y a pas de passage entre les deux.");
 const shoes = group(bed); // flat shoe boxes under the frame, pulled out from the room side
 for (const z of [0.125, 0.485]) mesh(box(0.55, 0.11, 0.36), std('#b9a98f', { roughness: 1 }), -0.3, 0.005, z, shoes);
-tag(shoes, 'Boîtes à chaussures sous le lit', "Deux boîtes plates (environ 11 cm de haut) sous le cadre, côté pieds, entre les colonnes et le bureau : on les tire sans déplacer quoi que ce soit. Il faut 15 à 20 cm de dégagement sous votre vrai lit : sinon, des rehausseurs de pieds.");
+tag(shoes, 'Boîtes à chaussures sous le lit', "Deux boîtes plates (environ 11 cm de haut) sous le cadre, côté pieds : on les tire sans déplacer quoi que ce soit. Il faut 15 à 20 cm de dégagement sous votre vrai lit : sinon, des rehausseurs de pieds.");
 
 // Desk 120×80 against the right wall, right after the door's swing; the user faces the wall, window behind
 const DD = 0.8, DX = W / 2 - 0.01 - DD / 2, DZ = 0.2;
@@ -503,26 +503,6 @@ for (let st = 0; st < 6; st++) {
 tag(plant, 'Plante retombante', 'Sur l\'étagère : la seule touche de vert de la pièce, comme sur vos photos.');
 const bigFrame = frame(G.far, 1.2, 0.6, 'mist', 0.215, 1.3, -L / 2 + 0.005, 0);
 tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre noir fin et passe-partout blanc. Il est centré sur le lit, bas à 130 cm : 10 cm au-dessus de la LED derrière le lit.');
-
-// white open-cubby columns (5 cubbies, 30 wide x 170 high): a row along the bed's room side (head half, fronts facing the room) + a block filling the void at the bed head
-const WHT = std('#f4f3f0', { roughness: 0.55 }), CH5 = 1.7, CT = 0.018, CUB = (CH5 - 6 * CT) / 5, cubY = k => CT + k * (CUB + CT);
-function column(parent, z, w, d) { // local +x = front; w along local z
-  const g = group(parent, 0, 0, z);
-  for (const sz of [-1, 1]) mesh(box(d, CH5, CT), WHT, 0, CH5 / 2, sz * (w / 2 - CT / 2), g);
-  mesh(box(0.008, CH5, w), WHT, -d / 2 + 0.004, CH5 / 2, 0, g);
-  for (let k = 0; k <= 5; k++) mesh(box(d, CT, w - 2 * CT), WHT, 0, k === 5 ? CH5 - CT / 2 : cubY(k) - CT / 2, 0, g);
-  return g;
-}
-const side = group(scene, -0.845 + 0.45, 0, -0.49 + 0.14, -Math.PI / 2); // 3 columns along the bed side
-[-0.3, 0, 0.3].forEach(z => column(side, z, 0.3, 0.28));
-[[-0.3, 1], [0, 1], [-0.3, 2], [0.3, 3]].forEach(([z, k]) => { // A4 notebooks in three cubbies
-  ['#7b7f86', '#d9d4ca', '#a67c50'].forEach((c, i) => mesh(box(0.24, 0.012, 0.2), std(c, { roughness: 0.9 }), -0.01, cubY(k) + 0.006 + i * 0.013, z + (i - 1) * 0.01, side));
-});
-[['#d9b98a', -0.08, 0.05, 0.1], ['#e9e5dd', 0, 0.045, 0.12], ['#2a2b2e', 0.08, 0.04, 0.09]].forEach(([c, dz, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), 0, cubY(3) + h / 2, 0.3 + dz, side)); // perfumes
-tag(side, 'Colonnes ouvertes latérales 3 × 30 × 28 × 170', "Le long du côté du lit, moitié côté tête, fronts tournés vers la pièce : cinq cases ouvertes par colonne, cahiers A4 et parfums à portée de main, debout. Blanc, comme votre photo. Il prend 28 cm sur le passage : on monte dans le lit côté pieds. À fixer au mur : trois colonnes hautes et étroites basculent facilement.");
-const nook = group(scene, -W / 2 + 0.01 + 0.17, 0, -L / 2 + 0.01 + BW / 2); // 4 columns filling the 38 cm void at the bed head, fronts facing the bed
-[-0.45, -0.15, 0.15, 0.45].forEach(z => column(nook, z, 0.3, 0.34));
-tag(nook, 'Colonnes de tête de lit', "Elles comblent le vide de 38 cm entre la fenêtre et la tête du lit. Les deux cases du haut, au-dessus de la tête de lit, sont accessibles depuis le lit ; les trois du bas sont presque inaccessibles : y mettre le moins utile. À fixer au mur.");
 
 // coat/bag rail on the wall strip between the wardrobe and the door
 const hooks = group(G.near, 0.205, 1.6, L / 2);
