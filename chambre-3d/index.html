@@ -510,13 +510,10 @@ const column = (mat, w, h, d, x, z, ry) => {
   for (let k = 0; k <= 5; k++) mesh(box(d, CT, w - 2 * CT), mat, 0, k === 5 ? h - CT / 2 : CT + k * (cu + CT) - CT / 2, 0, g);
   return g;
 };
-// dark-oak column 40 x 28 x 237 (same wood as the desk) against the desk wall, between the bed foot (z -0.52) and the desk (z -0.11)
-const colO = column(M.oak, 0.4, 2.37, 0.28, W / 2 - 0.01 - 0.14, -0.315, Math.PI);
-tag(colO, 'Colonne chêne foncé 40 × 28 × 237', "Même chêne foncé que le bureau, la porte et le placard, entre le pied du lit et le bureau. Cinq cases ouvertes, face tournée vers la pièce. À fixer au mur : une colonne de 2,37 m bascule facilement.");
+// dark-oak column 40 x 28 x 256 (same wood as the desk, same height as the wardrobe) against the desk wall, between the bed foot (z -0.52) and the desk (z -0.11)
+const colO = column(M.oak, 0.4, 2.56, 0.28, W / 2 - 0.01 - 0.14, -0.315, Math.PI);
+tag(colO, 'Colonne chêne foncé 40 × 28 × 256', "Même chêne foncé que le bureau, la porte et le placard, et même hauteur que le placard (jusqu'au plafond), entre le pied du lit et le bureau. Cinq cases ouvertes, face tournée vers la pièce. À fixer au mur : une colonne de 2,56 m bascule facilement.");
 
-// grey wood deck filling the nook next to the bed head, up to the bed base height
-const deck = mesh(box(0.36, 0.365, 0.9), std('#ffffff', { map: tex(woodCanvas('#8c8985')), roughness: 0.6 }), -W / 2 + 0.01 + 0.18, 0.1825, -L / 2 + 0.01 + 0.45, scene);
-tag(deck, 'Plancher gris', "Il comble le creux entre la fenêtre et la tête de lit : un bloc de bois gris plein, à la hauteur du sommier. Il n'y a plus de vide où les affaires tombent.");
 
 // frameless cloud-shaped mirror 43 x 71 cm (outline traced from the chosen product photo) on the wall strip between the wardrobe and the door; local +z = into the room
 const mir = group(G.near, 0.2975, 1.5, L / 2, Math.PI);
