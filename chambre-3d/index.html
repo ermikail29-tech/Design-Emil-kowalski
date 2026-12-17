@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, dans l’angle au pied du lit un lampadaire en lin et un miroir en pied.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, au pied du lit un banc-coffre en chêne foncé.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -503,19 +503,14 @@ tag(plant, 'Plante retombante', 'Sur l\'étagère : la seule touche de vert de l
 const bigFrame = frame(G.far, 1.2, 0.6, 'mist', -0.155, 1.3, -L / 2 + 0.005, 0);
 tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre noir fin et passe-partout blanc. Il est centré sur le lit, bas à 130 cm : 10 cm au-dessus de la LED derrière le lit.');
 
-// corner at the bed foot: linen floor lamp + leaning full-length mirror
-const LX = W / 2 - 0.19, LZ = -L / 2 + 0.2, shadeMat = std('#e6dccb', { roughness: 1, side: THREE.DoubleSide, emissive: '#ffa860', emissiveIntensity: 0 });
-const floorLamp = group(scene, LX, 0, LZ);
-mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.015, 32), M.black, 0, 0.0075, 0, floorLamp);
-mesh(new THREE.CylinderGeometry(0.007, 0.007, 1.5, 10), M.black, 0, 0.765, 0, floorLamp);
-tag(floorLamp, 'Lampadaire abat-jour lin', "Dans l'angle au pied du lit, à la place du plafonnier : lumière chaude 2700 K pour lire ou pour le soir. Environ 25 cm de large, il ne gêne pas le passage.");
-mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.28, 32, 1, true), shadeMat, LX, 1.62, LZ, scene).castShadow = false;
-lamp('#ffb070', 0.7, LX, 1.6, LZ);
-const mirror = group(G.right, W / 2 - 0.1, 0.02, -0.95, -Math.PI / 2), mg2 = group(mirror);
-mg2.rotation.x = -0.05; // top leans on the wall
-mesh(box(0.5, 1.6, 0.025), M.black, 0, 0.8, 0.0125, mg2);
-mesh(new THREE.PlaneGeometry(0.46, 1.56), std('#dfe6ea', { metalness: 1, roughness: 0.08 }), 0, 0.8, 0.026, mg2).castShadow = false;
-tag(mirror, 'Miroir en pied', "Appuyé au mur à côté du lampadaire : il agrandit visuellement la pièce et renvoie la lumière de la fenêtre.");
+// storage bench-chest at the bed foot (35 cm deep x 110 cm wide, same dark oak as the desk)
+const chest = group(scene, W / 2 - 0.175, 0, -L / 2 + 0.6);
+mesh(box(0.35, 0.05, 1.1), M.black, 0, 0.025, 0, chest); // recessed plinth
+mesh(box(0.35, 0.36, 1.08), M.oak, 0, 0.23, 0, chest);
+mesh(box(0.36, 0.04, 1.1), M.oak, 0, 0.43, 0, chest); // lid, slight overhang
+mesh(box(0.012, 0.012, 1.06), M.black, -0.176, 0.395, 0, chest); // shadow gap under the lid
+mesh(box(0.01, 0.02, 0.16), M.black, -0.176, 0.35, 0, chest); // finger-pull handle
+tag(chest, 'Banc-coffre 35 × 110', "Au pied du lit, dans les 38 cm qui restaient : on s'assoit dessus pour s'habiller et il range couette, linge ou accessoires PlayStation. Même chêne foncé que le bureau. À faire faire sur mesure : 35 cm de profondeur est rare en magasin.");
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
@@ -720,7 +715,6 @@ renderer.setAnimationLoop(now => {
   hemi.intensity = mix(0.75, 0.1); sun.intensity = mix(2.1, 0.05); 
   scene.environmentIntensity = mix(0.45, 0.08);
   warm.emissiveIntensity = nk * 2.5;
-  shadeMat.emissiveIntensity = nk * 0.9;
   for (const [l, i] of lamps) l.intensity = nk * i;
   for (const [m, o] of halos) m.opacity = nk * o;
   for (const g of panes) g.material.emissiveIntensity = mix(0.35, 0.03);
