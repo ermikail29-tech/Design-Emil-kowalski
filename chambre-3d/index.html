@@ -503,21 +503,21 @@ tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre 
 
 // white open-cubby column (32 x 30 x 170, 5 cubbies) in the bed-head nook, against the window wall, front facing the room
 const WHT = std('#f4f3f0', { roughness: 0.55 }), CH5 = 1.7, CT = 0.018, CUB = (CH5 - 6 * CT) / 5, cubY = k => CT + k * (CUB + CT), SW = 0.32, SD = 0.3;
-const column = (mat, w, x, z, ry) => { // open 5-cubby column: local +x = front, local z = width
-  const g = group(scene, x, 0, z, ry);
-  for (const sz of [-1, 1]) mesh(box(SD, CH5, CT), mat, 0, CH5 / 2, sz * (w / 2 - CT / 2), g);
-  mesh(box(0.008, CH5, w), mat, -SD / 2 + 0.004, CH5 / 2, 0, g);
-  for (let k = 0; k <= 5; k++) mesh(box(SD, CT, w - 2 * CT), mat, 0, k === 5 ? CH5 - CT / 2 : cubY(k) - CT / 2, 0, g);
+const column = (mat, w, h, d, x, z, ry) => { // open 5-cubby column: local +x = front, local z = width
+  const g = group(scene, x, 0, z, ry), cu = (h - 6 * CT) / 5;
+  for (const sz of [-1, 1]) mesh(box(d, h, CT), mat, 0, h / 2, sz * (w / 2 - CT / 2), g);
+  mesh(box(0.008, h, w), mat, -d / 2 + 0.004, h / 2, 0, g);
+  for (let k = 0; k <= 5; k++) mesh(box(d, CT, w - 2 * CT), mat, 0, k === 5 ? h - CT / 2 : CT + k * (cu + CT) - CT / 2, 0, g);
   return g;
 };
-const col = column(WHT, SW, -W / 2 + 0.01 + SW / 2, -L / 2 + 0.01 + BW - SD / 2, -Math.PI / 2);
+const col = column(WHT, SW, CH5, SD, -W / 2 + 0.01 + SW / 2, -L / 2 + 0.01 + BW - SD / 2, -Math.PI / 2);
 [1, 2].forEach(k => ['#7b7f86', '#d9d4ca', '#a67c50'].forEach((c, i) => mesh(box(0.24, 0.012, 0.2), std(c, { roughness: 0.9 }), -0.01, cubY(k) + 0.006 + i * 0.013, (i - 1) * 0.01, col))); // A4 notebooks
 [['#d9b98a', -0.08, 0.05, 0.1], ['#e9e5dd', 0, 0.045, 0.12], ['#2a2b2e', 0.08, 0.04, 0.09]].forEach(([c, dz, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), 0, cubY(3) + h / 2, dz, col)); // perfumes
 tag(col, 'Colonne ouverte 32 × 30 × 170', "Dans le creux entre la fenêtre et la tête du lit, collée au mur, face tournée vers la pièce : on y accède debout, depuis le pied du lit. Cinq cases ouvertes pour les cahiers A4 et les parfums. À fixer au mur : une colonne haute et étroite bascule facilement.");
 
-// dark-oak column (same wood as the desk) beside the desk end, door side: fills the 29 cm between the desk and the door swing (door leaf opens to z = 1.11)
-const colO = column(M.oak, 0.29, W / 2 - 0.01 - SD / 2, 0.95, Math.PI);
-tag(colO, 'Colonne chêne foncé 29 × 30 × 170', "Même chêne foncé que le bureau, la porte et le placard. Collée au mur, juste après le bout du bureau et avant le battement de la porte (1,5 cm de jeu quand elle est ouverte à fond). Cinq cases ouvertes. À fixer au mur : une colonne haute et étroite bascule facilement.");
+// dark-oak column 40 x 28 x 237 (same wood as the desk) against the desk wall, right after the desk end, door side; it sits within 9.5 cm of the door swing if the hinge is on the wall side
+const colO = column(M.oak, 0.4, 2.37, 0.28, W / 2 - 0.01 - 0.14, 1.005, Math.PI);
+tag(colO, 'Colonne chêne foncé 40 × 28 × 237', "Même chêne foncé que le bureau, la porte et le placard, au bout du bureau côté porte. Cinq cases ouvertes. À fixer au mur : une colonne de 2,37 m bascule facilement. Attention à la porte : si ses charnières sont du côté du mur, elle ne s'ouvre qu'à environ 58° au lieu de 90°.");
 
 // grey wood deck filling the nook behind the column, up to the bed base height
 const deck = mesh(box(0.36, 0.365, 0.9), std('#ffffff', { map: tex(woodCanvas('#8c8985')), roughness: 0.6 }), -W / 2 + 0.01 + 0.18, 0.1825, -L / 2 + 0.01 + 0.45, scene);
