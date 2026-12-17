@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » en 60-30-10 : 60 % gris chaud clair (murs, plafond, parquet, tapis), 30 % bois (chêne foncé du bureau, du placard et de la porte, lattes plus chaudes) et anthracite chaud derrière le lit, 10 % noir mat (plaid du lit, lampes, cadres, pieds du bureau, chaise). Tous les gris ont un sous-ton chaud pour s’accorder au bois. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince et une lampe de lecture murale.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec une plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince et une lampe de lecture murale.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -280,6 +280,7 @@ function lines(w, h, draw) {
   draw(g, w, h);
   return c;
 }
+const knitRibs = lines(64, 64, (g, w, h) => { g.lineWidth = 12; for (const x of [8, 24, 40, 56]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } });
 const backChannel = lines(128, 256, (g, w, h) => { g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke(); });
 
 // ---------- materials ----------
@@ -346,7 +347,7 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(box(0.05, 0.18, 0.05), 
 mesh(rbox(BW, 0.24, BL, 0.04), M.bedVelvet, 0, 0.2, 0, bed);
 mesh(rbox(BW - 0.05, 0.2, BL - 0.05, 0.06, 4), M.white, 0, 0.41, 0, bed);
 mesh(rbox(BW + 0.04, 0.07, BL * 0.72, 0.035, 4), M.linen, 0, 0.52, BL * 0.14, bed);
-mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), M.plaid, 0, 0.535, BL / 2 - 0.3, bed);
+mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), bumped(knitRibs, [20, 3], 1.6, M.plaid), 0, 0.535, BL / 2 - 0.3, bed);
 for (const x of [-0.28, 0.28]) mesh(rbox(0.52, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
 mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
 tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. Le cadre est à 18 cm du sol : des boîtes à chaussures plates passent dessous. Son bord arrive à environ 10 cm du bout du bureau : la pièce est juste, il n'y a pas de passage entre les deux.");
@@ -487,9 +488,7 @@ const shelfG = group(G.right);
 mesh(box(0.16, 0.035, 1.2), M.black, W / 2 - 0.08, 1.5775, DZ, shelfG);
 mesh(box(0.012, 0.01, 1.1), warm, W / 2 - 0.14, 1.555, DZ, G.right).castShadow = false; // warm 2700 K LED under the lip, grazing the slats
 halo(1.2, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], G.right);
-frame(shelfG, 0.4, 0.5, 'sun', W / 2 - 0.035, 1.595, DZ + 0.12, -Math.PI / 2, -0.1);
-frame(shelfG, 0.3, 0.4, 'forest', W / 2 - 0.035, 1.595, DZ - 0.28, -Math.PI / 2, -0.1);
-tag(shelfG, 'Étagère noire, cadres et plante', 'Pose sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Deux cadres noirs à passe-partout blanc (un seul avec une touche ambre) et une plante retombante.');
+tag(shelfG, 'Étagère noire et plante', 'Pose sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Elle ne porte que la plante : le seul grand cadre est au-dessus du lit.');
 const leafMats = ['#3d5a3a', '#587a4c'].map(c => std(c, { roughness: 0.8 })), leafG = new THREE.SphereGeometry(1, 8, 6);
 const plant = group(G.right);
 mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.09, 20), std('#2b2a28', { roughness: 0.7 }), W / 2 - 0.085, 1.64, DZ + 0.5, plant);
@@ -501,7 +500,7 @@ for (let st = 0; st < 6; st++) {
     l.scale.set(0.014, 0.03, 0.009); l.rotation.z = (rand() - 0.5) * 0.8; l.castShadow = false;
   }
 }
-tag(plant, 'Plante retombante', 'Sur l\'étagère : la seule touche de vert de la pièce, comme sur vos photos.');
+tag(plant, 'Pothos (plante retombante)', 'Sur l\'étagère : la seule plante et la seule touche de vert de la pièce. Le pothos pousse avec peu de lumière, supporte les oublis d\'arrosage (un arrosage par semaine ou moins) et retombe naturellement. Attention : il est toxique pour les chats et les chiens. Contrairement à ce qu\'on lit partout, une plante ne nettoie pas l\'air d\'une chambre (revue de Cummings et Waring, 2019) : pour l\'air, il faut aérer 10 minutes par jour. Elle est là pour la vue et l\'ambiance.');
 const bigFrame = frame(G.far, 1.2, 0.6, 'mist', 0.215, 1.3, -L / 2 + 0.005, 0);
 tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre noir fin et passe-partout blanc. Il est centré sur le lit, bas à 130 cm : 10 cm au-dessus de la LED derrière le lit.');
 
@@ -540,7 +539,7 @@ tag(pend, 'Plafonnier plat opale Ø 45', "Un disque opale blanc de 45 cm collé 
 const pendMats = [pend.material]; // the clone made by tag(): it is the one that glows at night
 lamp('#ffb468', 1.2, 0, H - 0.3, 0);
 
-// ---------- task lights: clamp desk lamp (3800 K, on the bed-side end of the desk: nothing on the top) and wall reading lamp (2700 K, above the pillows) ----------
+// ---------- task lights: clamp desk lamp (2700 K, on the bed-side end of the desk: nothing on the top) and wall reading lamp (2700 K, above the pillows) ----------
 const rod = (a, b, r, mat, parent) => {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
   const m = mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), mat, (A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2, parent);
@@ -564,8 +563,8 @@ mesh(box(0.05, 0.008, 0.06), M.black, DB[0], 0.7185, DB[2] + 0.03, deskLamp); //
 const J0 = [DB[0], 0.93, DB[2] + 0.03], J1 = [DB[0] - 0.05, 1.19, DB[2] + 0.1], J2 = [DB[0] - 0.24, 1.08, DB[2] + 0.2];
 rod([DB[0], DB[1], J0[2]], J0, 0.008, M.black, deskLamp); rod(J0, J1, 0.007, M.black, deskLamp); rod(J1, J2, 0.007, M.black, deskLamp);
 [J0, J1, J2].forEach(j => joint(j, deskLamp));
-lampHead(deskLamp, J2, [J2[0] - 0.03, 0.76, J2[2] + 0.1], '#ffe3c2', 1.3, '#ffe3c2');
-tag(deskLamp, 'Lampe de bureau à pince', "Pincée sur le bout du bureau côté lit, contre le mur : aucune place prise sur le plateau, qui reste libre pour les devoirs. Bras articulé noir, lumière neutre 3800 K (les sources conseillent 3500 à 4000 K pour travailler), à allumer seulement pour les devoirs. Dans la maquette elle s'allume avec « Soir ».");
+lampHead(deskLamp, J2, [J2[0] - 0.03, 0.76, J2[2] + 0.1], '#ffb468', 1.3, '#ffb468');
+tag(deskLamp, 'Lampe de bureau à pince', "Pincée sur le bout du bureau côté lit, contre le mur : aucune place prise sur le plateau, qui reste libre pour les devoirs. Bras articulé noir, ampoule 2700 K comme tout le reste de la pièce : une seule teinte de lumière. Si elle fatigue pour écrire, passer à une ampoule 3000 à 3500 K. Dans la maquette elle s'allume avec « Soir ».");
 const readLamp = group(G.far);
 mesh(box(0.05, 0.14, 0.015), M.black, -0.62, 1.36, -L / 2 + 0.0075, readLamp); // wall plate
 const R1 = [-0.62, 1.36, -L / 2 + 0.015], R2 = [-0.62, 1.36, -1.5], R3 = [-0.55, 1.3, -1.32];
