@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit un miroir organique à l’entrée.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit un miroir organique à l’entrée et une suspension en lattes de chêne au centre.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -442,7 +442,7 @@ curtain.renderOrder = 2;
 mesh(box(0.03, 0.03, CW + 0.04), M.white, -W / 2 + 0.085, 2.57, CZ, G.left).castShadow = false;
 tag(G.left, 'Porte-fenêtre 116 × 205', 'Rien n’est posé devant : le tapis longe la fenêtre et le lit s’arrête à environ 25 cm de son bord, côté fond de la pièce.');
 
-// ---------- evening mood (« Soir »): warm 2700 K LED layers, no ceiling light ----------
+// ---------- evening mood (« Soir »): warm 2700 K LED layers + the oak-slat pendant ----------
 const gradTex = radial => {
   const c = cv(128, 128), g = c.getContext('2d');
   const gr = radial ? g.createRadialGradient(64, 64, 0, 64, 64, 64) : g.createLinearGradient(0, 128, 0, 0);
@@ -531,6 +531,22 @@ const blob = (sx, sy) => new THREE.Shape(new THREE.CatmullRomCurve3([[0, 0.4], [
 mesh(new THREE.ExtrudeGeometry(blob(1.6, 1.233), { depth: 0.014, bevelEnabled: false }), M.black, 0, 0, 0, mir).castShadow = false;
 mesh(new THREE.ShapeGeometry(blob(1.5, 1.2)), std('#dfe6ea', { metalness: 1, roughness: 0.04 }), 0, 0, 0.0145, mir).castShadow = false;
 tag(mir, 'Miroir organique 36 × 96', "Découpé à main levée, mince liseré noir, sur le petit mur de 48,5 cm entre le placard et la porte, au-dessus de l'interrupteur. On se voit en sortant.");
+
+// ---------- ceiling pendant: drum of oak tasseaux like the slat wall (2 x 2 cm, 2 cm gaps), black hoops, glowing liner; canopy and cable belong to the ceiling group, the drum hangs in the scene so it stays visible in the cutaway ----------
+const LX = -0.15, LZ = 0.1, PR = 0.2, pend = group(scene, LX, 0, LZ);
+const hoopMat = std('#17181a', { roughness: 0.6, side: THREE.DoubleSide });
+const linerMat = () => std('#efe5d2', { emissive: '#ffb468', emissiveIntensity: 0, roughness: 1, side: THREE.DoubleSide, name: 'glow' });
+for (const y of [1.96, 2.24]) mesh(new THREE.CylinderGeometry(PR + 0.012, PR + 0.012, 0.02, 48, 1, true), hoopMat, 0, y, 0, pend).castShadow = false;
+for (let k = 0; k < 32; k++) { const t = k / 32 * 2 * Math.PI; const sl = mesh(box(0.02, 0.26, 0.02), slatMat, PR * Math.cos(t), 2.1, PR * Math.sin(t), pend); sl.rotation.y = Math.PI / 2 - t; sl.castShadow = false; }
+mesh(new THREE.CylinderGeometry(PR - 0.02, PR - 0.02, 0.26, 48, 1, true), linerMat(), 0, 2.1, 0, pend).castShadow = false;
+mesh(new THREE.CircleGeometry(PR - 0.02, 40), linerMat(), 0, 1.975, 0, pend).rotation.x = Math.PI / 2;
+mesh(new THREE.CircleGeometry(PR + 0.012, 40), hoopMat, 0, 2.25, 0, pend).rotation.x = -Math.PI / 2;
+tag(pend, 'Suspension en lattes de chêne', "Un cylindre de tasseaux de chêne 2 × 2 cm, comme les lattes du bureau, avec deux cerclages noirs. Au centre de la pièce, le bas à environ 1,95 m du sol. Le soir, la lumière chaude filtre entre les lattes.");
+const pendMats = []; // the clones made by tag(): they are the ones that glow at night
+pend.traverse(o => { if (o.isMesh && o.material.name === 'glow') pendMats.push(o.material); });
+mesh(new THREE.CylinderGeometry(0.0025, 0.0025, H - 2.25, 6), M.black, LX, (H + 2.25) / 2, LZ, G.ceil).castShadow = false;
+mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.025, 32), M.black, LX, H - 0.0125, LZ, G.ceil).castShadow = false;
+lamp('#ffb468', 1.4, LX, 2.0, LZ);
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
@@ -735,6 +751,7 @@ renderer.setAnimationLoop(now => {
   hemi.intensity = mix(0.75, 0.1); sun.intensity = mix(2.1, 0.05); 
   scene.environmentIntensity = mix(0.45, 0.08);
   warm.emissiveIntensity = nk * 2.5;
+  for (const m of pendMats) m.emissiveIntensity = nk * 0.9;
   for (const [l, i] of lamps) l.intensity = nk * i;
   for (const [m, o] of halos) m.opacity = nk * o;
   for (const g of panes) g.material.emissiveIntensity = mix(0.35, 0.03);
