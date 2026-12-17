@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuisine en U en 3D</title>
+<meta name="claude:search" content="Interactive 3D model of a U-shaped kitchen: taupe matte base and wall cabinets, grey-sand travertine laminate worktop and matching backsplash, black inclined hood over an induction hob, built-in oven, sand-coloured 1.5-bowl sink under the window, white 60 cm floor tiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe8d9,#0e1630);--ink:light-dark(#15214b,#f1ead8);--mut:light-dark(#4d577a,#aab3cf);--pane:light-dark(rgb(255 255 255/.8),rgb(21 33 75/.78));--line:light-dark(rgb(21 33 75/.14),rgb(241 234 216/.16));--acc:#9bb53a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0;touch-action:none}
+#scene canvas{display:block;width:100%;height:100%;outline:none;cursor:grab}
+#load{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mut)}
+header{position:fixed;top:clamp(12px,2vw,24px);left:clamp(12px,2vw,24px);padding:14px 18px;max-width:min(440px,calc(100% - 24px));pointer-events:none;background:var(--pane);border:1px solid var(--line);border-radius:16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header.min p,header.min small{display:none}
+header details{pointer-events:auto;margin-top:4px;font-size:14px;color:var(--mut)}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+header ul{margin:0 0 4px;padding-left:18px;max-height:30vh;overflow-y:auto}
+header li+li{margin-top:4px}
+header.min h1{margin:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;color:var(--mut);font-size:15px}
+header small{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+@media(max-width:600px){header p{font-size:14px}}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px clamp(16px,3vw,32px) max(16px,env(safe-area-inset-bottom));pointer-events:none}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;pointer-events:auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .15s ease,color .15s ease,transform .12s ease-out}
+button:active{transform:scale(.97)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#card{position:relative;width:min(360px,100%);padding:14px 52px 14px 16px;background:var(--pane);border:1px solid var(--line);border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto;animation:in .2s ease-out}
+#card[hidden]{display:none}
+#card b{display:block;font-size:17px}
+#card p{margin:2px 0 0;color:var(--mut);font-size:15px}
+#cx{position:absolute;top:4px;right:4px;width:44px;padding:0;border:0;background:none;font-size:22px;-webkit-backdrop-filter:none;backdrop-filter:none}
+#tip{position:fixed;left:0;top:0;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;pointer-events:none;opacity:0;transform:translate(14px,14px);transition:opacity .12s ease-out;white-space:nowrap}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#card{animation:none}button,#tip{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="scene" role="img" aria-label="Maquette 3D d'une cuisine en U : meubles bas et hauts taupe mat, plan de travail et crédence en stratifié imitation travertin gris sable, hotte noire inclinée au-dessus de la plaque à induction, four encastré dessous, évier couleur sable sous la fenêtre, carrelage blanc"><div id="load">Chargement de la cuisine…</div></div>
+<header>
+<h1>La cuisine en U</h1>
+<p>Les meubles dans la couleur de l'échantillon (taupe mat) avec le plan de travail stratifié travertin gris sable. Glissez pour tourner, pincez pour zoomer, touchez un élément pour voir ce que c'est.</p>
+<details><summary>Ce qu'il y a dans la maquette</summary><ul>
+<li>Façades lisses taupe mat, poignées barres en alu, comme sur le rendu.</li>
+<li>Plan de travail et crédence : stratifié Signature 349, décor imitation travertin gris sable.</li>
+<li>Mur du fond : plaque à induction, four encastré dessous, hotte noire inclinée.</li>
+<li>Mur de gauche : meubles bas à tiroirs et meubles hauts.</li>
+<li>Mur de droite : évier 1,5 bac sous la fenêtre.</li>
+<li>Carrelage blanc 60 × 60, spots encastrés au plafond.</li>
+</ul></details>
+<small>Cotes estimées d'après le rendu : pièce 3,00 × 3,60 m, hauteur 2,50 m.</small>
+</header>
+<div class="dock">
+<div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><button id="cx" aria-label="Fermer">×</button></div>
+<nav aria-label="Points de vue">
+<button data-v="ensemble" aria-pressed="true">Vue d'ensemble</button>
+<button data-v="entree" aria-pressed="false">Depuis l'entrée</button>
+<button data-v="plan" aria-pressed="false">Plan</button>
+<button data-v="plaque" aria-pressed="false">Plaque et hotte</button>
+<button data-v="evier" aria-pressed="false">Évier</button>
+</nav>
+</div>
+<div id="tip"></div>
+<script>setTimeout(()=>{if(!document.body.dataset.ready){const l=document.getElementById('load');if(l)l.textContent="Le modèle 3D n'a pas pu se charger. Vérifiez la connexion puis rechargez la page."}},15000)</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+{
+const $ = id => document.getElementById(id);
+// shortcut: room size estimated from the render, replace with tape-measured values before ordering
+const W = 3.0, L = 3.6, H = 2.5;
+let seed = 11;
+const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2;
+
+await Promise.race([document.fonts.load('800 24px Figtree'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+
+// ---------- renderer ----------
+const host = $('scene');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.5;
+const camera = new THREE.PerspectiveCamera(50, 1, 0.03, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 0.25;
+controls.maxDistance = 12;
+controls.listenToKeyEvents(window);
+
+// ---------- helpers ----------
+const cv = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const tex = (c, rep = [1, 1]) => {
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(...rep);
+  t.anisotropy = 8;
+  return t;
+};
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o });
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+function mesh(geo, mat, x, y, z, parent) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+const group = (parent = scene, x = 0, y = 0, z = 0, ry = 0) => {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  g.rotation.y = ry;
+  parent.add(g);
+  return g;
+};
+
+// ---------- procedural textures ----------
+function travertine() { // grey-sand travertine cut along its layers: wavy horizontal bands and small pores; 2048 px = 2.4 m, seamless left-right
+  const w = 2048, h = 512, c = cv(w, h), g = c.getContext('2d');
+  g.fillStyle = '#d8d2c8'; g.fillRect(0, 0, w, h);
+  const wave = (x, i) => Math.sin(x / w * TAU * 2 + i) * 7 + Math.sin(x / w * TAU * 5 + i * 3) * 3;
+  for (let i = 0; i < 70; i++) { // 45 broad soft bands, then 25 thin darker lines
+    const thin = i >= 45, y = rand() * h, t = thin ? 1 + rand() * 2 : 10 + rand() * 50, a = thin ? 0.08 + rand() * 0.1 : 0.03 + rand() * 0.06;
+    g.fillStyle = thin || rand() < 0.55 ? `rgba(150,140,126,${a})` : `rgba(246,243,237,${a})`;
+    g.beginPath();
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, y + wave(x, i));
+    for (let x = w; x >= 0; x -= 32) g.lineTo(x, y + t + wave(x, i));
+    g.fill();
+  }
+  for (let i = 0; i < 700; i++) {
+    g.fillStyle = `rgba(120,110,96,${0.08 + rand() * 0.14})`;
+    g.beginPath(); g.ellipse(rand() * w, rand() * h, 1 + rand() * 7, 0.5 + rand() * 1.4, 0, 0, TAU); g.fill();
+  }
+  return c;
+}
+function tiles() { // 2 × 2 white 60 cm tiles with faint veins
+  const S = 1024, c = cv(S, S), g = c.getContext('2d');
+  g.fillStyle = '#efede9'; g.fillRect(0, 0, S, S);
+  g.strokeStyle = 'rgba(150,144,136,.16)'; g.lineWidth = 2;
+  for (let i = 0; i < 28; i++) {
+    let x = rand() * S, y = rand() * S;
+    g.beginPath(); g.moveTo(x, y);
+    for (let k = 0; k < 6; k++) { x += (rand() - 0.3) * 150; y += (rand() - 0.5) * 110; g.lineTo(x, y); }
+    g.stroke();
+  }
+  g.fillStyle = '#cfcac2';
+  for (const p of [0, S / 2]) { g.fillRect(p, 0, 4, S); g.fillRect(0, p, S, 4); }
+  return c;
+}
+function hobCanvas() {
+  const c = cv(512, 448), g = c.getContext('2d');
+  g.fillStyle = '#0d0d0e'; g.fillRect(0, 0, 512, 448);
+  g.strokeStyle = 'rgba(210,210,210,.35)'; g.lineWidth = 3;
+  for (const [x, y, r] of [[140, 130, 82], [372, 130, 62], [140, 318, 62], [372, 318, 82]]) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); }
+  g.fillStyle = 'rgba(220,220,220,.5)'; g.fillRect(200, 420, 112, 5);
+  return c;
+}
+
+// ---------- materials ----------
+const trav = travertine();
+const travMat = (rx, ry) => std('#ffffff', { map: tex(trav, [rx, ry]), roughness: 0.45 });
+const M = {
+  wall: std('#efeeeb', { roughness: 0.95 }),
+  ceil: std('#f7f6f3', { roughness: 0.95 }),
+  slab: std('#cdc7bb'),
+  floor: std('#ffffff', { map: tex(tiles(), [W / 1.2, L / 1.2]), roughness: 0.3 }),
+  front: std('#aca194', { roughness: 0.75 }), // greige-taupe matte, from the door sample
+  carcass: std('#9d9387', { roughness: 0.85 }),
+  alu: std('#c9ccd0', { metalness: 0.85, roughness: 0.3 }),
+  inox: std('#d6d8da', { metalness: 0.9, roughness: 0.22 }),
+  black: std('#141416', { roughness: 0.22 }),
+  sink: std('#d6cbb7', { roughness: 0.55 }), // sand composite, as in the render
+  white: std('#f5f5f2', { roughness: 0.4 }),
+  glass: std('#cfe0ea', { emissive: '#e8f2f8', emissiveIntensity: 0.6, roughness: 0.1 }),
+};
+
+// ---------- picking registry ----------
+function tag(obj, name, note) {
+  obj.userData.label = { name, note };
+  const mats = [];
+  obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); mats.push([o.material, o.material.emissive.clone(), o.material.emissiveIntensity]); } });
+  obj.userData.mats = mats;
+  return obj;
+}
+
+// ---------- room shell (each wall group hides when the camera is behind it) ----------
+const G = { left: group(), right: group(), far: group(), near: group(), ceil: group() };
+const outside = { left: p => p.x < -W / 2, right: p => p.x > W / 2, far: p => p.z < -L / 2, near: p => p.z > L / 2, ceil: p => p.y > H };
+const wall = (g, w, h, d, x, y, z, m = M.wall) => { mesh(box(w, h, d), m, x, y, z, g).castShadow = false; };
+const WZ = -0.3, WWd = 1.2, WY0 = 1.12, WY1 = 2.25; // window over the sink, right wall
+wall(G.far, W + 0.2, H, 0.1, 0, H / 2, -L / 2 - 0.05);
+wall(G.near, W + 0.2, H, 0.1, 0, H / 2, L / 2 + 0.05);
+wall(G.left, 0.1, H, L, -W / 2 - 0.05, H / 2, 0);
+const RX = W / 2 + 0.05, za = WZ - WWd / 2, zb = WZ + WWd / 2;
+wall(G.right, 0.1, H, za + L / 2, RX, H / 2, (za - L / 2) / 2);
+wall(G.right, 0.1, H, L / 2 - zb, RX, H / 2, (zb + L / 2) / 2);
+wall(G.right, 0.1, WY0, WWd, RX, WY0 / 2, WZ);
+wall(G.right, 0.1, H - WY1, WWd, RX, (H + WY1) / 2, WZ);
+wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
+mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
+const floorMesh = mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene);
+floorMesh.castShadow = false;
+tag(floorMesh, 'Carrelage blanc 60 × 60', 'Grands carreaux blancs à veinage léger, comme sur le rendu.');
+// window: white frame, two casements
+const fr = (dy, dz, y, z) => { mesh(box(0.07, dy, dz), M.white, RX, y, z, G.right).castShadow = false; };
+fr(0.06, WWd, WY1 - 0.03, WZ); fr(0.06, WWd, WY0 + 0.03, WZ);
+fr(WY1 - WY0, 0.06, (WY0 + WY1) / 2, za + 0.03); fr(WY1 - WY0, 0.06, (WY0 + WY1) / 2, zb - 0.03);
+fr(WY1 - WY0, 0.05, (WY0 + WY1) / 2, WZ);
+for (const s of [-1, 1]) mesh(box(0.01, WY1 - WY0 - 0.12, WWd / 2 - 0.085), M.glass, RX + 0.01, (WY0 + WY1) / 2, WZ + s * WWd / 4, G.right).castShadow = false;
+// recessed ceiling spots
+const spot = std('#ffffff', { emissive: '#fff6e8', emissiveIntensity: 1 });
+for (const x of [-0.75, 0.75]) for (const z of [-1.1, 0, 1.1]) mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.01, 24), spot, x, H - 0.004, z, G.ceil).castShadow = false;
+
+// ---------- lights ----------
+scene.add(new THREE.HemisphereLight('#ffffff', '#b5ada2', 0.9));
+const sun = new THREE.DirectionalLight('#fff8ee', 1.9);
+sun.position.set(3.6, 3.2, -0.3);
+sun.target.position.set(-0.6, 0, -0.3);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 0.5, far: 10 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+
+// ---------- base units: three runs, each with local x along the run and local +z facing the room ----------
+const BD = 0.6, PL = 0.1, BH = 0.87, WT = 0.038, TOP = BH + WT, FD = 0.02, GAP = 0.004;
+const DR = [0.29, 0.29, 0.19]; // drawer fronts, bottom to top (sum = BH - PL)
+const bases = group();
+let ovenG;
+const carcass = (g, x, w, h = BH - PL) => { mesh(box(w, h, BD - FD), M.carcass, x, PL + h / 2, (BD - FD) / 2, g); };
+const plinth = (g, x, w) => { mesh(box(w, PL, 0.016), M.front, x, PL / 2, BD - 0.05, g).castShadow = false; };
+function fronts(g, x, w, hs) { // one column of fronts, bottom to top, each with a long bar handle near its top edge
+  let y = PL;
+  for (const h of hs) {
+    mesh(box(w - GAP, h - GAP, FD), M.front, x, y + h / 2, BD - FD / 2, g);
+    mesh(box(w - 0.1, 0.012, 0.016), M.alu, x, y + h - 0.04, BD + 0.008, g);
+    y += h;
+  }
+}
+function oven(g, x, w) { // black glass front, steel control strip and handle
+  const y0 = PL + 0.175, oh = BH - y0;
+  ovenG = group(g, x, 0, 0);
+  mesh(box(w - GAP, oh - GAP, FD), M.black, 0, y0 + oh / 2, BD - FD / 2, ovenG);
+  mesh(box(w - GAP, 0.07, 0.004), M.inox, 0, BH - 0.037, BD + 0.002, ovenG);
+  mesh(box(w - 0.12, 0.018, 0.02), M.inox, 0, BH - 0.12, BD + 0.025, ovenG);
+}
+const kinds = {
+  tiroirs: (g, x, w) => { carcass(g, x, w); plinth(g, x, w); fronts(g, x, w, DR); },
+  angle: (g, x, w) => carcass(g, x, w), // blind corner under the worktop, hidden by the side run
+  four: (g, x, w) => { carcass(g, x, w); plinth(g, x, w); fronts(g, x, w, [0.175]); oven(g, x, w); },
+  evier: (g, x, w) => { carcass(g, x, w, BH - PL - 0.26); plinth(g, x, w); for (const s of [-1, 1]) fronts(g, x + s * w / 4, w / 2, [BH - PL]); }, // low carcass leaves room for the bowls
+};
+const run = (g, a, mods) => mods.reduce((x, [w, k]) => (kinds[k](g, x + w / 2, w), x + w), a);
+const backRun = group(bases, 0, 0, -L / 2, 0);
+const leftRun = group(bases, -W / 2, 0, 0, Math.PI / 2); // local x = -world z
+const rightRun = group(bases, W / 2, 0, 0, -Math.PI / 2); // local x = world z
+run(backRun, -W / 2, [[0.6, 'angle'], [0.6, 'tiroirs'], [0.6, 'four'], [0.6, 'tiroirs'], [0.6, 'angle']]);
+run(leftRun, -1.4, [[0.6, 'tiroirs'], [0.8, 'tiroirs'], [0.6, 'tiroirs'], [0.6, 'tiroirs']]); // world z 1.4 → -1.2
+run(rightRun, -1.2, [[0.5, 'tiroirs'], [0.8, 'evier'], [0.5, 'tiroirs']]); // world z -1.2 → 0.6, sink centred on the window
+mesh(box(0.02, BH, BD), M.front, -1.41, BH / 2, BD / 2, leftRun); // end panels
+mesh(box(0.02, BH, BD), M.front, 0.61, BH / 2, BD / 2, rightRun);
+tag(bases, 'Meubles bas taupe mat', "Façades lisses taupe mat, la couleur de l'échantillon. Tiroirs à poignées barres en alu, comme sur le rendu. Plan de travail à 91 cm du sol.");
+tag(ovenG, 'Four encastré', 'Façade verre noir, sous la plaque, au centre du mur du fond, comme sur le rendu.');
+
+// ---------- worktop: travertine laminate, cut out for the sink ----------
+const plan = group();
+const top = (g, x0, x1, z0, z1) => { const w = x1 - x0, d = z1 - z0; mesh(box(w, WT, d), travMat(w / 2.4, d / 0.6), (x0 + x1) / 2, BH + WT / 2, (z0 + z1) / 2, g); };
+const tb = group(plan, 0, 0, -L / 2, 0), tl = group(plan, -W / 2, 0, 0, Math.PI / 2), tr = group(plan, W / 2, 0, 0, -Math.PI / 2);
+const SX0 = -0.69, SX1 = 0.09, SZ0 = 0.08, SZ1 = 0.53; // sink cut-out in right-run axes (centre: world z -0.3)
+top(tb, -W / 2, W / 2, 0, 0.62);
+top(tl, -1.42, 1.18, 0, 0.62);
+top(tr, -1.18, SX0, 0, 0.62); top(tr, SX1, 0.62, 0, 0.62); top(tr, SX0, SX1, 0, SZ0); top(tr, SX0, SX1, SZ1, 0.62);
+tag(plan, 'Plan de travail stratifié travertin gris sable', "Le décor de l'échantillon Signature 349 : imitation travertin gris sable, 38 mm d'épaisseur.");
+
+// backsplash: same laminate up to the wall units
+const CH = 1.45, credNote = "Même stratifié travertin que le plan de travail, jusqu'aux meubles hauts, comme sur le rendu.";
+const cred = (g, w, h, d, x, y, z, len) => tag(mesh(box(w, h, d), travMat(len / 2.4, h / 0.6), x, y, z, g), 'Crédence assortie', credNote);
+cred(G.far, W, CH - TOP, 0.012, 0, (TOP + CH) / 2, -L / 2 + 0.006, W);
+cred(G.left, 0.012, CH - TOP, 3.2, -W / 2 + 0.006, (TOP + CH) / 2, -0.2, 3.2);
+cred(G.right, 0.012, CH - TOP, za + L / 2, W / 2 - 0.006, (TOP + CH) / 2, (za - L / 2) / 2, za + L / 2);
+cred(G.right, 0.012, WY0 - TOP, WWd, W / 2 - 0.006, (TOP + WY0) / 2, WZ, WWd);
+cred(G.right, 0.012, CH - TOP, 0.6 - zb, W / 2 - 0.006, (TOP + CH) / 2, (zb + 0.6) / 2, 0.6 - zb);
+
+// ---------- wall units, left wall ----------
+const UD = 0.35, UY0 = CH, UY1 = 2.4, UH = UY1 - UY0;
+const uppers = group(scene, -W / 2, 0, 0, Math.PI / 2); // same axes as the left run
+mesh(box(3.2, UH, UD - FD), M.carcass, 0.2, UY0 + UH / 2, (UD - FD) / 2, uppers);
+[0.6, 0.6, 0.8, 0.6, 0.6].reduce((x, w) => {
+  mesh(box(w - GAP, UH - GAP, FD), M.front, x + w / 2, UY0 + UH / 2, UD - FD / 2, uppers);
+  mesh(box(w - 0.01, 0.012, 0.022), M.alu, x + w / 2, UY0 + 0.006, UD - 0.009, uppers); // handle profile along the bottom edge
+  return x + w;
+}, -1.4);
+tag(uppers, 'Meubles hauts taupe mat', 'Même taupe que les meubles bas, sur le mur de gauche seulement, comme sur le rendu. Profondeur 35 cm, presque jusqu’au plafond.');
+
+// ---------- hob, hood ----------
+const hob = group(scene, 0, 0, -L / 2);
+mesh(box(0.59, 0.006, 0.52), std('#ffffff', { map: tex(hobCanvas()), roughness: 0.15 }), 0, TOP + 0.003, 0.32, hob);
+tag(hob, 'Plaque à induction', 'Verre noir, au-dessus du four.');
+const hood = group(scene, 0, 0, -L / 2);
+mesh(box(0.26, H - 1.98, 0.22), M.black, 0, (1.98 + H) / 2, 0.11, hood);
+mesh(box(0.8, 0.52, 0.03), M.black, 0, 1.78, 0.22, hood).rotation.x = -0.6; // top edge tilts back to the wall
+tag(hood, 'Hotte inclinée noire', 'Verre noir incliné, 65 cm au-dessus de la plaque, conduit jusqu’au plafond, comme sur le rendu.');
+
+// ---------- sink and tap (right-run axes) ----------
+const sink = group(tr);
+const sw = SX1 - SX0, sd = SZ1 - SZ0, sx = (SX0 + SX1) / 2, sz = (SZ0 + SZ1) / 2, BW = 0.2, DV = SX0 + 0.27;
+for (const [w, d, x, z] of [[sw + 0.03, 0.03, sx, SZ0], [sw + 0.03, 0.03, sx, SZ1], [0.03, sd, SX0, sz], [0.03, sd, SX1, sz], [0.03, sd, DV, sz]]) mesh(box(w, 0.008, d), M.sink, x, TOP + 0.004, z, sink);
+mesh(box(sw, 0.01, sd), M.sink, sx, TOP - BW, sz, sink);
+for (const z of [SZ0 + 0.005, SZ1 - 0.005]) mesh(box(sw, BW, 0.01), M.sink, sx, TOP - BW / 2, z, sink);
+for (const x of [SX0 + 0.005, SX1 - 0.005]) mesh(box(0.01, BW, sd), M.sink, x, TOP - BW / 2, sz, sink);
+mesh(box(0.02, BW, sd), M.sink, DV, TOP - BW / 2, sz, sink); // 1.5 bowls
+const drain = std('#8b8478', { roughness: 0.5 });
+for (const x of [(SX0 + DV) / 2, (DV + SX1) / 2]) mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.004, 24), drain, x, TOP - BW + 0.007, sz, sink);
+const tap = group(sink, (DV + SX1) / 2, TOP, 0.04);
+mesh(new THREE.CylinderGeometry(0.024, 0.027, 0.07, 24), M.inox, 0, 0.035, 0, tap);
+const spout = new THREE.CatmullRomCurve3([[0, 0.06, 0], [0, 0.3, 0], [0, 0.37, 0.08], [0, 0.34, 0.19], [0, 0.28, 0.22]].map(p => new THREE.Vector3(...p)));
+mesh(new THREE.TubeGeometry(spout, 40, 0.011, 10), M.inox, 0, 0, 0, tap);
+mesh(box(0.012, 0.012, 0.07), M.inox, 0.03, 0.07, 0.02, tap);
+tag(sink, 'Évier 1,5 bac sous la fenêtre', 'Composite couleur sable et mitigeur haut, sous la fenêtre comme sur le rendu.');
+
+// ---------- interaction ----------
+const V = {
+  ensemble: [[0, 3.4, 4.0], [0, 0.5, -0.5]],
+  entree: [[0, 1.65, 1.75], [0, 1.0, -1.2]],
+  plan: [[0, 7, 0.01], [0, 0, 0]],
+  plaque: [[0.3, 1.75, 0.3], [0, 1.15, -1.6]],
+  evier: [[-0.6, 1.7, -0.3], [1.3, 0.95, -0.3]],
+};
+const view = name => {
+  const [p, t] = V[name].map(a => new THREE.Vector3(...a));
+  if (name === 'ensemble' && camera.aspect < 0.8) p.sub(t).multiplyScalar(1.25).add(t);
+  return [p, t];
+};
+let tw = null;
+function fly(p, t) {
+  if (reduce) { camera.position.copy(p); controls.target.copy(t); return; }
+  tw = { p0: camera.position.clone(), t0: controls.target.clone(), p, t, s: performance.now() };
+}
+const shrink = () => document.querySelector('header').classList.add('min');
+controls.addEventListener('start', () => { tw = null; shrink(); });
+const buttons = [...document.querySelectorAll('nav button')];
+const press = name => buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === name));
+
+let hovered = null, selected = null;
+function glow(o) {
+  if (!o) return;
+  const on = o === hovered || o === selected;
+  for (const [m, e, i] of o.userData.mats) {
+    if (on) { m.emissive.set('#9bb53a'); m.emissiveIntensity = 0.16; } else { m.emissive.copy(e); m.emissiveIntensity = i; }
+  }
+}
+function setHover(o) { if (o === hovered) return; const prev = hovered; hovered = o; glow(prev); glow(o); }
+function select(o) {
+  const prev = selected; selected = o; glow(prev); glow(o);
+  $('card').hidden = !o;
+  if (!o) return;
+  $('cname').textContent = o.userData.label.name;
+  $('cnote').textContent = o.userData.label.note;
+}
+buttons.forEach(b => b.addEventListener('click', () => { shrink(); select(null); press(b.dataset.v); fly(...view(b.dataset.v)); }));
+$('cx').addEventListener('click', () => select(null));
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), el = renderer.domElement, tip = $('tip');
+const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+function pick(e) {
+  const r = el.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+  ray.setFromCamera(ndc, camera);
+  for (const h of ray.intersectObjects(scene.children, true)) {
+    if (!shown(h.object)) continue;
+    for (let o = h.object; o; o = o.parent) if (o.userData.label) return o;
+    return null;
+  }
+  return null;
+}
+let down = null;
+el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+el.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.buttons) return;
+  const o = pick(e);
+  setHover(o);
+  el.style.cursor = o ? 'pointer' : 'grab';
+  tip.textContent = o ? o.userData.label.name : '';
+  tip.style.opacity = o ? 1 : 0;
+  tip.style.left = e.clientX + 'px';
+  tip.style.top = e.clientY + 'px';
+});
+el.addEventListener('pointerleave', () => { setHover(null); tip.style.opacity = 0; });
+el.addEventListener('pointerup', e => {
+  if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) select(pick(e));
+  down = null;
+});
+
+new ResizeObserver(() => {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = camera.aspect < 0.8 ? 62 : 50;
+  camera.updateProjectionMatrix();
+}).observe(host);
+camera.aspect = host.clientWidth / host.clientHeight;
+const [p0, t0] = view('ensemble');
+camera.position.copy(p0);
+controls.target.copy(t0);
+
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2;
+renderer.setAnimationLoop(now => {
+  if (tw) {
+    const k = Math.min(1, (now - tw.s) / 900), e = ease(k);
+    camera.position.lerpVectors(tw.p0, tw.p, e);
+    controls.target.lerpVectors(tw.t0, tw.t, e);
+    if (k === 1) tw = null;
+  }
+  controls.update();
+  for (const k in G) G[k].visible = !outside[k](camera.position);
+  renderer.render(scene, camera);
+  if (!document.body.dataset.ready) { document.body.dataset.ready = 1; $('load').remove(); }
+});
+}
+</script>
+</body>
+</html>
