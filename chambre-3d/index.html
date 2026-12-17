@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » en 60-30-10 : 60 % gris chaud clair (murs, plafond, parquet, tapis), 30 % bois (chêne foncé du bureau, du placard et de la porte, lattes plus chaudes) et anthracite chaud derrière le lit, 10 % noir mat (plaid du lit, lampes, cadres, pieds du bureau, chaise). Tous les gris ont un sous-ton chaud pour s’accorder au bois. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec une plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec une plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, une colonne en chêne foncé à côté du bureau, côté porte, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -366,9 +366,9 @@ tag(desk, 'Bureau 120 × 80', "Contre le mur de droite, juste après la zone où
 // Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm sits on its face
 const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
 const slats = group(G.right);
-mesh(box(0.004, SH, 1.4), std('#26272a', { roughness: 1 }), W / 2 - 0.002, SY, DZ, slats).castShadow = false;
+mesh(box(0.004, SH, 1.3), std('#26272a', { roughness: 1 }), W / 2 - 0.002, SY, DZ - 0.05, slats).castShadow = false;
 const slatMat = std('#a67c50', { roughness: 0.6 });
-for (let k = 0; k < 35; k++) mesh(box(0.02, SH, 0.02), slatMat, W / 2 - 0.014, SY, DZ - 0.68 + k * 0.04, slats);
+for (let k = 0; k < 32; k++) mesh(box(0.02, SH, 0.02), slatMat, W / 2 - 0.014, SY, DZ - 0.68 + k * 0.04, slats);
 tag(slats, 'Lattes de bois', 'Tasseaux de chêne sur fond sombre derrière le bureau : ils réchauffent le coin écran et reprennent le bois du plateau.');
 
 // 27" monitor on a full-motion wall arm above the desk, PlayStation on a stand under it: the desk top stays free for homework
@@ -503,13 +503,21 @@ tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre 
 
 // white open-cubby column (32 x 30 x 170, 5 cubbies) in the bed-head nook, against the window wall, front facing the room
 const WHT = std('#f4f3f0', { roughness: 0.55 }), CH5 = 1.7, CT = 0.018, CUB = (CH5 - 6 * CT) / 5, cubY = k => CT + k * (CUB + CT), SW = 0.32, SD = 0.3;
-const col = group(scene, -W / 2 + 0.01 + SW / 2, 0, -L / 2 + 0.01 + BW - SD / 2, -Math.PI / 2); // local +x = front (world +z), local z = width
-for (const sz of [-1, 1]) mesh(box(SD, CH5, CT), WHT, 0, CH5 / 2, sz * (SW / 2 - CT / 2), col);
-mesh(box(0.008, CH5, SW), WHT, -SD / 2 + 0.004, CH5 / 2, 0, col);
-for (let k = 0; k <= 5; k++) mesh(box(SD, CT, SW - 2 * CT), WHT, 0, k === 5 ? CH5 - CT / 2 : cubY(k) - CT / 2, 0, col);
+const column = (mat, w, x, z, ry) => { // open 5-cubby column: local +x = front, local z = width
+  const g = group(scene, x, 0, z, ry);
+  for (const sz of [-1, 1]) mesh(box(SD, CH5, CT), mat, 0, CH5 / 2, sz * (w / 2 - CT / 2), g);
+  mesh(box(0.008, CH5, w), mat, -SD / 2 + 0.004, CH5 / 2, 0, g);
+  for (let k = 0; k <= 5; k++) mesh(box(SD, CT, w - 2 * CT), mat, 0, k === 5 ? CH5 - CT / 2 : cubY(k) - CT / 2, 0, g);
+  return g;
+};
+const col = column(WHT, SW, -W / 2 + 0.01 + SW / 2, -L / 2 + 0.01 + BW - SD / 2, -Math.PI / 2);
 [1, 2].forEach(k => ['#7b7f86', '#d9d4ca', '#a67c50'].forEach((c, i) => mesh(box(0.24, 0.012, 0.2), std(c, { roughness: 0.9 }), -0.01, cubY(k) + 0.006 + i * 0.013, (i - 1) * 0.01, col))); // A4 notebooks
 [['#d9b98a', -0.08, 0.05, 0.1], ['#e9e5dd', 0, 0.045, 0.12], ['#2a2b2e', 0.08, 0.04, 0.09]].forEach(([c, dz, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), 0, cubY(3) + h / 2, dz, col)); // perfumes
 tag(col, 'Colonne ouverte 32 × 30 × 170', "Dans le creux entre la fenêtre et la tête du lit, collée au mur, face tournée vers la pièce : on y accède debout, depuis le pied du lit. Cinq cases ouvertes pour les cahiers A4 et les parfums. À fixer au mur : une colonne haute et étroite bascule facilement.");
+
+// dark-oak column (same wood as the desk) beside the desk end, door side: fills the 29 cm between the desk and the door swing (door leaf opens to z = 1.11)
+const colO = column(M.oak, 0.29, W / 2 - 0.01 - SD / 2, 0.95, Math.PI);
+tag(colO, 'Colonne chêne foncé 29 × 30 × 170', "Même chêne foncé que le bureau, la porte et le placard. Collée au mur, juste après le bout du bureau et avant le battement de la porte (1,5 cm de jeu quand elle est ouverte à fond). Cinq cases ouvertes. À fixer au mur : une colonne haute et étroite bascule facilement.");
 
 // grey wood deck filling the nook behind the column, up to the bed base height
 const deck = mesh(box(0.36, 0.365, 0.9), std('#ffffff', { map: tex(woodCanvas('#8c8985')), roughness: 0.6 }), -W / 2 + 0.01 + 0.18, 0.1825, -L / 2 + 0.01 + 0.45, scene);
