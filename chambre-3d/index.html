@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, au pied du lit un coffre de rangement en chêne foncé.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, au pied du lit un coffre de rangement en chêne foncé surmonté de patères noires.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -511,6 +511,13 @@ mesh(box(0.36, 0.04, 1.1), M.oak, 0, 0.43, 0, chest); // lid, slight overhang
 mesh(box(0.012, 0.012, 1.06), M.black, -0.176, 0.395, 0, chest); // shadow gap under the lid
 mesh(box(0.01, 0.02, 0.16), M.black, -0.176, 0.35, 0, chest); // finger-pull handle
 tag(chest, 'Coffre de rangement 35 × 110', "Au pied du lit, dans les 38 cm qui restaient : il range couette, linge ou accessoires PlayStation, et son dessus reçoit un sac ou un plaid. Pas assez de dégagement devant pour s'asseoir dessus. Même chêne foncé que le bureau, à faire faire sur mesure : 35 cm de profondeur est rare en magasin.");
+const hooks = group(G.right, W / 2, 1.6, -L / 2 + 0.6); // coat/bag rail above the chest
+mesh(box(0.015, 0.06, 1.0), M.black, -0.0075, 0, 0, hooks);
+for (const z of [-0.36, -0.12, 0.12, 0.36]) {
+  mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.07, 8), M.black, -0.05, 0, z, hooks).rotation.z = Math.PI / 2;
+  mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.035, 8), M.black, -0.085, 0.0175, z, hooks);
+}
+tag(hooks, 'Patères noires', "Quatre patères au-dessus du coffre pour la veste, le sac, le casque : le placard est à votre mère, vous n'aviez nulle part où les accrocher.");
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
