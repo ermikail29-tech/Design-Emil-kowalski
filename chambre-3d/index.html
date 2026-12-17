@@ -59,8 +59,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit un miroir organique à l’entrée et un rail de spots noirs au plafond.</li>
+<li>Palette « sobre gris bois » en 60-30-10 : 60 % gris chaud clair (murs, plafond, parquet, tapis), 30 % bois (chêne foncé du bureau, du placard et de la porte, lattes plus chaudes) et anthracite chaud derrière le lit, 10 % vert sauge (plaid du lit, plante). Tous les gris ont un sous-ton chaud pour s’accorder au bois. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit, un miroir organique à l’entrée et un plafonnier plat blanc au centre.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -286,11 +286,12 @@ const backChannel = lines(128, 256, (g, w, h) => { g.beginPath(); g.moveTo(w / 2
 const M = {
   wall: std('#d6d3cd', { roughness: 0.95 }),
   ceil: std('#f4f3f0', { roughness: 0.95 }),
-  band: std('#5e6268', { roughness: 0.9 }),
+  band: std('#585552', { roughness: 0.9 }),
   slab: std('#cdc7bb'),
   floor: std('#ffffff', { map: tex(parquet(), [W / 1.2, L / 1.2]), roughness: 0.55 }),
   velvet: new THREE.MeshPhysicalMaterial({ color: '#151f48', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#5068b8') }),
-  bedVelvet: new THREE.MeshPhysicalMaterial({ color: '#7d8086', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#c4c7cc') }),
+  bedVelvet: new THREE.MeshPhysicalMaterial({ color: '#85827e', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#cbc8c3') }),
+  sage: new THREE.MeshPhysicalMaterial({ color: '#8f9c88', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#c6d0c1') }), // the one 10 % accent: bed throw
   linen: std('#e4ded3', { roughness: 0.95 }),
   oak: std('#ffffff', { map: tex(woodCanvas('#6a5038')), roughness: 0.55 }), // dark oak: desk, wardrobe and door share it
   white: std('#f4f4f1', { roughness: 0.45 }),
@@ -345,7 +346,7 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(box(0.05, 0.18, 0.05), 
 mesh(rbox(BW, 0.24, BL, 0.04), M.bedVelvet, 0, 0.2, 0, bed);
 mesh(rbox(BW - 0.05, 0.2, BL - 0.05, 0.06, 4), M.white, 0, 0.41, 0, bed);
 mesh(rbox(BW + 0.04, 0.07, BL * 0.72, 0.035, 4), M.linen, 0, 0.52, BL * 0.14, bed);
-mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), M.bedVelvet, 0, 0.535, BL / 2 - 0.3, bed);
+mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), M.sage, 0, 0.535, BL / 2 - 0.3, bed);
 for (const x of [-0.28, 0.28]) mesh(rbox(0.52, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
 mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
 tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. Le cadre est à 18 cm du sol : des boîtes à chaussures plates passent dessous. Son bord arrive à environ 10 cm du bout du bureau : la pièce est juste, il n'y a pas de passage entre les deux.");
@@ -515,7 +516,7 @@ for (let k = 0; k <= 5; k++) mesh(box(SD, CT, SW - 2 * CT), WHT, 0, k === 5 ? CH
 tag(col, 'Colonne ouverte 32 × 30 × 170', "Dans le creux entre la fenêtre et la tête du lit, collée au mur, face tournée vers la pièce : on y accède debout, depuis le pied du lit. Cinq cases ouvertes pour les cahiers A4 et les parfums. À fixer au mur : une colonne haute et étroite bascule facilement.");
 
 // grey wood deck filling the nook behind the column, up to the bed base height
-const deck = mesh(box(0.36, 0.42, 0.9), std('#ffffff', { map: tex(woodCanvas('#8d8f91')), roughness: 0.6 }), -W / 2 + 0.01 + 0.18, 0.21, -L / 2 + 0.01 + 0.45, scene);
+const deck = mesh(box(0.36, 0.42, 0.9), std('#ffffff', { map: tex(woodCanvas('#8c8985')), roughness: 0.6 }), -W / 2 + 0.01 + 0.18, 0.21, -L / 2 + 0.01 + 0.45, scene);
 tag(deck, 'Plancher gris', "Il comble le creux entre l'étagère et le mur du fond, à côté de la tête de lit : un bloc de bois gris plein, à la hauteur du sommier. Il n'y a plus de vide où les affaires tombent.");
 
 // white open shelf above the grey deck, up to the column's top (1.70 m), front facing the bed
@@ -532,21 +533,12 @@ mesh(new THREE.ExtrudeGeometry(blob(1.6, 1.233), { depth: 0.014, bevelEnabled: f
 mesh(new THREE.ShapeGeometry(blob(1.5, 1.2)), std('#dfe6ea', { metalness: 1, roughness: 0.04 }), 0, 0, 0.0145, mir).castShadow = false;
 tag(mir, 'Miroir organique 36 × 96', "Découpé à main levée, mince liseré noir, sur le petit mur de 48,5 cm entre le placard et la porte, au-dessus de l'interrupteur. On se voit en sortant.");
 
-// ---------- ceiling track: thin black rail along the room, centred on the ceiling outlet, three aimable spots (bed, desk, entry); it hangs in the scene so it stays visible in the cutaway ----------
-const pend = group(scene);
-mesh(box(0.025, 0.03, 1.0), M.black, 0, H - 0.015, 0, pend).castShadow = false;
-for (const [z, tx, ty, tz] of [[-0.35, 0.2, 0.5, -1.1], [0, 1.0, 0.75, 0.3], [0.35, 0.3, 1.4, L / 2]]) {
-  mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.045, 8), M.black, 0, H - 0.0525, z, pend).castShadow = false;
-  const g = group(pend, 0, H - 0.075, z); // local +z points at the target
-  const body = mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.12, 24), M.black, 0, 0, 0.04, g); body.rotation.x = Math.PI / 2; body.castShadow = false;
-  mesh(new THREE.CircleGeometry(0.028, 24), std('#f2eadb', { emissive: '#ffb468', emissiveIntensity: 0, roughness: 0.4, name: 'glow' }), 0, 0, 0.1015, g);
-  g.lookAt(tx, ty, tz);
-  const sl = new THREE.SpotLight('#ffb468', 0, 0, 0.6, 0.7, 2);
-  sl.position.set(0, H - 0.075, z); sl.target.position.set(tx, ty, tz); scene.add(sl, sl.target); lamps.push([sl, 8]);
-}
-tag(pend, 'Rail de spots noirs', "Un rail noir fin au centre du plafond, là où est la prise, avec trois spots orientables : un sur le lit, un sur le bureau, un sur l'entrée et le miroir. On les dirige à la main, sans plafonnier central.");
-const pendMats = []; // the clones made by tag(): they are the ones that glow at night
-pend.traverse(o => { if (o.isMesh && o.material.name === 'glow') pendMats.push(o.material); });
+// ---------- ceiling light: flat opal disc Ø 45 cm, flush with the ceiling at the outlet (room centre); enclosed diffuser, dimmed 2700 K at night ----------
+const pend = mesh(new THREE.CylinderGeometry(0.225, 0.225, 0.05, 64), std('#f6f3ec', { emissive: '#ffb468', emissiveIntensity: 0, roughness: 0.6, name: 'glow' }), 0, H - 0.025, 0, G.ceil);
+pend.castShadow = false;
+tag(pend, 'Plafonnier plat opale Ø 45', "Un disque opale blanc de 45 cm collé au plafond, à la prise (centre de la pièce) : avec 2,55 m de hauteur, un plafonnier plat est le bon choix, et sa vasque fermée évite l'éblouissement quand on est allongé. Ampoule 2700 K avec variateur : il ne sert qu'à circuler.");
+const pendMats = [pend.material]; // the clone made by tag(): it is the one that glows at night
+lamp('#ffb468', 1.2, 0, H - 0.3, 0);
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
@@ -751,7 +743,7 @@ renderer.setAnimationLoop(now => {
   hemi.intensity = mix(0.75, 0.1); sun.intensity = mix(2.1, 0.05); 
   scene.environmentIntensity = mix(0.45, 0.08);
   warm.emissiveIntensity = nk * 2.5;
-  for (const m of pendMats) m.emissiveIntensity = nk * 2.5;
+  for (const m of pendMats) m.emissiveIntensity = nk * 1.2;
   for (const [l, i] of lamps) l.intensity = nk * i;
   for (const [m, o] of halos) m.opacity = nk * o;
   for (const g of panes) g.material.emissiveIntensity = mix(0.35, 0.03);
