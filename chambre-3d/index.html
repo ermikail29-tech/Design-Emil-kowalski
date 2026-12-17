@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » en 60-30-10 : 60 % gris chaud clair (murs, plafond, parquet, tapis), 30 % bois (chêne foncé du bureau, du placard et de la porte, lattes plus chaudes) et anthracite chaud derrière le lit, 10 % noir mat (plaid du lit, lampes, cadres, pieds du bureau, chaise). Tous les gris ont un sous-ton chaud pour s’accorder au bois. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec une plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, une colonne en chêne foncé à côté du bureau, côté porte, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec une plante, une colonne en chêne foncé entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -350,10 +350,10 @@ mesh(rbox(BW + 0.04, 0.07, BL * 0.72, 0.035, 4), M.linen, 0, 0.52, BL * 0.14, be
 mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), bumped(knitRibs, [20, 3], 1.6, M.plaid), 0, 0.535, BL / 2 - 0.3, bed);
 for (const x of [-0.28, 0.28]) mesh(rbox(0.52, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
 mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
-tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. Le cadre est à environ 12 cm du sol : rien dessous, l'aspirateur robot passe. Son bord arrive à environ 10 cm du bout du bureau : la pièce est juste, il n'y a pas de passage entre les deux.");
+tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. Le cadre est à environ 12 cm du sol : rien dessous, l'aspirateur robot passe. Son pied touche la colonne en chêne, qui le sépare du bureau : il n'y a pas de passage entre les deux.");
 
 // Desk 120×80 against the right wall, right after the door's swing; the user faces the wall, window behind
-const DD = 0.8, DX = W / 2 - 0.01 - DD / 2, DZ = 0.2;
+const DD = 0.8, DX = W / 2 - 0.01 - DD / 2, DZ = 0.49; // desk z -0.11..1.09: the oak column fills the 40 cm between the bed foot and the desk, the door swing (z >= 1.11) stays free
 const desk = group(scene, DX, 0, DZ, Math.PI / 2);
 mesh(rbox(1.2, 0.035, DD, 0.01), std('#ffffff', { map: tex(woodCanvas('#6a5038')), roughness: 0.55 }), 0, 0.74, 0, desk); // dark oak, same as the wardrobe and door
 for (const sx of [-1, 1]) {
@@ -361,14 +361,14 @@ for (const sx of [-1, 1]) {
   for (const y of [0.015, 0.705]) mesh(box(0.04, 0.03, DD - 0.04), M.black, sx * 0.56, y, 0, desk);
 }
 mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, DD / 2 - 0.03, desk);
-tag(desk, 'Bureau 120 × 80', "Contre le mur de droite, juste après la zone où s'ouvre la porte (environ 30 cm de marge). Il laisse le placard et la porte libres, et le tapis devant la fenêtre. Il reste vide pour les devoirs.");
+tag(desk, 'Bureau 120 × 80', "Contre le mur de droite, entre la colonne en chêne et la zone où s'ouvre la porte (environ 2 cm de marge avec la porte ouverte à fond). Il laisse le placard et la porte libres, et le tapis devant la fenêtre. Il reste vide pour les devoirs.");
 
 // Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm sits on its face
 const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
 const slats = group(G.right);
-mesh(box(0.004, SH, 1.3), std('#26272a', { roughness: 1 }), W / 2 - 0.002, SY, DZ - 0.05, slats).castShadow = false;
+mesh(box(0.004, SH, 1.2), std('#26272a', { roughness: 1 }), W / 2 - 0.002, SY, DZ, slats).castShadow = false;
 const slatMat = std('#a67c50', { roughness: 0.6 });
-for (let k = 0; k < 32; k++) mesh(box(0.02, SH, 0.02), slatMat, W / 2 - 0.014, SY, DZ - 0.68 + k * 0.04, slats);
+for (let k = 0; k < 30; k++) mesh(box(0.02, SH, 0.02), slatMat, W / 2 - 0.014, SY, DZ - 0.58 + k * 0.04, slats);
 tag(slats, 'Lattes de bois', 'Tasseaux de chêne sur fond sombre derrière le bureau : ils réchauffent le coin écran et reprennent le bois du plateau.');
 
 // 27" monitor on a full-motion wall arm above the desk, PlayStation on a stand under it: the desk top stays free for homework
@@ -501,34 +501,22 @@ tag(plant, 'Pothos (plante retombante)', 'Sur l\'étagère : la seule plante et 
 const bigFrame = frame(G.far, 1.2, 0.6, 'mist', 0.215, 1.3, -L / 2 + 0.005, 0);
 tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre noir fin et passe-partout blanc. Il est centré sur le lit, bas à 130 cm : 10 cm au-dessus de la LED derrière le lit.');
 
-// white open-cubby column (32 x 30 x 170, 5 cubbies) in the bed-head nook, against the window wall, front facing the room
-const WHT = std('#f4f3f0', { roughness: 0.55 }), CH5 = 1.7, CT = 0.018, CUB = (CH5 - 6 * CT) / 5, cubY = k => CT + k * (CUB + CT), SW = 0.32, SD = 0.3;
-const column = (mat, w, h, d, x, z, ry) => { // open 5-cubby column: local +x = front, local z = width
+// open 5-cubby column (local +x = front, local z = width)
+const CT = 0.018;
+const column = (mat, w, h, d, x, z, ry) => {
   const g = group(scene, x, 0, z, ry), cu = (h - 6 * CT) / 5;
   for (const sz of [-1, 1]) mesh(box(d, h, CT), mat, 0, h / 2, sz * (w / 2 - CT / 2), g);
   mesh(box(0.008, h, w), mat, -d / 2 + 0.004, h / 2, 0, g);
   for (let k = 0; k <= 5; k++) mesh(box(d, CT, w - 2 * CT), mat, 0, k === 5 ? h - CT / 2 : CT + k * (cu + CT) - CT / 2, 0, g);
   return g;
 };
-const col = column(WHT, SW, CH5, SD, -W / 2 + 0.01 + SW / 2, -L / 2 + 0.01 + BW - SD / 2, -Math.PI / 2);
-[1, 2].forEach(k => ['#7b7f86', '#d9d4ca', '#a67c50'].forEach((c, i) => mesh(box(0.24, 0.012, 0.2), std(c, { roughness: 0.9 }), -0.01, cubY(k) + 0.006 + i * 0.013, (i - 1) * 0.01, col))); // A4 notebooks
-[['#d9b98a', -0.08, 0.05, 0.1], ['#e9e5dd', 0, 0.045, 0.12], ['#2a2b2e', 0.08, 0.04, 0.09]].forEach(([c, dz, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), 0, cubY(3) + h / 2, dz, col)); // perfumes
-tag(col, 'Colonne ouverte 32 × 30 × 170', "Dans le creux entre la fenêtre et la tête du lit, collée au mur, face tournée vers la pièce : on y accède debout, depuis le pied du lit. Cinq cases ouvertes pour les cahiers A4 et les parfums. À fixer au mur : une colonne haute et étroite bascule facilement.");
+// dark-oak column 40 x 28 x 237 (same wood as the desk) against the desk wall, between the bed foot (z -0.52) and the desk (z -0.11)
+const colO = column(M.oak, 0.4, 2.37, 0.28, W / 2 - 0.01 - 0.14, -0.315, Math.PI);
+tag(colO, 'Colonne chêne foncé 40 × 28 × 237', "Même chêne foncé que le bureau, la porte et le placard, entre le pied du lit et le bureau. Cinq cases ouvertes, face tournée vers la pièce. À fixer au mur : une colonne de 2,37 m bascule facilement.");
 
-// dark-oak column 40 x 28 x 237 (same wood as the desk) against the desk wall, right after the desk end, door side; it sits within 9.5 cm of the door swing if the hinge is on the wall side
-const colO = column(M.oak, 0.4, 2.37, 0.28, W / 2 - 0.01 - 0.14, 1.005, Math.PI);
-tag(colO, 'Colonne chêne foncé 40 × 28 × 237', "Même chêne foncé que le bureau, la porte et le placard, au bout du bureau côté porte. Cinq cases ouvertes. À fixer au mur : une colonne de 2,37 m bascule facilement. Attention à la porte : si ses charnières sont du côté du mur, elle ne s'ouvre qu'à environ 58° au lieu de 90°.");
-
-// grey wood deck filling the nook behind the column, up to the bed base height
+// grey wood deck filling the nook next to the bed head, up to the bed base height
 const deck = mesh(box(0.36, 0.365, 0.9), std('#ffffff', { map: tex(woodCanvas('#8c8985')), roughness: 0.6 }), -W / 2 + 0.01 + 0.18, 0.1825, -L / 2 + 0.01 + 0.45, scene);
-tag(deck, 'Plancher gris', "Il comble le creux entre l'étagère et le mur du fond, à côté de la tête de lit : un bloc de bois gris plein, à la hauteur du sommier. Il n'y a plus de vide où les affaires tombent.");
-
-// white open shelf above the grey deck, up to the column's top (1.70 m), front facing the bed
-const hbs = group(scene, -W / 2 + 0.01 + 0.18, 0, -L / 2 + 0.01 + 0.45);
-for (const sz of [-1, 1]) mesh(box(0.36, 1.335, CT), WHT, 0, 1.0325, sz * (0.45 - CT / 2), hbs);
-mesh(box(0.008, 1.335, 0.9), WHT, -0.176, 1.0325, 0, hbs);
-for (const y of [0.775, 1.13, 1.415, 1.7]) mesh(box(0.36, CT, 0.9 - 2 * CT), WHT, 0, y - CT / 2, 0, hbs);
-tag(hbs, 'Étagère de tête de lit', "Blanche, à cases ouvertes comme la colonne voisine, du bloc gris jusqu'à 1,70 m. Les deux cases au-dessus de la tête de lit sont à portée de main depuis le lit ; celles du bas, derrière la tête de lit, sont presque inaccessibles. À fixer au mur.");
+tag(deck, 'Plancher gris', "Il comble le creux entre la fenêtre et la tête de lit : un bloc de bois gris plein, à la hauteur du sommier. Il n'y a plus de vide où les affaires tombent.");
 
 // frameless cloud-shaped mirror 43 x 71 cm (outline traced from the chosen product photo) on the wall strip between the wardrobe and the door; local +z = into the room
 const mir = group(G.near, 0.2975, 1.5, L / 2, Math.PI);
@@ -543,7 +531,7 @@ tag(pend, 'Plafonnier plat opale Ø 45', "Un disque opale blanc de 45 cm collé 
 const pendMats = [pend.material]; // the clone made by tag(): it is the one that glows at night
 lamp('#ffb468', 1.2, 0, H - 0.3, 0);
 
-// ---------- task light: clamp desk lamp (2700 K, on the bed-side end of the desk: nothing on the top) ----------
+// ---------- task light: clamp desk lamp (2700 K, on the door-side end of the desk: nothing on the top) ----------
 const rod = (a, b, r, mat, parent) => {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
   const m = mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), mat, (A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2, parent);
@@ -560,15 +548,15 @@ function lampHead(parent, pos, target, glow, intensity, color) { // black cone, 
   return g;
 }
 const deskLamp = group(scene);
-const DB = [DX + 0.305, 0.7575, DZ - 0.6]; // clamp on the bed-side end edge, near the wall
-mesh(box(0.025, 0.075, 0.012), M.black, DB[0], 0.735, DB[2] - 0.005, deskLamp); // clamp back bar
-mesh(box(0.05, 0.008, 0.06), M.black, DB[0], DB[1] + 0.004, DB[2] + 0.03, deskLamp); // upper jaw on the desk top
-mesh(box(0.05, 0.008, 0.06), M.black, DB[0], 0.7185, DB[2] + 0.03, deskLamp); // lower jaw under it
-const J0 = [DB[0], 0.93, DB[2] + 0.03], J1 = [DB[0] - 0.05, 1.19, DB[2] + 0.1], J2 = [DB[0] - 0.24, 1.08, DB[2] + 0.2];
+const DB = [DX + 0.305, 0.7575, DZ + 0.6]; // clamp on the door-side end edge, near the wall (the bed-side end touches the column)
+mesh(box(0.025, 0.075, 0.012), M.black, DB[0], 0.735, DB[2] + 0.005, deskLamp); // clamp back bar
+mesh(box(0.05, 0.008, 0.06), M.black, DB[0], DB[1] + 0.004, DB[2] - 0.03, deskLamp); // upper jaw on the desk top
+mesh(box(0.05, 0.008, 0.06), M.black, DB[0], 0.7185, DB[2] - 0.03, deskLamp); // lower jaw under it
+const J0 = [DB[0], 0.93, DB[2] - 0.03], J1 = [DB[0] - 0.05, 1.19, DB[2] - 0.1], J2 = [DB[0] - 0.24, 1.08, DB[2] - 0.2];
 rod([DB[0], DB[1], J0[2]], J0, 0.008, M.black, deskLamp); rod(J0, J1, 0.007, M.black, deskLamp); rod(J1, J2, 0.007, M.black, deskLamp);
 [J0, J1, J2].forEach(j => joint(j, deskLamp));
-lampHead(deskLamp, J2, [J2[0] - 0.03, 0.76, J2[2] + 0.1], '#ffb468', 1.3, '#ffb468');
-tag(deskLamp, 'Lampe de bureau à pince', "Pincée sur le bout du bureau côté lit, contre le mur : aucune place prise sur le plateau, qui reste libre pour les devoirs. Bras articulé noir, ampoule 2700 K comme tout le reste de la pièce : une seule teinte de lumière. Si elle fatigue pour écrire, passer à une ampoule 3000 à 3500 K. Dans la maquette elle s'allume avec « Soir ».");
+lampHead(deskLamp, J2, [J2[0] - 0.03, 0.76, J2[2] - 0.1], '#ffb468', 1.3, '#ffb468');
+tag(deskLamp, 'Lampe de bureau à pince', "Pincée sur le bout du bureau côté porte, contre le mur : aucune place prise sur le plateau, qui reste libre pour les devoirs. Bras articulé noir, ampoule 2700 K comme tout le reste de la pièce : une seule teinte de lumière. Si elle fatigue pour écrire, passer à une ampoule 3000 à 3500 K. Dans la maquette elle s'allume avec « Soir ».");
 deskLamp.traverse(m => { if (m.isMesh && m.material.name === 'glow') pendMats.push(m.material); });
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
@@ -615,7 +603,7 @@ const V = {
   ensemble: [[-2.9, 3.7, 4.0], [0, 0.4, 0]],
   plan: [[0, 7.2, -0.01], [0, 0, 0]], // same orientation as the user's plan app: door and wardrobe on top, window on the right
   porte: [[1.1, 2.3, 1.68], [-0.4, 0.3, -0.5]],
-  bureau: [[-0.3, 1.35, 1.0], [1.0, 0.85, 0.15]],
+  bureau: [[-0.3, 1.35, 1.29], [1.0, 0.85, 0.44]],
   lit: [[-0.6, 1.1, -1.1], [0.9, 0.95, 0.2]],
 };
 const view = name => {
