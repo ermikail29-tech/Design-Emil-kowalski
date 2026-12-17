@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, au pied du lit un banc-coffre en chêne foncé.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, au pied du lit un coffre de rangement en chêne foncé.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -503,14 +503,14 @@ tag(plant, 'Plante retombante', 'Sur l\'étagère : la seule touche de vert de l
 const bigFrame = frame(G.far, 1.2, 0.6, 'mist', -0.155, 1.3, -L / 2 + 0.005, 0);
 tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre noir fin et passe-partout blanc. Il est centré sur le lit, bas à 130 cm : 10 cm au-dessus de la LED derrière le lit.');
 
-// storage bench-chest at the bed foot (35 cm deep x 110 cm wide, same dark oak as the desk)
+// storage chest (not a seat: no room in front) at the bed foot (35 cm deep x 110 cm wide, same dark oak as the desk)
 const chest = group(scene, W / 2 - 0.175, 0, -L / 2 + 0.6);
 mesh(box(0.35, 0.05, 1.1), M.black, 0, 0.025, 0, chest); // recessed plinth
 mesh(box(0.35, 0.36, 1.08), M.oak, 0, 0.23, 0, chest);
 mesh(box(0.36, 0.04, 1.1), M.oak, 0, 0.43, 0, chest); // lid, slight overhang
 mesh(box(0.012, 0.012, 1.06), M.black, -0.176, 0.395, 0, chest); // shadow gap under the lid
 mesh(box(0.01, 0.02, 0.16), M.black, -0.176, 0.35, 0, chest); // finger-pull handle
-tag(chest, 'Banc-coffre 35 × 110', "Au pied du lit, dans les 38 cm qui restaient : on s'assoit dessus pour s'habiller et il range couette, linge ou accessoires PlayStation. Même chêne foncé que le bureau. À faire faire sur mesure : 35 cm de profondeur est rare en magasin.");
+tag(chest, 'Coffre de rangement 35 × 110', "Au pied du lit, dans les 38 cm qui restaient : il range couette, linge ou accessoires PlayStation, et son dessus reçoit un sac ou un plaid. Pas assez de dégagement devant pour s'asseoir dessus. Même chêne foncé que le bureau, à faire faire sur mesure : 35 cm de profondeur est rare en magasin.");
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
