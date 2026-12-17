@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit et un miroir organique à l’entrée.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -419,7 +419,7 @@ for (let i = 0; i < 4; i++) {
   const l = mesh(new THREE.PlaneGeometry(1.6, 2.3), std(`hsl(0 0% ${72 + i * 7}%)`, { map: t, alphaTest: 0.5, roughness: 1 }), 0, 0.034 + i * 0.004, 0, rug);
   l.rotation.x = -Math.PI / 2; l.castShadow = false;
 }
-tag(rug, 'Tapis shaggy 230 × 160', "Tapis fluffy ivoire, le long de la porte-fenêtre. Il commence à environ 30 cm du placard et passe environ 55 cm sous le lit. La chaise de bureau roule sur son bord ; il reste de la place dessus pour la prière, le sport ou s'habiller.");
+tag(rug, 'Tapis shaggy 230 × 160', "Tapis fluffy ivoire, le long de la porte-fenêtre. Il commence à environ 50 cm du placard et passe environ 55 cm sous le lit. La chaise de bureau roule sur son bord ; il reste de la place dessus pour la prière, le sport ou s'habiller.");
 
 // ---------- window and sheer curtains (left wall) ----------
 const panes = [];
@@ -525,19 +525,17 @@ mesh(box(0.008, 1.28, 0.9), WHT, -0.176, 1.06, 0, hbs);
 for (const y of [0.775, 1.13, 1.415, 1.7]) mesh(box(0.36, CT, 0.9 - 2 * CT), WHT, 0, y - CT / 2, 0, hbs);
 tag(hbs, 'Étagère de tête de lit', "Blanche, à cases ouvertes comme la colonne voisine, du bloc gris jusqu'à 1,70 m. Les deux cases au-dessus de la tête de lit sont à portée de main depuis le lit ; celles du bas, derrière la tête de lit, sont presque inaccessibles. À fixer au mur.");
 
-// coat/bag rail on the wall strip between the wardrobe and the door
-const hooks = group(G.near, 0.205, 1.6, L / 2);
-mesh(box(0.24, 0.06, 0.015), M.black, 0, 0, -0.0075, hooks);
-for (const x of [-0.08, 0, 0.08]) {
-  mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.07, 8), M.black, x, 0, -0.05, hooks).rotation.x = Math.PI / 2;
-  mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.035, 8), M.black, x, 0.0175, -0.085, hooks);
-}
-tag(hooks, 'Patères noires', "Trois patères à l'entrée, entre le placard et la porte, pour la veste, le sac, le casque : le placard est à votre mère, vous n'aviez nulle part où les accrocher.");
+// freehand-shaped (organic) mirror on the wall strip between the wardrobe and the door; local +z = into the room
+const mir = group(G.near, 0.195, 1.6, L / 2, Math.PI);
+const blob = (sx, sy) => new THREE.Shape(new THREE.CatmullRomCurve3([[0, 0.4], [0.07, 0.385], [0.115, 0.3], [0.12, 0.15], [0.095, 0.02], [0.12, -0.14], [0.1, -0.3], [0.04, -0.4], [-0.05, -0.385], [-0.115, -0.31], [-0.12, -0.12], [-0.09, 0.05], [-0.12, 0.22], [-0.08, 0.36]].map(([x, y]) => new THREE.Vector3(x * sx, y * sy, 0)), true).getPoints(80).map(v => new THREE.Vector2(v.x, v.y)));
+mesh(new THREE.ExtrudeGeometry(blob(1.1, 1.035), { depth: 0.014, bevelEnabled: false }), M.black, 0, 0, 0, mir).castShadow = false;
+mesh(new THREE.ShapeGeometry(blob(1, 1)), std('#dfe6ea', { metalness: 1, roughness: 0.04 }), 0, 0, 0.0145, mir).castShadow = false;
+tag(mir, 'Miroir organique 24 × 80', "Découpé à main levée, mince liseré noir, à la place des patères : entre le placard et la porte, au-dessus de l'interrupteur. On se voit en sortant.");
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
-const WD = 1.28, wx = -W / 2 + WD / 2, wz = L / 2 - 0.18; // niche in the wall: only the front 18 cm shows, as drawn in the plan
-mesh(box(WD, 2.56, 0.28), M.oak, wx, 1.28, wz + 0.14, ward);
+const WD = 1.28, wx = -W / 2 + WD / 2, wz = L / 2 + 0.01; // fully inside the wall: the fronts are flush with the wall face
+mesh(box(WD, 2.56, 0.09), M.oak, wx, 1.28, wz + 0.045, ward);
 mesh(box(WD, 0.05, 0.03), M.oak, wx, 1.905, wz - 0.015, ward);
 mesh(box(WD, 0.06, 0.03), M.oak, wx, 0.03, wz - 0.015, ward);
 for (const dx of [-WD / 4, WD / 4]) {
@@ -563,7 +561,7 @@ for (const [t, x, y] of sheets) { // x was laid out for the old 96 cm wardrobe: 
   s.rotation.set(0, Math.PI, (rand() - 0.5) * 0.05);
   s.castShadow = false;
 }
-tag(ward, 'Placard en chêne 128 cm', 'Encastré dans le mur : seuls les 18 cm de façade dépassent, comme sur votre plan. Rien devant : les portes s’ouvrent en grand.');
+tag(ward, 'Placard en chêne 128 cm', 'Encastré dans le mur : les portes sont au ras du mur, rien ne dépasse dans la pièce. Rien devant : elles s’ouvrent en grand.');
 mesh(rbox(0.085, 0.085, 0.012, 0.004), M.cream, 0.22, 1.05, L / 2 - 0.006, G.near);
 const door = group(G.near), DC = 0.79; // 81 × 205 door, 3 cm from the right wall, as in the plan
 mesh(box(0.81, 2.05, 0.04), std('#2a2623', { roughness: 0.8 }), DC, 1.025, L / 2 - 0.005, door); // fluted leaf: dark-oak ribs on a dark core, black casing and bar handle
