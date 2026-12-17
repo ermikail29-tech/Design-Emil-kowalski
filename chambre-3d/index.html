@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une table de chevet fine côté tête, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une table de chevet fine côté tête et un long placard suspendu au-dessus, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -512,6 +512,15 @@ mesh(box(0.34, 0.008, 0.006), M.black, 0, 0.33, 0.226, night1); // drawer line
 mesh(box(0.14, 0.012, 0.012), M.black, 0, 0.45, 0.231, night1);
 tag(night1, 'Table de chevet 34 × 45 × 60', "Côté tête, dans les 38 cm récupérés en poussant le lit contre le mur de droite : on l'atteint depuis le lit (téléphone, chargeur, livre). Même chêne foncé que le bureau. À vérifier : une prise à proximité.");
 
+// long wall-hung cabinet above the bed head (window wall), above the headboard so it is reachable from the bed; fluted dark-oak doors like the wardrobe and the door
+const CZ0 = -L / 2 + 0.6, CL = 1.14, CD = 0.3, CH = 0.45, CY = 1.2 + CH / 2, cab = group(G.left, -W / 2, 0, CZ0);
+mesh(box(CD, CH, CL), std('#2a2623', { roughness: 0.8 }), CD / 2, CY, 0, cab);
+for (let k = 0; k < 29; k++) mesh(box(0.008, CH - 0.02, 0.026), M.oak, CD + 0.004, CY, -CL / 2 + 0.03 + k * 0.038, cab);
+mesh(box(0.012, CH, 0.006), M.black, CD + 0.008, CY, 0, cab); // gap between the two doors
+for (const dz of [-0.05, 0.05]) mesh(box(0.014, 0.14, 0.012), M.black, CD + 0.012, CY - 0.05, dz, cab);
+[['#d9b98a', -0.35, 0.05, 0.1], ['#e9e5dd', -0.2, 0.045, 0.12], ['#2a2b2e', 0.05, 0.04, 0.09], ['#b97a4a', 0.3, 0.05, 0.11]].forEach(([c, z, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), CD / 2, 1.2 + CH + h / 2, z, cab)); // perfume bottles on top
+tag(cab, 'Placard suspendu 115 × 30 × 45', "Au-dessus de la tête du lit, à 1,20 m : on l'atteint depuis le lit. Cahiers A4 à l'intérieur, parfums dessus. Chêne foncé rainuré comme la porte et le placard. À fixer solidement : vérifier ce que porte le mur.");
+
 // coat/bag rail on the wall strip between the wardrobe and the door
 const hooks = group(G.near, 0.205, 1.6, L / 2);
 mesh(box(0.24, 0.06, 0.015), M.black, 0, 0, -0.0075, hooks);
@@ -566,7 +575,7 @@ const V = {
   plan: [[0, 7.2, -0.01], [0, 0, 0]], // same orientation as the user's plan app: door and wardrobe on top, window on the right
   porte: [[1.1, 2.3, 1.68], [-0.4, 0.3, -0.5]],
   bureau: [[-0.3, 1.35, 1.0], [1.0, 0.85, 0.15]],
-  lit: [[-1.0, 1.0, -1.1], [0.9, 0.95, 0.2]],
+  lit: [[-0.6, 1.1, -1.1], [0.9, 0.95, 0.2]],
 };
 const view = name => {
   const [p, t] = V[name].map(a => new THREE.Vector3(...a));
