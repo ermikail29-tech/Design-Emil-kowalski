@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne clair au bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, pas de plafonnier.</li>
+<li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne clair au bureau, lattes de bois derrière lui. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, pas de plafonnier.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -365,8 +365,16 @@ for (const sx of [-1, 1]) {
 mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, DD / 2 - 0.03, desk);
 tag(desk, 'Bureau 120 × 80', "Contre le mur de droite, juste après la zone où s'ouvre la porte (environ 10 cm de marge). Il laisse le placard et la porte libres, et le tapis devant la fenêtre. Il reste vide pour les devoirs.");
 
+// Oak slat panel on the desk wall, from the desk top up: slats on a dark felt backing; the monitor arm and the headset hook sit on its face
+const PX = W / 2 - 0.024, SH = 1.54, SY = 0.76 + SH / 2;
+const slats = group(G.right);
+mesh(box(0.004, SH, 1.4), std('#26272a', { roughness: 1 }), W / 2 - 0.002, SY, DZ, slats).castShadow = false;
+const slatMat = std('#c49a66', { roughness: 0.6 });
+for (let k = 0; k < 35; k++) mesh(box(0.02, SH, 0.02), slatMat, W / 2 - 0.014, SY, DZ - 0.68 + k * 0.04, slats);
+tag(slats, 'Lattes de bois', 'Tasseaux de chêne sur fond sombre derrière le bureau : ils réchauffent le coin écran et reprennent le bois du plateau.');
+
 // 27" monitor on a full-motion wall arm above the desk, PlayStation on a stand under it: the desk top stays free for homework
-const mon = group(scene, W / 2 - 0.005, 0, DZ), MY = 1.15;
+const mon = group(scene, PX - 0.005, 0, DZ), MY = 1.15;
 mesh(box(0.012, 0.12, 0.09), M.black, 0, MY, 0, mon);
 mesh(box(0.15, 0.035, 0.035), M.black, -0.085, MY, 0, mon);
 mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.06, 14), M.black, -0.165, MY, 0, mon);
@@ -404,8 +412,8 @@ for (const sx of [-1, 1]) { mesh(box(0.03, 0.2, 0.03), M.black, sx * 0.27, 0.58,
 tag(chair, 'Chaise ergonomique', "Noire et grise : dossier résille avec soutien lombaire, appui-tête, accoudoirs, hauteur réglable. Elle roule sur le bord du tapis. Environ 40 cm entre la chaise et le lit : on se lève sans le toucher.");
 
 // White wireless headset, hanging on a wall hook beside the monitor
-const HY = 1.0, HZ = 0.62, hs = group(scene, W / 2 - 0.06, HY, HZ, Math.PI / 2);
-mesh(box(0.08, 0.012, 0.012), M.black, W / 2 - 0.04, HY + 0.063, HZ, scene);
+const HY = 1.0, HZ = 0.62, hs = group(scene, PX - 0.06, HY, HZ, Math.PI / 2);
+mesh(box(0.08, 0.012, 0.012), M.black, PX - 0.04, HY + 0.063, HZ, scene);
 mesh(new THREE.TorusGeometry(0.085, 0.016, 10, 32, Math.PI), M.white, 0, 0, 0, hs);
 for (const s of [-1, 1]) {
   mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.035, 24), M.white, s * 0.085, -0.02, 0, hs).rotation.z = Math.PI / 2;
@@ -470,7 +478,7 @@ mesh(box(0.006, 0.014, BL - 0.12), warm, -BW / 2 - 0.003, 0.12, 0, bed).castShad
 mesh(box(BW - 0.12, 0.014, 0.006), warm, 0, 0.12, BL / 2 + 0.003, bed).castShadow = false;
 halo(BL, 0.35, false, '#ff9a45', 0.5, -BW / 2 - 0.17, 0.025, 0, [-Math.PI / 2, 0, Math.PI / 2], bed);
 halo(BW, 0.35, false, '#ff9a45', 0.5, 0, 0.025, BL / 2 + 0.17, [-Math.PI / 2, 0, Math.PI], bed);
-halo(1.3, 0.85, true, '#7fa8ff', 0.28, W / 2 - 0.004, MY, DZ, -Math.PI / 2, G.right); // bias light behind the monitor
+halo(1.3, 0.85, true, '#7fa8ff', 0.28, W / 2 - 0.0055, MY, DZ, -Math.PI / 2, G.right); // bias light behind the monitor: shows through the slat gaps
 lamp('#9fbcff', 0.25, W / 2 - 0.12, MY, DZ);
 let night = false, nk = 0;
 const mix = (a, b) => a + (b - a) * nk;
