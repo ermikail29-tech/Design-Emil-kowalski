@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » en 60-30-10 : 60 % gris chaud clair (murs, plafond, parquet, tapis), 30 % bois (chêne foncé du bureau, du placard et de la porte, lattes plus chaudes) et anthracite chaud derrière le lit, 10 % vert sauge (plaid du lit, plante). Tous les gris ont un sous-ton chaud pour s’accorder au bois. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit, un miroir organique à l’entrée et un plafonnier plat blanc au centre.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince et une lampe de lecture murale.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -539,6 +539,41 @@ pend.castShadow = false;
 tag(pend, 'Plafonnier plat opale Ø 45', "Un disque opale blanc de 45 cm collé au plafond, à la prise (centre de la pièce) : avec 2,55 m de hauteur, un plafonnier plat est le bon choix, et sa vasque fermée évite l'éblouissement quand on est allongé. Ampoule 2700 K avec variateur : il ne sert qu'à circuler.");
 const pendMats = [pend.material]; // the clone made by tag(): it is the one that glows at night
 lamp('#ffb468', 1.2, 0, H - 0.3, 0);
+
+// ---------- task lights: clamp desk lamp (3800 K, on the bed-side end of the desk: nothing on the top) and wall reading lamp (2700 K, above the pillows) ----------
+const rod = (a, b, r, mat, parent) => {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
+  const m = mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), mat, (A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2, parent);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.castShadow = false;
+};
+const joint = (p, parent) => { mesh(new THREE.SphereGeometry(0.014, 12, 8), M.black, ...p, parent).castShadow = false; };
+function lampHead(parent, pos, target, glow, intensity, color) { // black cone, local +z points at the target; spot light at the lens
+  const g = group(parent, ...pos);
+  const cone = mesh(new THREE.CylinderGeometry(0.055, 0.02, 0.1, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#18191b', roughness: 0.5, side: THREE.DoubleSide }), 0, 0, 0.03, g);
+  cone.rotation.x = Math.PI / 2; cone.castShadow = false;
+  mesh(new THREE.CircleGeometry(0.052, 24), std('#f2eadb', { emissive: glow, emissiveIntensity: 0, roughness: 0.4, name: 'glow' }), 0, 0, 0.08, g);
+  g.lookAt(...target);
+  const sl = new THREE.SpotLight(color, 0, 0, 0.75, 0.6, 2); sl.position.set(...pos); sl.target.position.set(...target); scene.add(sl, sl.target); lamps.push([sl, intensity]);
+  return g;
+}
+const deskLamp = group(scene);
+const DB = [DX + 0.305, 0.7575, DZ - 0.6]; // clamp on the bed-side end edge, near the wall
+mesh(box(0.025, 0.075, 0.012), M.black, DB[0], 0.735, DB[2] - 0.005, deskLamp); // clamp back bar
+mesh(box(0.05, 0.008, 0.06), M.black, DB[0], DB[1] + 0.004, DB[2] + 0.03, deskLamp); // upper jaw on the desk top
+mesh(box(0.05, 0.008, 0.06), M.black, DB[0], 0.7185, DB[2] + 0.03, deskLamp); // lower jaw under it
+const J0 = [DB[0], 0.93, DB[2] + 0.03], J1 = [DB[0] - 0.05, 1.19, DB[2] + 0.1], J2 = [DB[0] - 0.24, 1.08, DB[2] + 0.2];
+rod([DB[0], DB[1], J0[2]], J0, 0.008, M.black, deskLamp); rod(J0, J1, 0.007, M.black, deskLamp); rod(J1, J2, 0.007, M.black, deskLamp);
+[J0, J1, J2].forEach(j => joint(j, deskLamp));
+lampHead(deskLamp, J2, [J2[0] - 0.03, 0.76, J2[2] + 0.1], '#ffe3c2', 1.3, '#ffe3c2');
+tag(deskLamp, 'Lampe de bureau à pince', "Pincée sur le bout du bureau côté lit, contre le mur : aucune place prise sur le plateau, qui reste libre pour les devoirs. Bras articulé noir, lumière neutre 3800 K (les sources conseillent 3500 à 4000 K pour travailler), à allumer seulement pour les devoirs. Dans la maquette elle s'allume avec « Soir ».");
+const readLamp = group(G.far);
+mesh(box(0.05, 0.14, 0.015), M.black, -0.62, 1.36, -L / 2 + 0.0075, readLamp); // wall plate
+const R1 = [-0.62, 1.36, -L / 2 + 0.015], R2 = [-0.62, 1.36, -1.5], R3 = [-0.55, 1.3, -1.32];
+rod(R1, R2, 0.007, M.black, readLamp); rod(R2, R3, 0.007, M.black, readLamp);
+[R2, R3].forEach(j => joint(j, readLamp));
+lampHead(readLamp, R3, [-0.55, 0.9, -1.1], '#ffb468', 1.8, '#ffb468');
+tag(readLamp, 'Lampe de lecture murale', "Bras articulé noir fixé au mur du fond, au-dessus de l'oreiller, côté tête : lumière chaude 2700 K orientée vers la page, sans table de nuit. Elle sert à lire sans allumer le plafonnier. À fixer par deux vis (ou une lampe à pince sur l'étagère de tête de lit, sans percer).");
+for (const o of [deskLamp, readLamp]) o.traverse(m => { if (m.isMesh && m.material.name === 'glow') pendMats.push(m.material); });
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
