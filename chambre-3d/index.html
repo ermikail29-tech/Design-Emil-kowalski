@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, une colonne blanche à cases ouvertes dans le creux de la tête de lit, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -503,6 +503,16 @@ for (let st = 0; st < 6; st++) {
 tag(plant, 'Plante retombante', 'Sur l\'étagère : la seule touche de vert de la pièce, comme sur vos photos.');
 const bigFrame = frame(G.far, 1.2, 0.6, 'mist', 0.215, 1.3, -L / 2 + 0.005, 0);
 tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre noir fin et passe-partout blanc. Il est centré sur le lit, bas à 130 cm : 10 cm au-dessus de la LED derrière le lit.');
+
+// white open-cubby column (32 x 30 x 170, 5 cubbies) in the bed-head nook, against the window wall, front facing the room
+const WHT = std('#f4f3f0', { roughness: 0.55 }), CH5 = 1.7, CT = 0.018, CUB = (CH5 - 6 * CT) / 5, cubY = k => CT + k * (CUB + CT), SW = 0.32, SD = 0.3;
+const col = group(scene, -W / 2 + 0.01 + SW / 2, 0, -L / 2 + 0.01 + BW - SD / 2, -Math.PI / 2); // local +x = front (world +z), local z = width
+for (const sz of [-1, 1]) mesh(box(SD, CH5, CT), WHT, 0, CH5 / 2, sz * (SW / 2 - CT / 2), col);
+mesh(box(0.008, CH5, SW), WHT, -SD / 2 + 0.004, CH5 / 2, 0, col);
+for (let k = 0; k <= 5; k++) mesh(box(SD, CT, SW - 2 * CT), WHT, 0, k === 5 ? CH5 - CT / 2 : cubY(k) - CT / 2, 0, col);
+[1, 2].forEach(k => ['#7b7f86', '#d9d4ca', '#a67c50'].forEach((c, i) => mesh(box(0.24, 0.012, 0.2), std(c, { roughness: 0.9 }), -0.01, cubY(k) + 0.006 + i * 0.013, (i - 1) * 0.01, col))); // A4 notebooks
+[['#d9b98a', -0.08, 0.05, 0.1], ['#e9e5dd', 0, 0.045, 0.12], ['#2a2b2e', 0.08, 0.04, 0.09]].forEach(([c, dz, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), 0, cubY(3) + h / 2, dz, col)); // perfumes
+tag(col, 'Colonne ouverte 32 × 30 × 170', "Dans le creux entre la fenêtre et la tête du lit, collée au mur, face tournée vers la pièce : on y accède debout, depuis le pied du lit. Cinq cases ouvertes pour les cahiers A4 et les parfums. À fixer au mur : une colonne haute et étroite bascule facilement.");
 
 // coat/bag rail on the wall strip between the wardrobe and the door
 const hooks = group(G.near, 0.205, 1.6, L / 2);
