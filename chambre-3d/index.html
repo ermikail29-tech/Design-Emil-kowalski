@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne clair au bureau, lattes de bois derrière lui. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, pas de plafonnier.</li>
+<li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne moyen au bureau et en lattes derrière lui, chêne fumé pour le placard et la porte rainurée. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, pas de plafonnier.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -295,15 +295,14 @@ const M = {
   velvet: new THREE.MeshPhysicalMaterial({ color: '#151f48', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#5068b8') }),
   bedVelvet: new THREE.MeshPhysicalMaterial({ color: '#7d8086', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#c4c7cc') }),
   linen: std('#e4ded3', { roughness: 0.95 }),
-  oak: std('#ffffff', { map: tex(woodCanvas('#bb8546')), roughness: 0.55 }),
-  oakDark: std('#8f5f2c', { roughness: 0.5 }),
+  oak: std('#ffffff', { map: tex(woodCanvas('#7d634b')), roughness: 0.55 }), // smoked oak: wardrobe and door
   white: std('#f4f4f1', { roughness: 0.45 }),
   cream: std('#efe7d6', { roughness: 0.45 }),
   black: std('#18191b', { roughness: 0.5 }),
   metal: std('#c6c9ce', { metalness: 0.8, roughness: 0.3 }),
   glass: std('#9fb3c2', { emissive: '#b8c9d6', emissiveIntensity: 0.35, roughness: 0.2 }),
 };
-M.panel = Object.assign(M.oak.clone(), { color: new THREE.Color('#d6bd9c') });
+M.panel = Object.assign(M.oak.clone(), { color: new THREE.Color('#e6d6c0') });
 const bumped = (c, rep, scale = 1.2, base = M.velvet) => Object.assign(base.clone(), { bumpMap: tex(c, rep, false), bumpScale: scale });
 
 // ---------- picking registry ----------
@@ -357,7 +356,7 @@ tag(bed, 'Lit 120 × 200', "Contre le mur du fond, tête vers la porte-fenêtre 
 // Desk 120×80 against the right wall, right after the door's swing; the user faces the wall, window behind
 const DD = 0.8, DX = W / 2 - 0.01 - DD / 2, DZ = 0.2;
 const desk = group(scene, DX, 0, DZ, Math.PI / 2);
-mesh(rbox(1.2, 0.035, DD, 0.01), std('#ffffff', { map: tex(woodCanvas('#cdb08a')), roughness: 0.55 }), 0, 0.74, 0, desk); // light oak: the wood of the grey-and-wood palette
+mesh(rbox(1.2, 0.035, DD, 0.01), std('#ffffff', { map: tex(woodCanvas('#b08a5e')), roughness: 0.55 }), 0, 0.74, 0, desk); // mid oak, a notch darker than the first pale top
 for (const sx of [-1, 1]) {
   for (const sz of [-1, 1]) mesh(box(0.04, 0.72, 0.04), M.black, sx * 0.56, 0.36, sz * (DD / 2 - 0.04), desk);
   for (const y of [0.015, 0.705]) mesh(box(0.04, 0.03, DD - 0.04), M.black, sx * 0.56, y, 0, desk);
@@ -498,7 +497,7 @@ for (const dx of [-WD / 4, WD / 4]) {
   mesh(box(WD / 2 - 0.015, 0.58, 0.025), M.oak, x, 2.225, wz - 0.0125, ward);
   mesh(rbox(0.5, 0.44, 0.016, 0.006), M.panel, x, 2.225, wz - 0.03, ward);
 }
-mesh(new THREE.SphereGeometry(0.02, 16, 12), M.oakDark, wx + 0.25, 2.12, wz - 0.05, ward);
+mesh(new THREE.SphereGeometry(0.02, 16, 12), M.black, wx + 0.25, 2.12, wz - 0.05, ward);
 mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.11, 18, 1, true), std('#9c9b96', { side: THREE.DoubleSide, roughness: 1 }), wx, 1.0, wz - 0.07, ward).rotation.x = 0.1;
 const sheetMat = {};
 const sheets = [
@@ -516,10 +515,12 @@ for (const [t, x, y] of sheets) { // x was laid out for the old 96 cm wardrobe: 
 tag(ward, 'Placard en chêne 128 cm', 'Encastré dans le mur : seuls les 18 cm de façade dépassent, comme sur votre plan. Rien devant : les portes s’ouvrent en grand.');
 mesh(rbox(0.085, 0.085, 0.012, 0.004), M.cream, 0.22, 1.05, L / 2 - 0.006, G.near);
 const door = group(G.near), DC = 0.79; // 81 × 205 door, 3 cm from the right wall, as in the plan
-mesh(box(0.81, 2.05, 0.04), M.oak, DC, 1.025, L / 2 - 0.005, door);
-for (const [w, h, x, y] of [[0.07, 2.1, DC - 0.44, 1.05], [0.07, 2.1, DC + 0.44, 1.05], [0.95, 0.07, DC, 2.065]]) mesh(box(w, h, 0.02), M.oak, x, y, L / 2 - 0.02, door);
-mesh(box(0.12, 0.018, 0.02), M.metal, DC - 0.29, 1.0, L / 2 - 0.045, door);
-tag(door, 'Porte 81 × 205', "Elle s'ouvre sur environ 80 cm : le bureau s'arrête juste après, et le placard reste accessible.");
+mesh(box(0.81, 2.05, 0.04), std('#2a2623', { roughness: 0.8 }), DC, 1.025, L / 2 - 0.005, door); // fluted leaf: smoked-oak ribs on a dark core, black casing and bar handle
+for (let k = 0; k < 21; k++) mesh(box(0.026, 1.98, 0.008), M.oak, DC - 0.38 + k * 0.038, 1.025, L / 2 - 0.029, door);
+for (const [w, h, x, y] of [[0.05, 2.1, DC - 0.43, 1.05], [0.05, 2.1, DC + 0.43, 1.05], [0.91, 0.05, DC, 2.075]]) mesh(box(w, h, 0.02), M.black, x, y, L / 2 - 0.02, door);
+mesh(box(0.016, 0.4, 0.016), M.black, DC - 0.33, 1.0, L / 2 - 0.063, door);
+for (const dy of [-0.15, 0.15]) mesh(box(0.012, 0.012, 0.03), M.black, DC - 0.33, 1.0 + dy, L / 2 - 0.048, door);
+tag(door, 'Porte rainurée 81 × 205', "Chêne fumé rainuré, poignée barre noire. Elle s'ouvre sur environ 80 cm : le bureau s'arrête juste après, et le placard reste accessible.");
 
 // ---------- interaction ----------
 const V = {
