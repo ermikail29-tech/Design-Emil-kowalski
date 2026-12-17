@@ -364,8 +364,8 @@ for (const sx of [-1, 1]) {
 mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, DD / 2 - 0.03, desk);
 tag(desk, 'Bureau 120 × 80', "Contre le mur de droite, juste après la zone où s'ouvre la porte (environ 10 cm de marge). Il laisse le placard et la porte libres, et le tapis devant la fenêtre. Il reste vide pour les devoirs.");
 
-// Oak slat panel on the desk wall, from the desk top up: slats on a dark felt backing; the monitor arm and the headset hook sit on its face
-const PX = W / 2 - 0.024, SH = 1.54, SY = 0.76 + SH / 2;
+// Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm and the headset hook sit on its face
+const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
 const slats = group(G.right);
 mesh(box(0.004, SH, 1.4), std('#26272a', { roughness: 1 }), W / 2 - 0.002, SY, DZ, slats).castShadow = false;
 const slatMat = std('#c49a66', { roughness: 0.6 });
@@ -477,7 +477,7 @@ mesh(box(0.006, 0.014, BL - 0.12), warm, -BW / 2 - 0.003, 0.12, 0, bed).castShad
 mesh(box(BW - 0.12, 0.014, 0.006), warm, 0, 0.12, BL / 2 + 0.003, bed).castShadow = false;
 halo(BL, 0.35, false, '#ff9a45', 0.5, -BW / 2 - 0.17, 0.025, 0, [-Math.PI / 2, 0, Math.PI / 2], bed);
 halo(BW, 0.35, false, '#ff9a45', 0.5, 0, 0.025, BL / 2 + 0.17, [-Math.PI / 2, 0, Math.PI], bed);
-halo(1.3, 0.85, true, '#7fa8ff', 0.28, W / 2 - 0.0055, MY, DZ, -Math.PI / 2, G.right); // bias light behind the monitor: shows through the slat gaps
+halo(1.3, 0.75, true, '#7fa8ff', 0.28, W / 2 - 0.0055, MY, DZ, -Math.PI / 2, G.right); // bias light behind the monitor: shows through the slat gaps
 lamp('#9fbcff', 0.25, W / 2 - 0.12, MY, DZ);
 let night = false, nk = 0;
 const mix = (a, b) => a + (b - a) * nk;
