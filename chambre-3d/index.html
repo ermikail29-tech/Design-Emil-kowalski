@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran 27″ sur bras mural au-dessus du bureau, PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Palette « sobre gris bois » : murs gris perle, bande anthracite derrière le lit, chêne foncé pour le bureau, le placard et la porte rainurée, lattes en chêne plus chaud derrière le bureau. Le bouton « Soir » allume l’ambiance chaude 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, pas de plafonnier.</li>
-<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, un long placard du sol à 1,65 m côté tête, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
+<li>Au-dessus du lit un grand cadre, sur les lattes une étagère noire avec cadres et plante, un long placard du sol à 1,65 m qui sert de tête de lit, des boîtes à chaussures sous le lit et trois patères noires à l’entrée.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 80, tapis 230 × 160.</small>
 </header>
@@ -339,16 +339,16 @@ scene.add(sun, sun.target);
 
 // ---------- bedroom furniture ----------
 // Bed 120×200 along the far wall: head against the window wall, feet toward the desk
-const BW = 1.2, BL = 2.0, HB = 0.06;
-const bed = group(scene, W / 2 - 0.01 - BL / 2, 0.1, -L / 2 + 0.01 + BW / 2, Math.PI / 2); // foot against the right wall (no dead corner), frame 18 cm off the floor for shoe boxes
+const BW = 1.2, BL = 2.0;
+const bed = group(scene, -W / 2 + 0.01 + 0.34 + 0.015 + BL / 2, 0.1, -L / 2 + 0.01 + BW / 2, Math.PI / 2); // head right against the tall cabinet that acts as the headboard (no velvet panel), frame 18 cm off the floor for shoe boxes
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(box(0.05, 0.18, 0.05), M.black, sx * (BW / 2 - 0.08), -0.01, sz * (BL / 2 - 0.08), bed);
 mesh(rbox(BW, 0.24, BL, 0.04), M.bedVelvet, 0, 0.2, 0, bed);
 mesh(rbox(BW - 0.05, 0.2, BL - 0.05, 0.06, 4), M.white, 0, 0.41, 0, bed);
 mesh(rbox(BW + 0.04, 0.07, BL * 0.72, 0.035, 4), M.linen, 0, 0.52, BL * 0.14, bed);
 mesh(rbox(BW + 0.06, 0.075, 0.42, 0.035, 4), M.bedVelvet, 0, 0.535, BL / 2 - 0.3, bed);
 for (const x of [-0.28, 0.28]) mesh(rbox(0.52, 0.12, 0.38, 0.05, 4), M.white, x, 0.57, -BL / 2 + 0.28, bed).rotation.x = -0.25;
-mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
-tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. On monte dans le lit côté tapis. Le cadre est à 18 cm du sol : des boîtes à chaussures plates passent dessous. Son bord arrive à environ 10 cm du bout du bureau : la pièce est juste, il n'y a pas de passage entre les deux.");
+mesh(rbox(BW - 0.2, 0.42, 0.14, 0.05, 4), M.bedVelvet, 0, 0.82, -BL / 2 + 0.1, bed).rotation.x = -0.2; // large back cushion against the cabinet
+tag(bed, 'Lit 120 × 200', "Contre le mur du fond, poussé jusqu'au mur de droite pour ne laisser aucun coin mort ; tête vers la porte-fenêtre : on dort côté fenêtre, loin de la porte. On monte dans le lit côté tapis. Pas de tête de lit : le placard en fait office, avec un grand coussin pour s'appuyer. Le cadre est à 18 cm du sol : des boîtes à chaussures plates passent dessous. Son bord arrive à environ 10 cm du bout du bureau : la pièce est juste, il n'y a pas de passage entre les deux.");
 const shoes = group(bed); // flat shoe boxes under the frame, pulled out from the room side
 for (const z of [-0.62, -0.22, 0.18]) mesh(box(0.55, 0.11, 0.36), std('#b9a98f', { roughness: 1 }), -0.3, 0.005, z, shoes);
 tag(shoes, 'Boîtes à chaussures sous le lit', "Trois boîtes plates (environ 11 cm de haut) sous le cadre, côté tapis : on les tire sans déplacer quoi que ce soit. Il faut 15 à 20 cm de dégagement sous votre vrai lit : sinon, des rehausseurs de pieds.");
@@ -501,18 +501,19 @@ for (let st = 0; st < 6; st++) {
   }
 }
 tag(plant, 'Plante retombante', 'Sur l\'étagère : la seule touche de vert de la pièce, comme sur vos photos.');
-const bigFrame = frame(G.far, 1.2, 0.6, 'mist', 0.215, 1.3, -L / 2 + 0.005, 0);
+const bigFrame = frame(G.far, 1.2, 0.6, 'mist', 0.14, 1.3, -L / 2 + 0.005, 0);
 tag(bigFrame, 'Grand cadre 120 × 60', 'Paysage brumeux en noir et blanc, cadre noir fin et passe-partout blanc. Il est centré sur le lit, bas à 130 cm : 10 cm au-dessus de la LED derrière le lit.');
 
-// one long floor-to-1.65 m cabinet between the window wall and the bed head (replaces the bedside table + hung cabinet); fluted dark-oak sliding doors like the wardrobe and the door
+// one long floor-to-1.65 m cabinet between the window wall and the bed, used as the headboard; fixed closed base below the mattress, fluted dark-oak doors above it
 const TL = 1.14, TD = 0.34, TH = 1.65, tall = group(scene, -W / 2 + 0.01 + TD / 2, 0, -L / 2 + 0.6);
 mesh(box(TD - 0.04, 0.07, TL - 0.04), M.black, 0, 0.035, 0, tall); // recessed plinth
 mesh(box(TD, TH - 0.07, TL), std('#2a2623', { roughness: 0.8 }), 0, 0.07 + (TH - 0.07) / 2, 0, tall);
 for (let k = 0; k < 29; k++) mesh(box(0.008, TH - 0.12, 0.026), M.oak, TD / 2 + 0.004, 0.07 + (TH - 0.07) / 2, -TL / 2 + 0.03 + k * 0.038, tall);
-mesh(box(0.012, TH - 0.07, 0.006), M.black, TD / 2 + 0.008, 0.07 + (TH - 0.07) / 2, 0, tall); // gap between the two doors
+mesh(box(0.012, TH - 0.68, 0.006), M.black, TD / 2 + 0.008, 0.68 + (TH - 0.68) / 2, 0, tall); // gap between the two doors (above the mattress)
+mesh(box(0.012, 0.006, TL), M.black, TD / 2 + 0.008, 0.68, 0, tall); // top of the fixed closed base
 for (const dz of [-0.05, 0.05]) mesh(box(0.014, 0.14, 0.012), M.black, TD / 2 + 0.012, 1.0, dz, tall);
 [['#d9b98a', -0.35, 0.05, 0.1], ['#e9e5dd', -0.2, 0.045, 0.12], ['#2a2b2e', 0.05, 0.04, 0.09], ['#b97a4a', 0.3, 0.05, 0.11]].forEach(([c, z, w, h]) => mesh(rbox(w, h, 0.035, 0.008), std(c, { roughness: 0.25, metalness: 0.1 }), 0, TH + h / 2, z, tall)); // perfume bottles on top
-tag(tall, 'Long placard de tête de lit 115 × 34 × 165', "Du sol à 1,65 m, entre le mur de la fenêtre et la tête du lit. Chêne foncé rainuré comme la porte et le placard, portes coulissantes car il reste moins de 5 cm avec la tête de lit. Cahiers A4 à l'intérieur, parfums dessus. La partie basse est peu accessible depuis le lit : y mettre le moins utile. À fixer au mur pour qu'il ne bascule pas.");
+tag(tall, 'Long placard de tête de lit 115 × 34 × 165', "Il sert de tête de lit : le lit est collé contre lui. Au-dessus du matelas (de 0,65 à 1,65 m), trois étagères derrière des portes rainurées en chêne foncé, accessibles depuis le lit : cahiers A4, parfums, téléphone, chargeur. Dessous, un caisson fermé qui ne s'ouvre pas. À fixer au mur pour qu'il ne bascule pas.");
 
 // coat/bag rail on the wall strip between the wardrobe and the door
 const hooks = group(G.near, 0.205, 1.6, L / 2);
