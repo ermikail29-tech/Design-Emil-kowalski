@@ -165,58 +165,13 @@ function parquet() {
     const end = x + S;
     while (x < end) {
       const len = Math.min(S * (0.4 + rand() * 0.5), end - x);
-      const hue = 29 + rand() * 6, sat = 26 + rand() * 8, lig = 50 + rand() * 8;
+      const hue = 30 + rand() * 4, sat = 12 + rand() * 6, lig = 52 + rand() * 8;
       plank(x % S, r * ph, len, hue, sat, lig);
       if (x % S + len > S) plank(x % S - S, r * ph, len, hue, sat, lig);
       x += len;
     }
     g.fillStyle = 'rgba(70,40,15,.45)'; g.fillRect(0, r * ph, S, 2);
   }
-  return c;
-}
-
-function rugCanvas() {
-  const w = 1024, h = 1472, c = cv(w, h), g = c.getContext('2d');
-  const taupe = '#8a8170', soft = '#a79e8c';
-  g.fillStyle = '#ece6d9'; g.fillRect(0, 0, w, h);
-  const frame = (i, lw) => { g.strokeStyle = taupe; g.lineWidth = lw; g.strokeRect(i, i, w - 2 * i, h - 2 * i); };
-  frame(16, 4); frame(30, 2); frame(140, 4); frame(154, 2);
-  const motif = (x, y, s) => {
-    g.save(); g.translate(x, y); g.fillStyle = soft;
-    for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); leaf(g, s * 0.55, s * 0.22); }
-    g.fillStyle = taupe; g.beginPath(); g.arc(0, 0, s * 0.13, 0, TAU); g.fill();
-    g.restore();
-  };
-  for (let x = 85; x <= w - 85; x += 44) { motif(x, 85, 46); motif(x, h - 85, 46); }
-  for (let y = 129; y <= h - 129; y += 44) { motif(85, y, 46); motif(w - 85, y, 46); }
-  // corner fans
-  for (const [cx, cy, a] of [[156, 156, 0], [w - 156, 156, Math.PI / 2], [w - 156, h - 156, Math.PI], [156, h - 156, -Math.PI / 2]]) {
-    g.save(); g.translate(cx, cy); g.rotate(a);
-    g.strokeStyle = taupe; g.lineWidth = 3;
-    for (const rr of [150, 185]) { g.beginPath(); g.arc(0, 0, rr, 0, Math.PI / 2); g.stroke(); }
-    g.fillStyle = soft;
-    for (let i = 0; i <= 8; i++) { const t = i / 8 * Math.PI / 2; g.save(); g.translate(Math.cos(t) * 150, Math.sin(t) * 150); g.rotate(t + Math.PI / 2); leaf(g, 60, 18); g.restore(); }
-    g.restore();
-  }
-  // central medallion
-  g.save(); g.translate(w / 2, h / 2);
-  g.fillStyle = 'rgba(167,158,140,.35)';
-  g.beginPath(); g.ellipse(0, 0, 250, 320, 0, 0, TAU); g.fill();
-  g.fillStyle = '#ece6d9';
-  g.beginPath(); g.ellipse(0, 0, 200, 262, 0, 0, TAU); g.fill();
-  g.strokeStyle = taupe; g.lineWidth = 4;
-  for (const [rx, ry] of [[250, 320], [200, 262], [118, 150], [70, 88]]) { g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, TAU); g.stroke(); }
-  g.fillStyle = taupe;
-  for (let i = 0; i < 32; i++) { const a = i / 32 * TAU; g.save(); g.translate(Math.cos(a) * 250, Math.sin(a) * 320); g.rotate(a + Math.PI / 2); leaf(g, 64, 20); g.restore(); }
-  g.fillStyle = soft;
-  for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; g.save(); g.translate(Math.cos(a) * 118, Math.sin(a) * 150); g.rotate(a + Math.PI / 2); leaf(g, 70, 22); g.restore(); }
-  for (let i = 0; i < 12; i++) { g.rotate(TAU / 12); leaf(g, 66, 16); }
-  g.fillStyle = taupe; g.beginPath(); g.arc(0, 0, 16, 0, TAU); g.fill();
-  // pendants above and below
-  for (const s of [-1, 1]) { g.save(); g.translate(0, s * 400); g.scale(1, s); for (let i = -2; i <= 2; i++) { g.save(); g.rotate(i * 0.35); leaf(g, 90 - Math.abs(i) * 14, 20); g.restore(); } g.restore(); }
-  g.restore();
-  // worn, washed look
-  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(138,129,112,${rand() * 0.16})`; g.fillRect(rand() * w, rand() * h, 2 + rand() * 3, 2); }
   return c;
 }
 
@@ -260,10 +215,23 @@ function voile() {
   return c;
 }
 
-function fringe() {
-  const c = cv(512, 32), g = c.getContext('2d');
-  g.strokeStyle = '#efeadf'; g.lineWidth = 2;
-  for (let x = 2; x < 512; x += 5) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + Math.sin(x) * 2, 26 + rand() * 6); g.stroke(); }
+// shaggy rug: a dense base of short fibres, plus a few see-through fibre layers above it so the pile has volume and a soft edge
+function shagCanvas() {
+  const c = cv(512, 736), g = c.getContext('2d');
+  g.fillStyle = '#b3aa9a'; g.fillRect(0, 0, 512, 736);
+  for (let i = 0; i < 9000; i++) {
+    g.strokeStyle = `hsl(38 ${10 + rand() * 8}% ${56 + rand() * 20}%)`; g.lineWidth = 1.5 + rand() * 1.5;
+    const x = rand() * 512, y = rand() * 736, a = rand() * TAU;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); g.stroke();
+  }
+  return c;
+}
+function fibreCanvas() {
+  const c = cv(512, 736), g = c.getContext('2d');
+  for (let i = 0; i < 5000; i++) {
+    g.fillStyle = `hsl(38 ${10 + rand() * 8}% ${60 + rand() * 20}%)`;
+    g.save(); g.translate(rand() * 512, rand() * 736); g.rotate(rand() * TAU); g.fillRect(-1, -3.5, 2.2, 7); g.restore();
+  }
   return c;
 }
 
@@ -424,10 +392,14 @@ tag(hs, 'Casque blanc', 'Votre casque, accroché au mur à côté de l\'écran :
 
 // ---------- rug ----------
 const rug = group(scene, -W / 2 + 0.01 + 0.8, 0, 0.1); // 230×160 along the window wall: z -1.05..1.25, so ~55 cm sit under the bed
-mesh(box(1.6, 0.012, 2.3), std('#ffffff', { map: tex(rugCanvas()), roughness: 1 }), 0, 0.006, 0, rug).castShadow = false;
-const frMat = std('#ffffff', { map: tex(fringe()), alphaTest: 0.3, roughness: 1 });
-for (const s of [-1, 1]) { const f = mesh(new THREE.PlaneGeometry(1.6, 0.05), frMat, 0, 0.004, s * 1.175, rug); f.rotation.set(-Math.PI / 2, 0, s > 0 ? 0 : Math.PI); f.castShadow = false; }
-tag(rug, 'Tapis 230 × 160', "Votre tapis à médaillon, le long de la porte-fenêtre. Il commence à environ 30 cm du placard et passe environ 55 cm sous le lit. La chaise de bureau roule sur son bord ; il reste de la place dessus pour la prière, le sport ou s'habiller.");
+mesh(rbox(1.6, 0.03, 2.3, 0.012, 2), new THREE.MeshPhysicalMaterial({ map: tex(shagCanvas()), roughness: 1, sheen: 1, sheenRoughness: 0.8, sheenColor: new THREE.Color('#ffffff') }), 0, 0.015, 0, rug).castShadow = false;
+const fibres = fibreCanvas();
+for (let i = 0; i < 4; i++) {
+  const t = tex(fibres, [2, 2]); t.offset.set(i * 0.31, i * 0.17); // darker low layers fake the shadow inside the pile
+  const l = mesh(new THREE.PlaneGeometry(1.6, 2.3), std(`hsl(0 0% ${72 + i * 7}%)`, { map: t, alphaTest: 0.5, roughness: 1 }), 0, 0.034 + i * 0.004, 0, rug);
+  l.rotation.x = -Math.PI / 2; l.castShadow = false;
+}
+tag(rug, 'Tapis shaggy 230 × 160', "Tapis fluffy ivoire, le long de la porte-fenêtre. Il commence à environ 30 cm du placard et passe environ 55 cm sous le lit. La chaise de bureau roule sur son bord ; il reste de la place dessus pour la prière, le sport ou s'habiller.");
 
 // ---------- window and sheer curtains (left wall) ----------
 const panes = [];
@@ -475,8 +447,8 @@ lamp('#ffb468', 0.9, 0, 1.45, -L / 2 + 0.55);
 // LED along the bed frame on its two open sides (room side + foot) with a floor glow; children of the bed, so it follows it in edit mode
 mesh(box(0.006, 0.014, BL - 0.12), warm, -BW / 2 - 0.003, 0.12, 0, bed).castShadow = false;
 mesh(box(BW - 0.12, 0.014, 0.006), warm, 0, 0.12, BL / 2 + 0.003, bed).castShadow = false;
-halo(BL, 0.35, false, '#ff9a45', 0.5, -BW / 2 - 0.17, 0.025, 0, [-Math.PI / 2, 0, Math.PI / 2], bed);
-halo(BW, 0.35, false, '#ff9a45', 0.5, 0, 0.025, BL / 2 + 0.17, [-Math.PI / 2, 0, Math.PI], bed);
+halo(BL, 0.35, false, '#ff9a45', 0.5, -BW / 2 - 0.17, 0.055, 0, [-Math.PI / 2, 0, Math.PI / 2], bed);
+halo(BW, 0.35, false, '#ff9a45', 0.5, 0, 0.055, BL / 2 + 0.17, [-Math.PI / 2, 0, Math.PI], bed);
 halo(1.3, 0.75, true, '#7fa8ff', 0.28, W / 2 - 0.0055, MY, DZ, -Math.PI / 2, G.right); // bias light behind the monitor: shows through the slat gaps
 lamp('#9fbcff', 0.25, W / 2 - 0.12, MY, DZ);
 let night = false, nk = 0;
