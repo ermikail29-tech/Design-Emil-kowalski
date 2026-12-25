@@ -353,16 +353,21 @@ tag(bed, 'Lit 120 × 200', "Gris. Dossier contre le mur de la fenêtre, à côt�
 // IKEA MITTZON sit-stand desk, walnut veneer 120×60, black 2-leg frame and black rear cable cover, against the right wall, right after the door's swing; the user faces the wall, window behind
 const DD = 0.6, DX = W / 2 - 0.01 - DD / 2, DZ = 0.49; // desk z -0.11..1.09: the walnut column fills the 40 cm between the bed foot and the desk, the door swing (z >= 1.11) stays free
 const desk = group(scene, DX, 0, DZ, Math.PI / 2);
-mesh(rbox(1.2, 0.035, DD, 0.01), std('#ffffff', { map: tex(woodCanvas('#6a5038')), roughness: 0.55 }), 0, 0.74, 0, desk);
-mesh(box(1.2, 0.036, 0.1), M.black, 0, 0.7402, DD / 2 - 0.05, desk); // rear cable cover
+mesh(rbox(1.2, 0.02, DD - 0.12, 0.004), std('#ffffff', { map: tex(woodCanvas('#6a5038')), roughness: 0.55 }), 0, 0.7475, -0.06, desk); // walnut board: 2 cm thick, 48 cm deep
+// 12 cm rear strip as in the IKEA manual: hatch in the middle (lid off, the arm's clamp grips the walnut edge through it) and socket slot on the door side
+const slot = (C, x, y, w, h) => { const c = new C(); c.moveTo(x - w / 2, y - h / 2); c.lineTo(x + w / 2, y - h / 2); c.lineTo(x + w / 2, y + h / 2); c.lineTo(x - w / 2, y + h / 2); c.closePath(); return c; };
+const strip = slot(THREE.Shape, 0, DD / 2 - 0.06, 1.2, 0.12); strip.holes.push(slot(THREE.Path, 0, DD / 2 - 0.066, 0.32, 0.1), slot(THREE.Path, -0.4, DD / 2 - 0.06, 0.28, 0.06));
+mesh(new THREE.ExtrudeGeometry(strip, { depth: 0.02, bevelEnabled: false }), M.black, 0, 0.7575, 0, desk).rotation.x = Math.PI / 2;
 for (const sx of [-1, 1]) { // electric frame: one telescopic column, foot and top bracket per end
   mesh(box(0.07, 0.69, 0.05), M.black, sx * 0.5, 0.375, 0, desk);
   mesh(box(0.07, 0.03, DD - 0.04), M.black, sx * 0.5, 0.015, 0, desk);
-  mesh(box(0.05, 0.03, DD - 0.08), M.black, sx * 0.5, 0.705, 0, desk);
+  mesh(box(0.05, 0.03, DD - 0.08), M.black, sx * 0.5, 0.7225, 0, desk);
 }
 mesh(box(0.96, 0.04, 0.04), M.black, 0, 0.68, 0, desk); // crossbar with the motors
-mesh(box(1.08, 0.35, 0.015), M.black, 0, 0.53, DD / 2 - 0.03, desk);
-tag(desk, 'Bureau IKEA MITTZON 120 × 60, plaqué noyer / noir', "Électrique assis-debout, 62 à 126 cm, placage noyer, bande noire à l'arrière pour cacher les câbles. Contre le mur de droite, entre la colonne et la zone où s'ouvre la porte (environ 2 cm de marge avec la porte ouverte à fond).");
+mesh(box(1.12, 0.09, 0.006), M.black, 0, 0.69, DD / 2 - 0.004, desk); // felt cable tray under the strip
+mesh(box(1.12, 0.006, 0.11), M.black, 0, 0.645, DD / 2 - 0.058, desk);
+mesh(rbox(0.13, 0.022, 0.05, 0.008), M.black, -0.42, 0.727, -0.26, desk); // up/down buttons
+tag(desk, 'Bureau IKEA MITTZON 120 × 60, plaqué noyer / noir', "Électrique assis-debout, 62 à 126 cm, placage noyer, bande noire de 12 cm à l'arrière pour cacher les câbles, avec une trappe au milieu. Contre le mur de droite, entre la colonne et la zone où s'ouvre la porte (environ 2 cm de marge avec la porte ouverte à fond).");
 
 // Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm sits on its face
 const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
@@ -386,24 +391,28 @@ mesh(box(W, 0.03, 0.04), softMat, 0, 1.215, -L / 2 + 0.02, bedSlats);
 tag(bedSlats, 'Lattes beige doux derrière le lit, 1,20 m de haut', 'La même forme de lattes que derrière le bureau, dans un beige entre le mur et le gris du lit : le passage est doux. Une baguette de la même couleur cache la LED 2700 K.');
 tag(slats, 'Lattes WoodUpp mélèze fumé, feutre noir', 'Placage de vrai mélèze fumé, marron foncé et chaud. Un panneau 240 × 60 coupé en trois morceaux de 80 cm ; deux morceaux côte à côte font 120 × 80 derrière le bureau. Le feutre calme l’écho.');
 
-// MSI MAG 272QP QD-OLED X24 on an Invision MX450 arm, bolted through the desk top just in front of the cable cover: the column and the door leave no room for a clamp on the ends. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
-const mon = group(desk, 0, 0, DD / 2 - 0.18, -Math.PI / 2), MY = 1.15;
+// MSI MAG 272QP QD-OLED X24 on an Invision MX450 arm, clamped to the back edge of the walnut board through the open hatch: no drilling. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
+const mon = group(desk, 0, 0, DD / 2 - 0.165, -Math.PI / 2), MY = 1.15;
 const armBlack = std('#0e0f11', { roughness: 0.22 }); // glossy, as on the product photos
 const beam = (a, b, w, h) => {
   const p = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(p), m = mesh(rbox(w, h, d.length() + w, 0.014), armBlack, ...p.addScaledVector(d, 0.5).toArray(), mon);
   m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.normalize());
 };
 mesh(rbox(0.11, 0.016, 0.11, 0.006), armBlack, 0, 0.766, 0, mon); // base plate
+mesh(box(0.006, 0.1, 0.07), armBlack, 0.05, 0.715, 0, mon); // clamp: down through the hatch, back under the board, screw pressing up
+mesh(box(0.075, 0.006, 0.07), armBlack, 0.0155, 0.668, 0, mon);
+mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.09, 10), M.metal, 0, 0.69, 0, mon);
+mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.006, 16), armBlack, 0, 0.7345, 0, mon);
 mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.09, 20), armBlack, 0, 0.815, 0, mon);
-beam([0, 0.86, 0], [0.09, 1.09, -0.22], 0.045, 0.05); // lower arm, folded toward the bed side
-mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.12, 20), armBlack, 0.09, 1.12, -0.22, mon); // elbow
-beam([0.09, 1.16, -0.22], [0.03, MY, -0.02], 0.04, 0.055); // gas-spring arm back to the centre
+beam([0, 0.86, 0], [0.08, 1.09, -0.22], 0.045, 0.05); // lower arm, folded toward the bed side
+mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.12, 20), armBlack, 0.08, 1.12, -0.22, mon); // elbow
+beam([0.08, 1.16, -0.22], [0.03, MY, -0.02], 0.04, 0.055); // gas-spring arm back to the centre
 mesh(box(0.05, 0.04, 0.04), armBlack, 0.005, MY, 0, mon); // tilt head
 mesh(box(0.008, 0.115, 0.115), armBlack, -0.02, MY, 0, mon); // VESA plate
 mesh(rbox(0.03, 0.2, 0.3, 0.012), M.black, -0.036, MY, 0, mon); // MSI: electronics bulge behind a thin panel
 mesh(rbox(0.012, 0.355, 0.608, 0.004), M.black, -0.055, MY, 0, mon);
 mesh(new THREE.PlaneGeometry(0.59, 0.334), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.3 }), -0.062, MY, 0, mon).rotation.y = -Math.PI / 2;
-tag(mon, 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450', "Écran 26,5″ 1440p 240 Hz, bras noir brillant. Fixé à travers le plateau, au centre : la colonne et la porte ne laissent pas de place pour la pince sur les côtés. Il monte et descend avec le bureau.");
+tag(mon, 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450', "Écran 26,5″ 1440p 240 Hz, bras noir brillant. Pincé sans percer sur le bord arrière du plateau en noyer, au centre, par la trappe de la bande noire (couvercle enlevé). Il monte et descend avec le bureau.");
 
 const ps5 = group(desk, 0.4, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 mesh(rbox(0.16, 0.025, 0.3, 0.008), M.black, 0, 0.0125, 0, ps5);
