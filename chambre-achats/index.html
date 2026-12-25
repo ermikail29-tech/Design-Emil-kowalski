@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chambre : liste d'achat</title>
-<meta name="claude:search" content="Shopping list for a small bedroom, matched one to one with its 3D model: each object of the model with the exact product, size, colour, price and shop link. Walnut sit-stand desk, ergonomic chair, 4K monitor on a desk arm, oak acoustic slats, lamps and LED strips, prints and paint. Warm grey and wood page with a render of the room, budget bars and a grouped price list.">
+<meta name="claude:search" content="Shopping list for a small bedroom, matched one to one with its 3D model: floor, paint, door, furniture, monitor, lights and decor, each with the exact product, colour, quantity, price and a link to the right variant, plus customer ratings and test notes. Oak parquet, beige and slate paint, walnut sit-stand desk, ergonomic chair, 4K monitor with a light bar. Warm grey and wood page with a render, budget bars against 2,000 to 3,000 euros and a grouped price list.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,7 @@ a{color:var(--acc)}
 .row .what{font-size:13px;color:var(--mut)}
 .row .prod{font-weight:800;font-size:17px}
 .row .spec{color:var(--mut);font-size:15px}
+.row .why{font-size:14px;margin-top:6px;max-width:72ch}
 .row .price{text-align:end;font-weight:800;font-size:18px;white-space:nowrap}
 .row .price small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
 .row .lnk{grid-column:1/-1;display:flex;align-items:center;gap:14px}
@@ -52,77 +53,85 @@ a{color:var(--acc)}
 <section class="top">
   <div>
     <h1>Toute la chambre en meilleure qualité</h1>
-    <p>Chaque objet de la maquette 3D correspond à un produit exact, avec les mêmes dimensions et la même couleur. Les noms dans la maquette sont ceux de cette liste.</p>
-    <div class="big" id="tot">≈ 4 380 €</div>
-    <p class="mut" id="sub">16 achats, plus la colonne Tylko (prix au configurateur). Prix relevés le 25 décembre 2026.</p>
+    <p>Sol, peinture, porte, meubles, lumière : chaque objet de la maquette 3D est un produit exact, avec ses dimensions et sa couleur. Chaque lien ouvre la bonne variante, il reste à mettre au panier.</p>
+    <div class="big" id="tot">≈ 2 920 €</div>
+    <p class="mut" id="sub">20 achats, prix TTC relevés le 25 décembre 2026, livraison non comprise.</p>
     <a class="btn" href="https://claude.ai/artifact/MZmLRsdSRjg5YeScRJ3tyP">Voir la maquette 3D</a>
     <div class="bars" id="bars"></div>
   </div>
-  <img src="chambre.jpg" width="1930" height="1460" alt="Rendu 3D de la chambre : lit gris contre le mur anthracite, tableau brumeux au-dessus, bureau en noyer sur pieds noirs devant des lattes de chêne, écran sur bras, étagère noire avec un pothos, colonne en noyer, chaise noire et tapis ivoire.">
+  <img src="chambre.jpg" width="1930" height="1460" alt="Rendu 3D de la chambre : murs beige grisé, bande gris ardoise derrière le lit, parquet en chêne clair, bureau en noyer sur pieds noirs devant des lattes de chêne, écran blanc sur son pied avec une barre lumineuse, étagère noire avec un pothos, bibliothèque basse en noyer, chaise noire et tapis ivoire.">
 </section>
 <div id="list"></div>
 <section class="note">
   <strong>Déjà à toi, rien à acheter</strong>
-  <p class="mut" style="margin:4px 0 0">Lit 120 × 200, matelas, linge de lit et plaid, tapis 230 × 160, PlayStation 5, placard de ta mère.</p>
+  <p class="mut" style="margin:4px 0 0">Lit 120 × 200, matelas, linge de lit et plaid, tapis 230 × 160, PlayStation 5, voilages, placard de ta mère, porte (repeinte, pas remplacée).</p>
 </section>
 <section class="note">
   <strong>À vérifier avant de commander</strong>
   <ul>
-    <li>Les prix bougent, surtout sur Amazon (relevés avec une livraison hors de France).</li>
-    <li>Colonne Tylko : la hauteur se règle par paliers ; prends le palier le plus proche de 160 cm.</li>
+    <li>Amazon : prix relevés hors TVA (livraison hors de France), affichés ici avec 20 % de TVA, donc approximatifs.</li>
+    <li>Le parquet se retire en magasin Castorama : pas de livraison à domicile. Les autres livraisons ne sont pas comptées.</li>
+    <li>Sol actuel : une moquette s’enlève ; sur du carrelage le parquet se pose par-dessus ; sur une dalle en béton, ajoute un film pare-vapeur.</li>
+    <li>Outils de peinture non comptés (rouleau, pinceau, bâche, ruban de masquage, papier de verre) : environ 25 €.</li>
+    <li>Porte : mesure le battant. Il doit faire 64 cm au plus pour s'ouvrir sans toucher le bureau. S'il a une serrure à clé, ajoute la <a href="https://www.castorama.fr/rosace-de-fonction-rond-a-visser-a-serrure-goodhome-duod-mat-noir-50mm/5059340547213_CAFR.prd">rosace à clé GoodHome Duod noir mat</a> (9,99 €).</li>
+    <li>Bibliothèque : une colonne noyer de 160 cm n'existe pas en prêt-à-acheter. Si tu la veux haute, la <a href="https://www.ikea.com/fr/fr/p/billy-bibliotheque-brun-motif-noyer-80508641/">BILLY 202 cm</a> coûte 54,99 €.</li>
+    <li>ScreenBar Halo 2 : Amazon annonce une expédition sous 1 à 2 mois.</li>
+    <li>Chaque bande LED se branche sur un chargeur USB : un ancien chargeur de téléphone suffit.</li>
     <li>Lattes Akupanel : lattes d'environ 2,7 cm et jours de 1,3 cm, à confirmer sur la fiche.</li>
-    <li>Écran : vérifie que le U2725QE accepte la PS5 en 4K à 120 Hz par HDMI.</li>
-    <li>Porte : mesure le battant. Il doit faire 64 cm au plus pour s'ouvrir sans toucher le bureau.</li>
-    <li>La porte rainurée de la maquette est une option d'habillage, pas comptée ici.</li>
   </ul>
 </section>
 </main>
 <script>
 {
-// [what, product, details, price € (null = not known), note, url, shop]
+// [what, product, details, price € TTC for the quantity (null = not known), price note, url, shop, reviews and tests]
 const S = [
-  ['Mobilier', [
-    ['Bureau électrique assis-debout', 'Oakywood Touch, noyer massif', 'Plateau 120 × 60, piètement noir', 1499, '', 'https://oakywood.shop/fr-fr/products/wooden-standing-desk', 'Oakywood'],
-    ['Chaise de bureau', 'Steelcase Series 2 avec têtière', 'Dos tricot 3D Microknit Onyx, assise Era Onyx, fabriquée en France', 915, '', 'https://fr.steelcase.com/products/steelcase-series-2', 'Steelcase'],
-    ['Colonne 5 cases, entre le lit et le bureau', 'Tylko, placage noyer, sur mesure', '40 × 32 cm, hauteur ≈ 160 cm', null, 'au configurateur', 'https://tylko.com/fr-fr/gammes-de-produits/etageres-murales', 'Tylko'],
-    ['Étagère au-dessus des lattes', 'LAMO Manufaktur, frêne massif noir', '120 × 20 × 4 cm, bord droit, fixation invisible', 96.59, '', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845', 'ManoMano'],
-  ]],
-  ['Écran et jeu', [
-    ['Écran 27″', 'Dell UltraSharp U2725QE', '4K, 120 Hz, dalle IPS Black, hub Thunderbolt', 619, 'environ', 'https://www.dell.com/fr-fr/shop/monitors/apd/%C3%A9cran-4k-avec-hub-thunderbolt-dell-ultrasharp-27-u2725qe/u2725qe_monitor/-', 'Dell'],
-    ['Bras d’écran sur pince', 'Ergotron LX Pro, noir mat', 'Fixé au bord arrière du bureau : il monte avec lui', 191.86, '', 'https://www.amazon.fr/dp/B0DSJJMRFL', 'Amazon'],
-    ['Support PS5', 'Sony, support vertical officiel', 'Sous le bureau, côté lit', 21, '', 'https://www.amazon.fr/dp/B0CMXKVZDX', 'Amazon'],
-  ]],
-  ['Mur du bureau', [
-    ['Lattes acoustiques', 'WoodUpp Akupanel, chêne classique, feutre noir', 'Un panneau 240 × 60 coupé en 3 × 80 cm ; 2 morceaux posés = 120 × 80', 125, '', 'https://woodupp.fr/products/akupanel-acoustic-panel-natural-wood-classic-oak-black-felt-240-x-60-cm', 'WoodUpp'],
-  ]],
-  ['Lumière', [
-    ['Lampe de bureau', 'Anglepoise Type 75, noire', 'Bras articulé, ampoule 2700 K', 279, '', 'https://www.silvera.fr/eshop/lampe-de-bureau-type-75-anglepoise-8-227-noir.html', 'Silvera'],
-    ['Pince pour la lampe', 'Anglepoise Type 75, pince de table noire', 'Vendue à part', 47.51, '', 'https://www.reuter.com/fr-fr/p/anglepoise-type-75-pince-de-table/1579540197855322', 'Reuter'],
-    ['Plafonnier', 'Philips Hue Tento White Ambiance, blanc', 'Ø 42,1 cm, plat, blanc chaud à froid', 119.99, '', 'https://www.philips-hue.com/fr-fr/p/hue-white-ambiance-panneau-de-plafond-rond-tento-wa-led-42-1-cm-blanc/8720169330672', 'Philips Hue'],
-    ['Lumière derrière l’écran', 'MediaLight Mk2 Flex, 6500 K, IRC 98', '2 m, alimentée par l’USB de l’écran', 90, '93,94 $', 'https://fr.biaslighting.com/products/medialight-mk2-flex-6500k-cri-98-bias-lighting', 'MediaLight'],
-    ['LED chaudes 2700 K', '3 kits ruban COB 24 V avec alimentation', '2,40 m derrière le lit, 1,90 m le long du lit, 1,10 m sous l’étagère', 87, 'dès 29 € le kit', 'https://boutique-led.fr/ruban-led-blanc-chaud/124-ruban-led-haute-puissance-blanc-chaud.html', 'Boutique-LED'],
-  ]],
-  ['Déco', [
-    ['Tableau au-dessus du lit', 'Nikkel Art, plexiglas 5 mm « Forêt brumeuse en noir et blanc »', '120 × 60 sur mesure, sans cadre', 114.41, 'prix du 100 × 60', 'https://www.nikkel-art.fr/photo-sur-plexiglas-1290-hotel-194607969-foret-brumeuse-en-noir-et-blanc.html', 'Nikkel Art'],
-    ['Miroir à l’entrée', 'PERFNIQUE, miroir nuage sans cadre', '71 × 43 cm, celui de ta photo', 57, '', 'https://www.amazon.fr/dp/B0CZP755T1', 'Amazon'],
-    ['Plante sur l’étagère', 'IKEA EPIPREMNUM, pothos', 'Pot de 17 cm', 13, '', 'https://www.ikea.com/fr/fr/p/epipremnum-plante-tombante-pothos-20574894/', 'IKEA'],
+  ['Sol', [
+    ['Parquet, toute la chambre', 'Parquet contrecollé chêne verni aspect naturel Elkins XXL', '3 frises, lames de 109,2 × 20,7 cm, 14 mm dont 3,2 mm de chêne, clipsable. 6 bottes = 9,48 m² pour 8,48 m² + 10 % de chutes', 378.24, '6 × 63,04 €', 'https://www.castorama.fr/parquet-contrecolle-clipsable-en-chene-verni-aspect-naturel-elkins-xxl/3663602537052_CAFR.prd', 'Castorama', '4,1/5 sur 41 avis. Du vrai chêne de 3,2 mm : il se ponce et se revernit, là où un stratifié se remplace. Garantie fabricant 30 ans.'],
+    ['Sous le parquet', 'Sous-couche pour parquet Volden, 2 mm', '1 rouleau de 10 m²', 39.9, '', 'https://www.castorama.fr/sous-couche-pour-parquet-volden-ep-2mm-10m-/5063022038869_CAFR.prd', 'Castorama', '3,9/5 sur 11 avis. Faite pour le parquet clipsé : une sous-couche plus épaisse est trop molle et fatigue les clips.'],
+    ['Plinthes', 'Plinthe MDF blanche 220 × 6 cm GoodHome Décor 10, lot de 5', '11 m pour environ 10 m de murs, peintes comme le mur au-dessus', 20.5, '', 'https://www.castorama.fr/plinthe-mdf-blanche-220-x-6-cm-goodhome-decor-10-lot-de-5-/3663602530978_CAFR.prd', 'Castorama', '4,5/5 sur 56 avis. Elles cachent le jeu de dilatation du parquet flottant.'],
   ]],
   ['Peinture', [
-    ['Murs, bandeau, plafond', 'Murs Tollens « Esprit de Sel », bandeau Benjamin Moore « Iron Mountain 2134-30 », plafond blanc mat', 'Teintes les plus proches des gris de la maquette', 105, 'estimation', 'https://encycolorpedia.fr/d6d3cd', 'Encycolorpedia (correspondances)'],
+    ['Murs', 'GoodHome Premium murs, boiseries et radiateurs, velours « beige cancùn », 2,5 L', '2 pots : environ 20 m² de murs clairs, 2 couches', 73.8, '2 × 36,90 €', 'https://www.castorama.fr/peinture-murs-boiseries-et-radiateurs-beige-cancun-velours-goodhome-premium-2-5-l/5063022672872_CAFR.prd', 'Castorama', 'Test Que Choisir 2023 des peintures blanches : les marques de Castorama et Leroy Merlin dans le haut du classement. Velours lessivable. Un beige grisé clair, assorti au chêne et au noyer.'],
+    ['Bande derrière le lit, porte, cadre', 'GoodHome Premium murs, boiseries et radiateurs, velours « gris princeton », 2,5 L', '1 pot : bande 2,45 × 1,20 m, porte et cadre, plinthes du fond, 2 couches', 36.9, '', 'https://www.castorama.fr/peinture-murs-boiseries-et-radiateurs-gris-princeton-velours-goodhome-premium-2-5-l/5063022673244_CAFR.prd', 'Castorama', '3,5/5 sur 2 avis. Même produit que les murs, fait aussi pour le bois : une porte déjà peinte se repeint après un léger ponçage, sans sous-couche.'],
+    ['Plafond', 'GoodHome murs, plafonds et radiateurs, « blanc lumineux » mat, 2,5 L', '1 pot : 8,5 m², 2 couches', 24.9, '', 'https://www.castorama.fr/peinture-murs-plafonds-et-radiateurs-blanc-lumineux-mat-goodhome-2-5-l/5059340351667_CAFR.prd', 'Castorama', '4,3/5 sur 203 avis, contre 2,9/5 pour le « blanc mat » de la même marque. Le mat cache les défauts du plafond.'],
+  ]],
+  ['Porte', [
+    ['Poignée', 'Ensemble poignée sur rosace GoodHome Dizel, noir mat, Ø 50 mm', 'À visser sur ta porte actuelle', 22.9, '', 'https://www.castorama.fr/ensemble-poignee-sur-rosace-rond-a-visser-goodhome-dizel-mat-noir-50mm/5059340551609_CAFR.prd', 'Castorama', '4,7/5 sur 3 avis. Même noir mat que la chaise et l’étagère.'],
+  ]],
+  ['Mobilier', [
+    ['Bureau électrique assis-debout', 'IKEA MITTZON, plaqué noyer / noir', 'Plateau 120 × 80, deux moteurs', 499, '', 'https://www.ikea.com/fr/fr/p/mittzon-bureau-assis-debout-electrique-plaque-noyer-noir-s09527903/', 'IKEA', '5/5 sur 5 avis. Placage de vrai noyer, garantie 10 ans, arrêt automatique sur obstacle. 80 cm de profondeur : l’écran reste à bonne distance des yeux.'],
+    ['Chaise de bureau', 'Steelcase Series 1, toute noire, sans têtière', 'Dos 3D Microknit Onyx, assise Era Onyx', 649, '', 'https://fr.steelcase.com/products/steelcase-series-1?variant=37966892761279', 'Steelcase', 'Fabriquée en France, garantie 12 ans. Avis Ergozone positif. Un acheteur Fnac juge la têtière « inutilisable » : on n’en prend pas.'],
+    ['Bibliothèque entre le lit et le bureau', 'IKEA BILLY, brun motif noyer', '40 × 28 × 106 cm, 2 tablettes réglables', 49.99, '', 'https://www.ikea.com/fr/fr/p/billy-bibliotheque-brun-motif-noyer-10508625/', 'IKEA', '4,8/5 sur 16 avis. 40 cm de large : elle remplit exactement l’espace entre le lit et le bureau.'],
+    ['Étagère au-dessus des lattes', 'LAMO Manufaktur, frêne massif noir', '120 × 20 × 4 cm, bord droit, fixation invisible', 96.59, '', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845', 'ManoMano', 'Bois massif, pas d’aggloméré.'],
+  ]],
+  ['Écran et jeu', [
+    ['Écran 27″ 4K', 'Dell 27 Plus S2725QS', '4K 120 Hz, dalle IPS, 2 HDMI 2.1, pied réglable en hauteur', 276.73, 'environ, TVA incluse', 'https://www.amazon.fr/dp/B0F29RH4RY', 'Amazon', '4,5/5 sur 522 avis. RTINGS : la PS5 y tourne en 4K 120 Hz ; un peu de flou dans les jeux très rapides. Certifié 4 étoiles confort des yeux par TÜV.'],
+    ['Support PS5', 'Sony, support vertical officiel', 'Sous le bureau, côté lit', 25.6, 'environ, TVA incluse', 'https://www.amazon.fr/dp/B0CMXKVZDX', 'Amazon', '4,6/5 sur 1 618 avis.'],
+  ]],
+  ['Lumière', [
+    ['Lampe du bureau', 'BenQ ScreenBar Halo 2', 'Barre posée sur l’écran : éclaire le bureau et le mur derrière, 2700 à 6500 K, molette sans fil', 203.93, 'environ, TVA incluse', 'https://www.amazon.fr/dp/B0DK59YKRS', 'Amazon', '4,8/5 sur 1 501 avis. Rien sur le plateau, pas de reflet sur l’écran, et la lumière arrière réduit le contraste écran-mur qui fatigue les yeux le soir.'],
+    ['Plafonnier', 'Philips Hue Tento White Ambiance, blanc', 'Ø 42,1 cm, plat, blanc chaud à froid', 119.99, '', 'https://www.philips-hue.com/fr-fr/p/hue-white-ambiance-panneau-de-plafond-rond-tento-wa-led-42-1-cm-blanc/8720169330672', 'Philips Hue', 'Plat et fermé : pas d’éblouissement allongé dans le lit, et il tient sous 2,55 m de plafond.'],
+    ['LED chaudes 2700 K', 'Bande LED COB 2 m, blanc chaud 2700 K, USB, avec variateur', '3 bandes : derrière le lit, le long du lit, sous l’étagère (coupée à 1,10 m)', 50.4, 'environ, 3 × 16,80 €', 'https://www.amazon.fr/dp/B0HJZP5ZLC', 'Amazon', '4,2/5 sur 116 avis. IRC 93 et plus : les couleurs restent naturelles. Le soir, une lumière chaude et faible freine moins la mélatonine qu’une lumière froide.'],
+  ]],
+  ['Déco', [
+    ['Lattes acoustiques derrière le bureau', 'WoodUpp Akupanel, chêne classique, feutre noir', 'Un panneau 240 × 60 coupé en 3 × 80 cm ; 2 morceaux posés = 120 × 80', 125, '', 'https://woodupp.fr/products/akupanel-acoustic-panel-natural-wood-classic-oak-black-felt-240-x-60-cm', 'WoodUpp', 'Placage chêne sur feutre acoustique : avec un parquet, il calme l’écho de la pièce.'],
+    ['Tableau au-dessus du lit', 'Tulup, verre trempé 120 × 60 « Forêt d’hiver – Blanc »', 'Verre de 4 mm, attaches et entretoises fournies', 143.99, 'environ, TVA incluse', 'https://www.amazon.fr/dp/B08CB6GX7N', 'Amazon', 'Pas encore d’avis sur ce modèle. Arbres bleu-gris sur blanc, qui rappellent la bande et la porte ; le verre se nettoie comme une vitre.'],
+    ['Miroir à l’entrée', 'PERFNIQUE, miroir nuage sans cadre', '71 × 43 cm, celui de ta photo', 68.39, 'environ, TVA incluse', 'https://www.amazon.fr/dp/B0CZP755T1', 'Amazon', '4,7/5 sur 185 avis.'],
+    ['Plante sur l’étagère', 'IKEA EPIPREMNUM, pothos', 'Pot de 17 cm', 13, '', 'https://www.ikea.com/fr/fr/p/epipremnum-plante-tombante-pothos-20574894/', 'IKEA', 'Supporte la faible lumière et les oublis d’arrosage. Toxique pour les chats et les chiens.'],
   ]],
 ];
 const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 const r10 = n => (Math.round(n / 10) * 10).toLocaleString('fr-FR') + ' €';
 const priced = S.flatMap(([, r]) => r).filter(r => r[3] != null);
 const total = priced.reduce((s, r) => s + r[3], 0), max = Math.max(...priced.map(r => r[3]));
-console.assert(Math.abs(total - 4380.36) < 0.01 && priced.length === 16, 'total', total);
+console.assert(Math.abs(total - 2918.75) < 0.01 && priced.length === 20, 'total', total);
 document.getElementById('tot').textContent = '≈ ' + r10(total);
-document.getElementById('sub').textContent = `${priced.length} achats, plus la colonne Tylko (prix au configurateur). Prix relevés le 25 décembre 2026.`;
-const B = [['Budget idéal', 600], ['Budget maximum', 1000], ['Cette liste', total]];
-document.getElementById('bars').innerHTML = B.map(([l, v], i) => `<div class="bar${i === 2 ? ' me' : ''}"><span>${l}</span><i><b style="width:${(v / total * 100).toFixed(1)}%"></b></i><span>${r10(v)}</span></div>`).join('');
+document.getElementById('sub').textContent = `${priced.length} achats, prix TTC relevés le 25 décembre 2026, livraison non comprise.`;
+const B = [['Budget bas', 2000], ['Budget haut', 3000], ['Cette liste', total]], top = Math.max(...B.map(b => b[1]));
+document.getElementById('bars').innerHTML = B.map(([l, v], i) => `<div class="bar${i === 2 ? ' me' : ''}"><span>${l}</span><i><b style="width:${(v / top * 100).toFixed(1)}%"></b></i><span>${r10(v)}</span></div>`).join('');
 const approx = x => /environ|estimation|dès|prix du|\$/.test(x);
-document.getElementById('list').innerHTML = S.map(([g, rows]) => `<section class="grp"><h2><span>${g}</span><span>${eur(Math.round(rows.reduce((s, r) => s + (r[3] || 0), 0)))}</span></h2>${rows.map(([what, prod, spec, p, extra, url, shop]) => `
-  <div class="row"><div><div class="what">${what}</div><div class="prod">${prod}</div><div class="spec">${spec}</div></div>
+document.getElementById('list').innerHTML = S.map(([g, rows]) => `<section class="grp"><h2><span>${g}</span><span>${eur(Math.round(rows.reduce((s, r) => s + (r[3] || 0), 0)))}</span></h2>${rows.map(([what, prod, spec, p, extra, url, shop, why]) => `
+  <div class="row"><div><div class="what">${what}</div><div class="prod">${prod}</div><div class="spec">${spec}</div><div class="why">${why}</div></div>
   <div class="price">${p == null ? '—' : (approx(extra) ? '≈ ' : '') + eur(p)}${extra ? `<small>${extra}</small>` : ''}</div>
   <div class="lnk"><a href="${url}">Voir chez ${shop}</a><i><b style="width:${p ? (p / max * 100).toFixed(1) : 0}%"></b></i></div></div>`).join('')}</section>`).join('');
 }
