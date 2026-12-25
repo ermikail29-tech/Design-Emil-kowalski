@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran 27″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Quatre couleurs, les mêmes au bureau et au lit : blanc chaud (murs, draps, tapis), noyer (bureau, lattes derrière le bureau et derrière le lit, colonne, placard, porte), gris (lit) et noir (écran, chaise, couverture, cadre du tableau, baguette). Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
+<li>Quatre couleurs, les mêmes au bureau et au lit : blanc chaud (murs, draps, tapis), noyer (bureau, lattes derrière le bureau, colonne, placard, porte), gris (lit) et noir (écran, chaise, couverture, cadre du tableau) ; derrière le lit, des lattes beige doux font le passage entre le mur et le gris. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère noire avec une plante, une colonne en noyer entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Les produits à acheter seront choisis une fois les couleurs validées.</small>
@@ -369,12 +369,13 @@ const slats = group(G.right);
 mesh(box(0.009, SH, 1.2), std('#1f2022', { roughness: 1 }), W / 2 - 0.0045, SY, DZ, slats).castShadow = false;
 const slatMat = std('#7d5a3e', { roughness: 0.6 });
 for (let k = 0; k < 30; k++) mesh(box(0.013, SH, 0.027), slatMat, W / 2 - 0.0155, SY, DZ - 0.58 + k * 0.04, slats);
-// same slats behind the bed, floor to 1.20 m, with a thin black ledge: the bed corner repeats the desk corner
+// same slats behind the bed, floor to 1.20 m, painted a soft greige between the wall and the grey bed so the change of tone stays gentle
+const softMat = std('#cdc1b0', { roughness: 0.85 });
 const bedSlats = group(G.far);
-mesh(box(W, 1.2, 0.009), std('#1f2022', { roughness: 1 }), 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
-for (let k = 0; k < 61; k++) mesh(box(0.027, 1.2, 0.013), slatMat, -1.2 + k * 0.04, 0.6, -L / 2 + 0.0155, bedSlats);
-mesh(box(W, 0.03, 0.04), M.black, 0, 1.215, -L / 2 + 0.02, bedSlats);
-tag(bedSlats, 'Lattes noyer derrière le lit, 1,20 m de haut', 'Les mêmes lattes que derrière le bureau, avec une baguette noire en haut qui cache la LED 2700 K : le coin lit et le coin bureau se répondent.');
+mesh(box(W, 1.2, 0.009), std('#a99d8d', { roughness: 1 }), 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
+for (let k = 0; k < 61; k++) mesh(box(0.027, 1.2, 0.013), softMat, -1.2 + k * 0.04, 0.6, -L / 2 + 0.0155, bedSlats);
+mesh(box(W, 0.03, 0.04), softMat, 0, 1.215, -L / 2 + 0.02, bedSlats);
+tag(bedSlats, 'Lattes beige doux derrière le lit, 1,20 m de haut', 'La même forme de lattes que derrière le bureau, dans un beige entre le mur et le gris du lit : le passage est doux. Une baguette de la même couleur cache la LED 2700 K.');
 tag(slats, 'Lattes acoustiques noyer, feutre noir', 'Un panneau 240 × 60 coupé en trois morceaux de 80 cm ; deux morceaux côte à côte font 120 × 80 derrière le bureau. Même noyer que le bureau, sur feutre noir acoustique : ils réchauffent le coin écran et calment l\'écho.');
 
 // Dell U2725QE 27" on an Ergotron LX Pro desk arm clamped to the back edge: it rides up and down with the sit-stand desk. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
