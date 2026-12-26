@@ -70,9 +70,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <div class="tools"><button id="night" aria-pressed="false">Soir</button><button id="edit" aria-pressed="false">Modifier</button><button id="rot" hidden disabled>Pivoter 90°</button><button id="rst" hidden>Remettre</button></div>
 <div class="tools" id="looks" role="group" aria-label="Ambiance du coin bureau">
 <button data-k="noir" aria-pressed="true">Noir et noyer</button>
-<button data-k="a" aria-pressed="false">A. Chêne clair</button>
-<button data-k="b" aria-pressed="false">B. Noyer et taupe</button>
-<button data-k="c" aria-pressed="false">C. Beige et blanc</button>
+<button data-k="b" aria-pressed="false">Noyer et taupe</button>
 </div>
 <nav aria-label="Points de vue">
 <button data-v="ensemble" aria-pressed="true">Vue d'ensemble</button>
@@ -563,7 +561,7 @@ const shelfG = group(G.right);
 mesh(box(0.2, 0.04, 1.2), std('#eceae5', { roughness: 0.55, name: 'shelf' }), W / 2 - 0.1, 1.575, DZ, shelfG); // LAMO 120 x 20 x 4, solid ash, white, hidden brackets
 mesh(box(0.012, 0.01, 1.1), warm, W / 2 - 0.18, 1.55, DZ, G.right).castShadow = false; // warm 2700 K LED under the lip, grazing the slats
 halo(1.2, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], G.right);
-tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Fixation invisible, bord droit, huile-cire. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Elle ne porte que la plante : le seul tableau est au-dessus du lit.');
+tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Bord droit. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Elle ne porte que la plante : le seul tableau est au-dessus du lit.');
 const leafMats = ['#3d5a3a', '#587a4c'].map(c => std(c, { roughness: 0.8 })), leafG = new THREE.SphereGeometry(1, 8, 6);
 const plant = group(G.right);
 mesh(new THREE.CylinderGeometry(0.085, 0.07, 0.15, 24), std('#e4e2dd', { roughness: 0.7, name: 'pot' }), W / 2 - 0.1, 1.67, DZ + 0.45, plant); // pot Ø 17
@@ -826,13 +824,9 @@ const light = { metal: '#eceae5', felt: '#a9aba7', arm: '#eeeeec', weave: '#a4a5
 const WHITE = ['Sihoo Doro C300 Pro V2 blanche avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc'];
 const LOOKS = {
   noir: { mat: { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', chrome: '#7b7e84', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#2b2a28', top: 'w#6a5038', slat: 'w#6c5b4c', backing: '#1f2022', wall: '#cac0b7', col: 'w#6a5038', shelf: '#18191b' },
-    names: ['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Lattes Walleu noyer, feutre noir', 'Étagère 120 × 20 noire', 'Colonne Tylko noyer 40 × 32 × 160'] },
-  a: { mat: { ...light, top: 'w#b59a76', slat: 'w#c0a481', backing: '#b5b3b0', wall: '#f0e7d8', col: 'w#b59a76', shelf: 'w#b59a76' },
-    names: [...WHITE, 'Bureau IKEA MITTZON 120 × 60, chêne / blanc', 'Lattes Walleu chêne naturel, feutre gris', 'Étagère 120 en chêne', 'Colonne en chêne clair 40 × 32 × 160'] },
+    names: ['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Lattes Walleu noyer, feutre noir', 'Étagère LAMO 120 × 20, noire', 'Colonne Tylko noyer 40 × 32 × 160'] },
   b: { mat: { ...light, top: 'w#6a5038', slat: '#9d978f', backing: '#1f2022', wall: '#d5cfc7', col: 'w#6a5038', shelf: 'w#6a5038' },
-    names: [...WHITE, 'Bureau IKEA MITTZON 120 × 60, noyer / blanc', 'Lattes Walleu cendré, feutre noir', 'Étagère 120 couleur noyer', 'Colonne Tylko noyer 40 × 32 × 160'] },
-  c: { mat: { ...light, top: '#e6e3dd', slat: '#e4e3e2', backing: '#dcdbda', wall: '#dbcab6', col: '#cdc1b0', shelf: '#e6e3dd' },
-    names: [...WHITE, 'Bureau IKEA MITTZON 120 × 60, blanc', 'Lattes Walleu blanches, feutre blanc', 'Étagère 120 blanche', 'Colonne beige 40 × 32 × 160'] },
+    names: [...WHITE, 'Bureau IKEA MITTZON 120 × 60, noyer / blanc', 'Lattes Walleu cendré, feutre noir', 'Étagère Richer House 120 × 23,5, noyer', 'Colonne Tylko noyer 40 × 32 × 160'] },
 };
 const woods = {}, wood = b => woods[b] ??= tex(woodCanvas(b));
 function setLook(k) {
