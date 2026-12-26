@@ -241,21 +241,6 @@ function veneer(base, ink = '30,16,8', force = 1) {
   fibre(26, 14, 46, 0.13, ink); fibre(14, 10, 30, 0.07, '255,215,180'); fibre(420, 0.6, 2.2, 0.36, ink); fibre(160, 0.5, 1.4, 0.16, '255,215,180');
   return c;
 }
-// solid walnut panel as on the HomePro photo: 4 cm rows of short glued blocks, each with its own tone; tiles without a seam
-function staves() {
-  const c = cv(1536, 2048), g = c.getContext('2d'), src = ['#7d5138', '#8d5e40', '#6a4431', '#9a6c4b'].map(b => veneer(b, '40,18,8', 0.6)), R = 1536 / 15;
-  for (let i = 0, last = 0; i < 15; i++) {
-    const y0 = rand() * 500;
-    for (let y = y0; y < y0 + 2048;) {
-      let h = 380 + rand() * 380; if (y0 + 2048 - y - h < 300) h = y0 + 2048 - y;
-      const k = last = (last + 1 + Math.floor(rand() * 3)) % 4, sx = rand() * (512 - R), sy = rand() * (2048 - h);
-      for (const o of [0, -2048]) { g.drawImage(src[k], sx, sy, R, h, i * R, y + o, R, h); g.fillStyle = 'rgba(30,12,5,.35)'; g.fillRect(i * R, y + o, R, 1.5); }
-      y += h;
-    }
-    g.fillRect(i * R, 0, 1.5, 2048);
-  }
-  return c;
-}
 // uv straight from the position, in metres, so the grain keeps its real scale on every face
 const grain = (geo, across, along, su, sv, off = 0) => {
   const p = geo.attributes.position, get = { x: i => p.getX(i), y: i => p.getY(i), z: i => p.getZ(i) };
@@ -404,28 +389,24 @@ for (const x of [-0.28, 0.28]) mesh(puff(0.56, 0.17, 0.42), M.white, x, 0.57, -B
 mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
 tag(bed, 'Lit 120 × 200', "Gris. Dossier contre le mur de la fenêtre, à côté du rideau ; les pieds sont vers le mur de droite, jamais vers la fenêtre. Le cadre est à environ 12 cm du sol : rien dessous, l'aspirateur robot passe. Il reste environ 37 cm entre le pied du lit et le mur.");
 
-// Desktronic HomePro, black, solid walnut 120 × 60 × 2.4 with round corners and two cable grommets, against the right wall, right after the door's swing; the user faces the wall, window behind
+// Direkt Interiör Professional electric desk, black frame, walnut laminate 120 × 60, chosen because its brown matches the slats; against the right wall, right after the door's swing; the user faces the wall, window behind
 const DD = 0.6, TW = 1.2, DX = W / 2 - 0.04 - DD / 2, DZ = 0.4; // desk z -0.2..1.0: even a 72 cm door leaf (z >= 1.005) opens flat; 4 cm behind it for the skirting, the slats and the arm's clamp
 const desk = group(scene, DX, 0, DZ, Math.PI / 2), deskWhite = std('#eceae5', { roughness: 0.5, name: 'metal' });
-const top = new THREE.Shape(), rx = TW / 2 - 0.035, rz = DD / 2 - 0.035; top.absarc(rx, rz, 0.035, 0, Math.PI / 2); top.absarc(-rx, rz, 0.035, Math.PI / 2, Math.PI); top.absarc(-rx, -rz, 0.035, Math.PI, Math.PI * 1.5); top.absarc(rx, -rz, 0.035, Math.PI * 1.5, TAU);
-mesh(grain(new THREE.ExtrudeGeometry(top, { depth: 0.02, bevelSize: 0.002, bevelOffset: -0.002, bevelThickness: 0.002, bevelSegments: 3, curveSegments: 10 }).rotateX(Math.PI / 2), ['y', 'z'], 'x', 0.6, 1.2, 0.03), std('#ffffff', { roughness: 0.5, name: 'top' }), 0, 0.7555, 0, desk);
-for (const sx of [-1, 1]) { // electric frame, 75 cm high: three nested tubes, the widest on top
-  mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.003, 32), std('#8d8f92', { roughness: 0.5, metalness: 0.4 }), sx * 0.5, 0.758, 0.235, desk); // cable grommet
+mesh(grain(rbox(TW, 0.025, DD, 0.002), ['y', 'z'], 'x', 0.5, 2), std('#ffffff', { roughness: 0.5, name: 'top' }), 0, 0.745, 0, desk);
+for (const sx of [-1, 1]) { // electric frame, 75 cm high: the wide tube slides down over the thin one
   const leg = group(desk, sx * 0.46);
-  mesh(rbox(0.055, 0.42, 0.075, 0.004), deskWhite, 0, 0.51, 0, leg);
-  mesh(rbox(0.048, 0.12, 0.067, 0.003), deskWhite, 0, 0.25, 0, leg);
-  mesh(rbox(0.041, 0.17, 0.059, 0.003), deskWhite, 0, 0.115, 0, leg);
-  const foot = new THREE.Shape(); foot.moveTo(-0.3, 0.006); foot.lineTo(-0.27, 0.035); foot.lineTo(0.27, 0.035); foot.lineTo(0.3, 0.006); foot.closePath();
-  mesh(new THREE.ExtrudeGeometry(foot, { depth: 0.07, bevelEnabled: false }), deskWhite, 0.035, 0, 0, leg).rotation.y = -Math.PI / 2;
-  for (const z of [-0.27, 0.27]) mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.008, 16), M.black, 0, 0.004, z, leg);
-  const arm = new THREE.Shape(); arm.moveTo(-0.27, 0.7335); arm.lineTo(-0.27, 0.72); arm.lineTo(-0.06, 0.69); arm.lineTo(0.06, 0.69); arm.lineTo(0.27, 0.72); arm.lineTo(0.27, 0.7335); arm.closePath(); // tapered bracket under the board
+  mesh(rbox(0.054, 0.56, 0.08, 0.004), deskWhite, 0, 0.42, 0, leg);
+  mesh(rbox(0.046, 0.12, 0.07, 0.003), deskWhite, 0, 0.081, 0, leg);
+  mesh(rbox(0.058, 0.014, 0.58, 0.006), deskWhite, 0, 0.015, 0, leg);
+  for (const z of [-0.26, 0.26]) mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.008, 16), M.black, 0, 0.004, z, leg);
+  const arm = new THREE.Shape(); arm.moveTo(-0.27, 0.7325); arm.lineTo(-0.27, 0.717); arm.lineTo(-0.06, 0.695); arm.lineTo(0.06, 0.695); arm.lineTo(0.27, 0.717); arm.lineTo(0.27, 0.7325); arm.closePath(); // tapered bracket under the board
   mesh(new THREE.ExtrudeGeometry(arm, { depth: 0.05, bevelEnabled: false }), deskWhite, 0.025, 0, 0, leg).rotation.y = -Math.PI / 2;
 }
-for (const z of [-0.035, 0.035]) mesh(rbox(0.88, 0.036, 0.022, 0.003), deskWhite, 0, 0.7155, z, desk); // the two rails that set the width
-mesh(rbox(0.12, 0.022, 0.05, 0.006), deskWhite, -0.3, 0.7225, -0.28, desk); // keypad: display and height memories
-mesh(box(0.028, 0.012, 0.001), std('#0a0b0d', { roughness: 0.2 }), -0.262, 0.7225, -0.3055, desk);
-for (let k = 0; k < 5; k++) mesh(box(0.005, 0.005, 0.001), std('#b9bcc1', { roughness: 0.6 }), -0.283 - k * 0.0145, 0.7225, -0.3055, desk);
-tag(desk, 'Bureau Desktronic HomePro 120 × 60, noyer massif', "Électrique assis-debout, cadre noir, deux moteurs, hauteurs en mémoire, anti-collision, de 61 à 125 cm sans le plateau, 160 kg maximum. Plateau en noyer massif de 2,4 cm, fait de petites lamelles collées. Contre le mur de droite, entre le rangement et la porte.");
+for (const z of [-0.035, 0.035]) mesh(rbox(0.88, 0.036, 0.022, 0.003), deskWhite, 0, 0.7145, z, desk); // the two rails that set the width
+mesh(rbox(0.11, 0.024, 0.05, 0.006), deskWhite, -0.3, 0.7205, -0.28, desk); // keypad: height display between the up and down keys
+mesh(box(0.034, 0.013, 0.001), std('#dfe6ee', { emissive: '#dfe6ee', emissiveIntensity: 0.35 }), -0.3, 0.7205, -0.3055, desk);
+for (const x of [-0.336, -0.264]) mesh(box(0.008, 0.008, 0.001), std('#8d9095', { roughness: 0.6 }), x, 0.7205, -0.3055, desk);
+tag(desk, 'Bureau Direkt Interiör Professional 120 × 60, noyer / noir', "Électrique assis-debout, cadre noir, deux moteurs, anti-collision, de 68 à 117 cm sans le plateau, 80 kg maximum, garanti 10 ans. Plateau stratifié noyer, d'un brun très proche de celui des lattes. Contre le mur de droite, entre le rangement et la porte.");
 
 // Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm sits on its face
 const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
@@ -606,8 +587,8 @@ const thumb = (p0, h0, p1, h1, w, t, mat) => { // button lying along the thumb w
 thumb(625, 19, 812, 21.5, 0.005, 0.0052, mGloss); thumb(842, 21.8, 1040, 24.5, 0.005, 0.0052, mGloss); thumb(500, 9, 655, 13, 0.011, 0.0046, mGloss); // G5, G4, sniper button
 tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102 g. Repose-pouce à gauche, molette à deux modes, 13 boutons.');
 
-// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, crosswise in front of the storage, back to the bed (11 cm free for cables and warm air), front reaching under the desk. A 5 cm stand straddles the desk's foot (3.5 cm high). -x is its glass side (toward the room), +z its front. Its RGB is set to white, like the keyboard
-const pc = group(scene, W / 2 - 0.5, 0.05, -0.187);
+// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, crosswise in front of the storage, back to the bed (11 cm free for cables and warm air), front reaching under the desk. A 4 cm stand straddles the desk's foot (2.2 cm high). -x is its glass side (toward the room), +z its front. Its RGB is set to white, like the keyboard
+const pc = group(scene, W / 2 - 0.5, 0.04, -0.187);
 {
   const X = 0.1155, H0 = 0.018, H1 = 0.463, Z = 0.225, HM = (H0 + H1) / 2;
   const shellB = std('#1b1c1e', { roughness: 0.55 }), dark = std('#0f1011', { roughness: 0.7 }), alu = std('#9a9da2', { metalness: 0.85, roughness: 0.35 }), white = std('#f4f7ff', { emissive: '#eef3ff', emissiveIntensity: 0.9 });
@@ -648,8 +629,8 @@ const pc = group(scene, W / 2 - 0.5, 0.05, -0.187);
   put(0.122, 0.003, 0.286, alu, -0.008, 0.2455, -0.072);
   for (const z of [-0.168, -0.072, 0.024]) fan(-0.008, 0.199, z, 0.043, 0.008, 'y');
 }
-for (const z of [-0.195, 0.2]) mesh(box(0.21, 0.042, 0.03), M.black, 0, -0.029, z, pc); mesh(box(0.225, 0.008, 0.43), M.black, 0, -0.004, 0, pc); // stand: one bar on each side of the desk's foot
-tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Entre le lit et le bureau, l'avant sous le plateau, vitre côté chambre. Sur un support de 5 cm pour passer au-dessus du pied du bureau. 23 × 46 × 45 cm.");
+for (const z of [-0.195, 0.2]) mesh(box(0.21, 0.032, 0.03), M.black, 0, -0.024, z, pc); mesh(box(0.225, 0.008, 0.43), M.black, 0, -0.004, 0, pc); // stand: one bar on each side of the desk's foot
+tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Entre le lit et le bureau, l'avant sous le plateau, vitre côté chambre. Sur un support de 4 cm pour passer au-dessus du pied du bureau. 23 × 46 × 45 cm.");
 
 const ps5 = group(desk, 0.36, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // chrome ring + dark base; glossy black core between two white shells that open out toward the top
@@ -1036,7 +1017,7 @@ function glow(o) {
 // ---------- product pages: [text, price seen on 26 Dec 2026, address] ----------
 const PAINT = [['Peinture Dulux', '95,98 € en tout', 'https://www.leroymerlin.fr/produits/peinture-mur-creme-de-couleur-lin-intense-velours-dulux-valentine-2-25l-98917802.html']];
 const LINKS = new Map([
-  [desk, [['HomePro noyer massif 120 × 60, noir', '679 €', 'https://desktronic.fr/products/home-pro?variant=55396618436985']]],
+  [desk, [['Bureau 120 × 60, noyer / noir', '397 €', 'https://www.dpj-workspace.com/fr/bureaux-reglables-en-hauteur/14690-184707-bureau-assis-debout-electrique-professional.html#/82-stativ-noir/588-taille-120_x_60_cm/1395-plateau-noyer']]],
   [slats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL']]],
   [bedSlats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL'], ['LED, 6 pièces', '65,99 €', 'https://www.amazon.fr/dp/B0HPNLHF2P']]],
   [mon, [['Écran MSI', '368,90 €', 'https://www.alternate.fr/MSI/MAG-272QPDE-QD-OLED-X24-26-Zoll-Moniteur-gaming/html/product/100186527'], ['Bras Invision', '59,99 €', 'https://www.amazon.fr/dp/B08B8X4KBV']]],
@@ -1177,8 +1158,8 @@ new ResizeObserver(() => {
 }).observe(host);
 camera.aspect = host.clientWidth / host.clientHeight;
 // ---------- desk-corner palette: black and walnut ----------
-const LOOK = { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#121212', top: 'm#6b4d3a', slat: 's#7f6d62', backing: '#1f2022', wall: '#cac0b7', col: 'w#6a5038', shelf: 'k#262321', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248', kcase: '#17181a', kcap: '#1d1e21' };
-const woods = {}, wood = v => woods[v] ??= tex(v[0] === 'm' ? staves() : v[0] === 'w' ? woodCanvas(v.slice(1)) : v[0] === 'v' ? veneer(v.slice(1), '34,18,9', 0.65) : v[0] === 's' ? veneer(v.slice(1), '45,28,20', 0.6) : veneer(v.slice(1), '0,0,0', 0.9)); // w: wood, m: solid walnut in glued blocks, v: walnut veneer, s: softer grey walnut, k: black-stained wood
+const LOOK = { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#121212', top: 's#856a56', slat: 's#7f6d62', backing: '#1f2022', wall: '#cac0b7', col: 'w#6a5038', shelf: 'k#262321', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248', kcase: '#17181a', kcap: '#1d1e21' };
+const woods = {}, wood = v => woods[v] ??= tex(v[0] === 'w' ? woodCanvas(v.slice(1)) : v[0] === 'v' ? veneer(v.slice(1), '34,18,9', 0.65) : v[0] === 's' ? veneer(v.slice(1), '45,28,20', 0.6) : veneer(v.slice(1), '0,0,0', 0.9)); // w: wood, v: walnut veneer, s: softer grey walnut, k: black-stained wood
 scene.traverse(({ material: m }) => {
   const v = m && LOOK[m.name];
   if (!v) return;
@@ -1186,11 +1167,11 @@ scene.traverse(({ material: m }) => {
   m.color.set(v[0] === '#' ? v : '#ffffff');
   m.needsUpdate = true;
 });
-['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau Desktronic HomePro 120 × 60, noyer massif', 'Panneaux HAGEFOL noyer, feutre noir', 'Étagère LAMO 120 × 20, noire'].forEach((name, i) => { [chair, mon, desk, slats, shelfG][i].userData.label.name = name; });
+['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau Direkt Interiör Professional 120 × 60, noyer / noir', 'Panneaux HAGEFOL noyer, feutre noir', 'Étagère LAMO 120 × 20, noire'].forEach((name, i) => { [chair, mon, desk, slats, shelfG][i].userData.label.name = name; });
 
 // ---------- storage beside the desk: ten types to choose from, built the first time they are shown; no product picked yet ----------
 {
-  const X = W / 2, wal = std('#ffffff', { map: wood('w#6a5038'), roughness: 0.55 }), blk = std('#18191b', { roughness: 0.45, metalness: 0.3 }), paper = std('#efe8d8', { roughness: 1 }), can = std('#3a3b3f', { roughness: 0.95 });
+  const X = W / 2, wal = std('#ffffff', { map: wood('s#7f6d62'), roughness: 0.55 }), blk = std('#18191b', { roughness: 0.45, metalness: 0.3 }), paper = std('#efe8d8', { roughness: 1 }), can = std('#3a3b3f', { roughness: 0.95 });
   let g, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const B = (w, h, d, m, x, y, z) => mesh(box(w, h, d), m, x, y, z, g); // w: out of the wall, d: along it
   const T = 0.022;
