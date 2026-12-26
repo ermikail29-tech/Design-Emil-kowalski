@@ -594,13 +594,14 @@ const thumb = (p0, h0, p1, h1, w, t, mat) => { // button lying along the thumb w
 thumb(625, 19, 812, 21.5, 0.005, 0.0052, mGloss); thumb(842, 21.8, 1040, 24.5, 0.005, 0.0052, mGloss); thumb(500, 9, 655, 13, 0.011, 0.0046, mGloss); // G5, G4, sniper button
 tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102 g. Repose-pouce à gauche, molette à deux modes, 13 boutons.');
 
-// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, on the floor between the bed and the desk, standing crosswise just off the desk's front edge; 7 cm stay free between its back and the bed for the cables and the warm air. -x is its glass side (toward the room), +z its front (toward the chair). Its RGB is set to white, like the keyboard
-const pc = group(scene, W / 2 - 0.72, 0, -0.17);
+// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, crosswise against the column, back to the bed (7 cm free for cables and warm air), front reaching under the desk. A 4 cm stand lifts it over the desk's foot (2.8 cm high). -x is its glass side (toward the room), +z its front. Its RGB is set to white, like the keyboard
+const pc = group(scene, W / 2 - 0.46, 0.04, -0.205);
 {
   const X = 0.1155, H0 = 0.018, H1 = 0.463, Z = 0.225, HM = (H0 + H1) / 2;
   const shellB = std('#1b1c1e', { roughness: 0.55 }), dark = std('#0f1011', { roughness: 0.7 }), alu = std('#9a9da2', { metalness: 0.85, roughness: 0.35 }), white = std('#f4f7ff', { emissive: '#eef3ff', emissiveIntensity: 0.9 });
   const put = (w, h, d, m, x, y, z) => mesh(box(w, h, d), m, x, y, z, pc);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(rbox(0.04, H0 + 0.004, 0.045, 0.004), dark, sx * 0.085, H0 / 2, sz * 0.17, pc);
+  put(0.225, 0.008, 0.43, dark, 0, -0.004, 0); for (const z of [-0.19, 0.125]) put(0.21, 0.032, 0.03, dark, 0, -0.024, z); // stand; its front bar stops before the desk's foot
   // chassis: right side, floor, top, back, and the steel frame round the glass
   put(0.004, H1 - H0, 0.41, shellB, X - 0.002, HM, -0.02);
   for (const y of [H0 + 0.002, H1 - 0.002]) put(0.231, 0.004, 0.41, shellB, 0, y, -0.02);
@@ -636,7 +637,7 @@ const pc = group(scene, W / 2 - 0.72, 0, -0.17);
   put(0.122, 0.003, 0.286, alu, -0.008, 0.2455, -0.072);
   for (const z of [-0.168, -0.072, 0.024]) fan(-0.008, 0.199, z, 0.043, 0.008, 'y');
 }
-tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Par terre, en travers entre le lit et le bureau, vitre côté chambre. 23 × 46 × 45 cm.");
+tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Contre la colonne, l'avant sous le bureau, vitre côté chambre. Sur un support de 4 cm pour passer au-dessus du pied du bureau. 23 × 46 × 45 cm.");
 
 const ps5 = group(desk, 0.4, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // chrome ring + dark base; glossy black core between two white shells that open out toward the top
