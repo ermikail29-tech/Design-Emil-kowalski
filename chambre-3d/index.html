@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a black and walnut desk with keyboard and mouse against the side wall, a 27-inch monitor on a desk arm and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a black and walnut desk with keyboard, mouse and mouse pad against the side wall, a 27-inch monitor on a desk arm and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -461,7 +461,7 @@ tag(mon, 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc', "Écran 26,5″ 1440
 
 // Gamakay TK75HE V2 (330 × 143 mm, 75 % ANSI) and Logitech G502 X Lightspeed (131 × 79 × 41 mm), both turned to face the user: +x is the user's right, +z comes toward them. The keyboard's RGB lighting is set to white.
 const U = 0.01905, KW = 16.25 * U, KD = 6.25 * U;
-const kb = group(desk, 0.04, 0.7575, -0.15, Math.PI), kbIn = group(kb, 0, 0.0185, 0);
+const kb = group(desk, 0.125, 0.7575, -0.15, Math.PI), kbIn = group(kb, 0, 0.0185, 0);
 kbIn.rotation.x = 0.07;
 mesh(rbox(0.33, 0.024, 0.143, 0.006), std('#17181a', { roughness: 0.55, name: 'kcase' }), 0, 0, 0, kbIn);
 const caps = [], put = (row, x, list) => { for (const k of list.split(' ')) { const [t, w = 1] = k.split('|'); if (t !== '_') caps.push([t, x, row, +w]); x += +w; } };
@@ -490,7 +490,25 @@ mesh(box(0.0165, 0.004, 0.0165), std('#0a1020', { emissive: '#26406e', emissiveI
 tag(kb, 'Clavier Gamakay TK75HE V2 noir', 'Format 75 %, 33 × 14 cm, sans fil, QWERTY, avec molette et petit écran. Éclairage RGB réglé en blanc.');
 
 // Mouse: outlines traced on the maker's top and side photos. px, py are pixels of the 914 x 1500 top view (front at the top), heights are in mm
-const mouse = group(desk, -0.24, 0.7575, -0.15, Math.PI);
+// Artisan Ninja FX Zero Soft XL, black: 490 x 420 x 4 mm, hem stitched just inside the edge, small silver logo bottom right; right of the keyboard, clear of the arm's foot
+const ninja = group(desk, -0.31, 0.7575, -0.085, Math.PI);
+{
+  const w = 0.49, d = 0.42, r = 0.016, q = new THREE.Shape();
+  q.moveTo(-w / 2 + r, -d / 2); q.lineTo(w / 2 - r, -d / 2); q.absarc(w / 2 - r, -d / 2 + r, r, -Math.PI / 2, 0); q.absarc(w / 2 - r, d / 2 - r, r, 0, Math.PI / 2); q.absarc(-w / 2 + r, d / 2 - r, r, Math.PI / 2, Math.PI); q.absarc(-w / 2 + r, -d / 2 + r, r, Math.PI, Math.PI * 1.5);
+  const c = cv(1960, 1680), g = c.getContext('2d'); // 4 px per mm
+  g.fillStyle = '#17181a'; g.fillRect(0, 0, 1960, 1680);
+  for (let i = 0; i < 60000; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.16)'; g.fillRect(rand() * 1960, rand() * 1680, 3, 2); } // knit
+  g.strokeStyle = '#0b0b0c'; g.lineWidth = 9; g.beginPath(); g.roundRect(10, 10, 1940, 1660, 58); g.stroke();
+  g.strokeStyle = '#2b2d30'; g.lineWidth = 3; g.setLineDash([7, 5]); g.beginPath(); g.roundRect(17, 17, 1926, 1646, 52); g.stroke(); g.setLineDash([]);
+  g.fillStyle = g.strokeStyle = '#c3c7cb'; g.lineWidth = 3.5; g.lineJoin = 'miter';
+  g.beginPath(); g.moveTo(1560, 1514); g.lineTo(1612, 1522); g.lineTo(1648, 1496); g.lineTo(1626, 1532); g.lineTo(1640, 1556); g.lineTo(1606, 1536); g.closePath(); g.stroke(); // arrow-shaped mark
+  g.font = '300 46px Figtree, sans-serif'; g.fillText('ARTISAN', 1650, 1552); g.font = '600 38px sans-serif'; g.fillText('零', 1856, 1550); g.font = '600 18px Figtree, sans-serif'; g.fillText('NINJA FX / Made in JAPAN', 1656, 1580);
+  const geo = new THREE.ExtrudeGeometry(q, { depth: 0.0024, bevelEnabled: true, bevelSize: 0.0008, bevelOffset: -0.0008, bevelThickness: 0.0008, bevelSegments: 2, curveSegments: 10 });
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) geo.attributes.uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / d + 0.5);
+  mesh(geo, std('#ffffff', { map: tex(c), roughness: 0.95 }), 0, 0.0008, 0, ninja).rotation.x = -Math.PI / 2;
+}
+tag(ninja, 'Tapis Artisan Ninja FX Zero Soft XL, noir', '49 × 42 cm, 4 mm, mousse souple. Bords cousus sous la surface, dessous antidérapant.');
+const mouse = group(desk, -0.3, 0.7615, -0.13, Math.PI);
 const curve = pts => v => { let i = 0; while (i < pts.length - 2 && v > pts[i + 1][0]) i++; const [a, b] = [pts[i], pts[i + 1]]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0]))); };
 const soft = pts => { const c = curve(pts); return v => [-45, -30, -15, 0, 15, 30, 45].reduce((a, d) => a + c(v + d * Math.min(1, (1480 - v) / 60)), 0) / 7; }; // rounds the corners of the traced outline
 const mL = soft([[15, 264], [45, 214], [250, 180], [380, 150], [600, 114], [700, 134], [830, 166], [1000, 200], [1060, 214], [1200, 212], [1300, 250], [1390, 320], [1440, 390], [1465, 445], [1480, 520]]); // left edge of the deck
@@ -854,7 +872,7 @@ const deskLamp = group(scene);
   mesh(box(0.03, 0.075, 0.012), lacq, X, 0.735, Z + 0.005, deskLamp); // clamp on the door-side end edge, near the wall
   for (const y of [0.7615, 0.7185]) mesh(box(0.05, 0.008, 0.06), lacq, X, y, Z - 0.03, deskLamp);
   rod([X, 0.66, Z - 0.035], [X, 0.72, Z - 0.035], 0.004, steel, deskLamp);
-  const J = [[X, 0.815, Z - 0.03], [X - 0.12, 1.215, Z - 0.05], [X - 0.45, 1.075, Z - 0.2]];
+  const J = [[X, 0.815, Z - 0.03], [X - 0.36, 1.03, Z - 0.04], [X - 0.1, 1.27, Z - 0.2]]; // folded back to the wall: the mouse pad stays clear
   rod([X, 0.765, Z - 0.03], J[0], 0.009, lacq, deskLamp);
   const coil = (a, b) => { // tension spring
     const A = new V3(...a), d = new V3(...b).sub(A), u = new V3(0, 0, 1).cross(d).normalize(), w = d.clone().cross(u).normalize(), p = [];
@@ -870,7 +888,7 @@ const deskLamp = group(scene);
     rod(a.clone().addScaledVector(d, 0.4).addScaledVector(flat, -1.3).toArray(), a.clone().addScaledVector(d, 0.4).addScaledVector(flat, 1.3).toArray(), 0.003, lacq, deskLamp);
   }
   for (const j of J) { mesh(rbox(0.034, 0.044, 0.014, 0.006), lacq, ...j, deskLamp); mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.022, 14), steel, ...j, deskLamp).rotation.x = Math.PI / 2; }
-  const pos = [J[2][0] - 0.05, J[2][1] - 0.02, J[2][2] - 0.02], target = [pos[0] + 0.03, 0.757, pos[2] - 0.05]; // local +z points at the desk
+  const pos = [J[2][0] - 0.05, J[2][1] - 0.02, J[2][2] + 0.01], target = [pos[0] + 0.03, 0.757, pos[2] - 0.05]; // local +z points at the desk
   rod(J[2], pos, 0.005, steel, deskLamp);
   const g = group(deskLamp, ...pos), P = [[0, -0.062], [0.022, -0.062], [0.03, -0.055], [0.034, -0.02], [0.036, 0.03], [0.038, 0.036], [0.052, 0.044], [0.066, 0.06], [0.076, 0.083], [0.081, 0.108], [0.0825, 0.122]];
   const dome = (k, m, from = 0) => mesh(new THREE.LatheGeometry(P.slice(from).map(([r, y]) => new THREE.Vector2(r * k, y)), 64), m, 0, 0, 0, g).rotation.x = Math.PI / 2;
@@ -934,11 +952,11 @@ const V = {
   porte: [[1.1, 2.3, 1.68], [-0.4, 0.3, -0.5]],
   bureau: [[-0.3, 1.35, 1.29], [1.0, 0.85, 0.44]],
   lit: [[-0.6, 1.1, -1.1], [0.9, 0.95, 0.2]],
-  gear: [[0.36, 1.32, 0.68], [0.75, 0.74, 0.51]],
+  gear: [[0.3, 1.36, 0.7], [0.75, 0.74, 0.57]],
 };
 const view = name => {
   const [p, t] = V[name].map(a => new THREE.Vector3(...a));
-  if ((name === 'ensemble' || name === 'gear') && camera.aspect < 0.8) p.sub(t).multiplyScalar(name === 'gear' ? 1.4 : 1.2).add(t);
+  if ((name === 'ensemble' || name === 'gear') && camera.aspect < 0.8) p.sub(t).multiplyScalar(name === 'gear' ? 1.95 : 1.2).add(t);
   return [p, t];
 };
 let tw = null;
@@ -967,6 +985,7 @@ const LINKS = new Map([
   [bedSlats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL'], ['LED, 6 pièces', '65,99 €', 'https://www.amazon.fr/dp/B0HPNLHF2P']]],
   [mon, [['Écran MSI', '368,90 €', 'https://www.alternate.fr/MSI/MAG-272QPDE-QD-OLED-X24-26-Zoll-Moniteur-gaming/html/product/100186527'], ['Bras Invision', '59,99 €', 'https://www.amazon.fr/dp/B08B8X4KBV']]],
   [kb, [['Clavier Gamakay', '≈ 79,41 €', 'https://gamakay.com/products/gamakay-tk75he-v2-8k-polling-rate-rt-accuracy-hall-effect-keyboard?variant=44792900616381']]],
+  [ninja, [['Tapis Artisan', '64,90 €', 'https://maxesport.gg/fr/products/artisan-fx-zero-soft-xl-noir']]],
   [mouse, [['Souris Logitech', '96,30 €', 'https://www.amazon.fr/dp/B07W6JNY7T']]],
   [ps5, [['Support Sony', '25,60 €', 'https://www.amazon.fr/dp/B0CMXKVZDX']]],
   [chair, [['Chaise Sihoo', '459,99 €', 'https://fr.sihoo.com/products/doro-c300-pro-v2?variant=51084137496891']]],
