@@ -65,7 +65,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Pièce 2,45 × 3,46 m, porte 62 cm (à mesurer), fenêtre 116 cm, placard 128 cm : votre plan.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
-<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; PC, clavier et souris noirs sur le plateau.</li>
+<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, PC par terre entre le lit et le bureau.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : LED derrière le lit et derrière l’écran, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
@@ -594,8 +594,8 @@ const thumb = (p0, h0, p1, h1, w, t, mat) => { // button lying along the thumb w
 thumb(625, 19, 812, 21.5, 0.005, 0.0052, mGloss); thumb(842, 21.8, 1040, 24.5, 0.005, 0.0052, mGloss); thumb(500, 9, 655, 13, 0.011, 0.0046, mGloss); // G5, G4, sniper button
 tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102 g. Repose-pouce à gauche, molette à deux modes, 13 boutons.');
 
-// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, on the desk to the left of the screen (31 cm are free there). +x is the user's right, +z comes toward them; the glass is on the left. Its RGB is set to white, like the keyboard
-const pc = group(desk, 0.47, 0.7575, 0.025, Math.PI);
+// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, on the floor in front of the column, in the 40 cm between the bed and the desk; 4 cm stay free behind it for the warm air. +x is its right side, +z its front (toward the room); the glass is on the bed side. Its RGB is set to white, like the keyboard
+const pc = group(scene, W / 2 - 0.595, 0, -0.2555, -Math.PI / 2);
 {
   const X = 0.1155, H0 = 0.018, H1 = 0.463, Z = 0.225, HM = (H0 + H1) / 2;
   const shellB = std('#1b1c1e', { roughness: 0.55 }), dark = std('#0f1011', { roughness: 0.7 }), alu = std('#9a9da2', { metalness: 0.85, roughness: 0.35 }), white = std('#f4f7ff', { emissive: '#eef3ff', emissiveIntensity: 0.9 });
@@ -636,7 +636,7 @@ const pc = group(desk, 0.47, 0.7575, 0.025, Math.PI);
   put(0.122, 0.003, 0.286, alu, -0.008, 0.2455, -0.072);
   for (const z of [-0.168, -0.072, 0.024]) fan(-0.008, 0.199, z, 0.043, 0.008, 'y');
 }
-tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Posé à gauche de l'écran, vitre côté lit. 23 × 46 × 45 cm.");
+tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Par terre, entre le lit et le bureau, vitre côté lit. 23 × 46 × 45 cm.");
 
 const ps5 = group(desk, 0.4, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // chrome ring + dark base; glossy black core between two white shells that open out toward the top
@@ -1104,7 +1104,7 @@ el.addEventListener('pointerup', e => {
 });
 
 // ---------- edit mode: drag on the floor, rotate 90°, reset ----------
-const movables = [bed, desk, chair, rug]; // the PlayStation and the monitor follow the desk
+const movables = [bed, desk, chair, rug, pc]; // the PlayStation and the monitor follow the desk
 movables.forEach(o => { o.userData.home = [o.position.clone(), o.rotation.y]; });
 function movableOf(o) { for (; o; o = o.parent) if (o.userData.home) return o; return null; }
 function fit(o) { // shortcut: keeps each piece inside the walls only; no collision between pieces, wardrobe or door swing
