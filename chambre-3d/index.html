@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI 26,5″ sur bras Invision fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Quatre couleurs, les mêmes au bureau et au lit : blanc chaud (murs, draps, tapis), noyer (bureau, lattes derrière le bureau, colonne, placard, porte), gris (lit) et noir (écran, chaise, couverture, cadre du tableau) ; derrière le lit, des lattes beige doux font le passage entre le mur et le gris. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
+<li>Quatre couleurs, les mêmes au bureau et au lit : blanc chaud (murs, draps, tapis), noyer (bureau, lattes derrière le bureau, colonne, placard, porte), gris (lit, couverture) et noir (écran, chaise) ; derrière le lit, des lattes beige doux font le passage entre le mur et le gris. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère noire avec une plante, une colonne en noyer entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Les produits à acheter seront choisis une fois les couleurs validées.</small>
@@ -292,7 +292,7 @@ const M = {
   floor: std('#ffffff', { map: tex(parquet(), [W / 2.184, L / 1.3]), roughness: 0.55 }),
   velvet: new THREE.MeshPhysicalMaterial({ color: '#151f48', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#5068b8') }),
   bedVelvet: new THREE.MeshPhysicalMaterial({ color: '#7f7d7a', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#c4c2be') }),
-  plaid: new THREE.MeshPhysicalMaterial({ color: '#2b2a29', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#565452') }), // bed throw: charcoal, same as the chair and lamp, frames
+  plaid: new THREE.MeshPhysicalMaterial({ color: '#72706d', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8c8a86') }), // bed throw: grey, same family as the bed
   linen: std('#f1eadf', { roughness: 0.95 }),
   oak: std('#ffffff', { map: tex(woodCanvas('#6a5038')), roughness: 0.55 }), // dark oak: desk, wardrobe and door share it
   white: std('#f4f4f1', { roughness: 0.45 }),
@@ -564,7 +564,7 @@ const shelfG = group(G.right);
 mesh(box(0.2, 0.04, 1.2), M.black, W / 2 - 0.1, 1.575, DZ, shelfG); // LAMO 120 x 20 x 4, solid ash stained black, hidden brackets
 mesh(box(0.012, 0.01, 1.1), warm, W / 2 - 0.18, 1.55, DZ, G.right).castShadow = false; // warm 2700 K LED under the lip, grazing the slats
 halo(1.2, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], G.right);
-tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif noir', 'Fixation invisible, bord droit, huile-cire. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Elle ne porte que la plante : le seul grand cadre est au-dessus du lit.');
+tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif noir', 'Fixation invisible, bord droit, huile-cire. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Elle ne porte que la plante : le seul tableau est au-dessus du lit.');
 const leafMats = ['#3d5a3a', '#587a4c'].map(c => std(c, { roughness: 0.8 })), leafG = new THREE.SphereGeometry(1, 8, 6);
 const plant = group(G.right);
 mesh(new THREE.CylinderGeometry(0.085, 0.07, 0.15, 24), std('#2b2a28', { roughness: 0.7 }), W / 2 - 0.1, 1.67, DZ + 0.45, plant); // pot Ø 17
@@ -579,8 +579,7 @@ for (let st = 0; st < 6; st++) {
 tag(plant, 'Pothos IKEA EPIPREMNUM, pot 17 cm', 'Sur l\'étagère : la seule plante et la seule touche de vert de la pièce. Le pothos pousse avec peu de lumière, supporte les oublis d\'arrosage (un arrosage par semaine ou moins) et retombe naturellement. Attention : il est toxique pour les chats et les chiens. Contrairement à ce qu\'on lit partout, une plante ne nettoie pas l\'air d\'une chambre (revue de Cummings et Waring, 2019) : pour l\'air, il faut aérer 10 minutes par jour. Elle est là pour la vue et l\'ambiance.');
 const bigFrame = group(G.far, -0.145, 1.34, -L / 2 + 0.005);
 mesh(box(1.2, 0.6, 0.005), std('#ffffff', { map: tex(artCanvas('mist', 1.2, 0.6)), roughness: 0.12 }), 0, 0.3, 0.0125, bigFrame); // 5 mm glossy plexiglas, printed edge to edge, held 1 cm off the wall
-mesh(box(1.23, 0.63, 0.012), M.black, 0, 0.3, 0.006, bigFrame); // thin black frame, echoes the monitor
-tag(bigFrame, 'Tableau 120 × 60, cadre noir fin', '« Forêt brumeuse en noir et blanc », brillant, avec un cadre noir fin qui rappelle l’écran. Il est centré sur le lit, bas à 134 cm : 10 cm au-dessus de la LED.');
+tag(bigFrame, 'Tableau 120 × 60, sans cadre', '« Forêt brumeuse en noir et blanc », plexiglas brillant imprimé jusqu’au bord, sans cadre. Il est centré sur le lit, bas à 134 cm : 10 cm au-dessus de la LED.');
 
 // open 5-cubby column (local +x = front, local z = width)
 const CT = 0.018;
