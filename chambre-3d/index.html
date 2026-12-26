@@ -145,33 +145,34 @@ const group = (parent = scene, x = 0, y = 0, z = 0, ry = 0) => {
 const leaf = (g, len, wid) => { g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(wid, -len / 2, 0, -len); g.quadraticCurveTo(-wid, -len / 2, 0, 0); g.fill(); };
 
 // ---------- procedural textures ----------
+// GoodHome Belve M, white-varnished oak: planks 13 x 109.2 cm; one tile is two planks long and ten rows wide (2.184 x 1.3 m)
 function parquet() {
-  const S = 1024, c = cv(S, S), g = c.getContext('2d'), rows = 10, ph = S / rows;
-  const plank = (x, y, len, hue, sat, lig) => {
-    g.save(); g.beginPath(); g.rect(x, y, len, ph); g.clip();
-    g.fillStyle = `hsl(${hue} ${sat}% ${lig}%)`; g.fillRect(x, y, len, ph);
-    for (let k = 0; k < 16; k++) {
-      g.strokeStyle = `hsla(${hue - 4} ${sat + 8}% ${lig - 14 - (k % 4) * 3}% / ${0.07 + (k % 5) * 0.03})`;
+  const S = 2048, P = S / 2, rows = 10, ph = 102.4, c = cv(S, 1024), g = c.getContext('2d');
+  const plank = (x, y, hue, sat, lig, knots) => {
+    g.save(); g.beginPath(); g.rect(x, y, P, ph); g.clip();
+    g.fillStyle = `hsl(${hue} ${sat}% ${lig}%)`; g.fillRect(x, y, P, ph);
+    for (let k = 0; k < 22; k++) {
+      g.strokeStyle = `hsla(${hue - 4} ${sat + 8}% ${lig - 12 - (k % 4) * 3}% / ${0.06 + (k % 5) * 0.03})`;
       g.lineWidth = 0.6 + (k % 3);
       const y0 = y + ((k * 37) % ph), a = 1 + (k % 4);
       g.beginPath();
-      for (let t = 0; t <= len; t += 32) g.lineTo(x + t, y0 + Math.sin(t * 0.012 + k) * a);
+      for (let t = 0; t <= P; t += 32) g.lineTo(x + t, y0 + Math.sin(t * 0.009 + k) * a);
       g.stroke();
     }
-    g.fillStyle = 'rgba(70,40,15,.55)'; g.fillRect(x, y, 2, ph);
+    for (const [kx, ky, kr] of knots) for (const [f, o] of [[2.6, 0.1], [1.6, 0.2], [0.8, 0.5]]) {
+      g.fillStyle = `rgba(96,74,54,${o})`; g.beginPath(); g.ellipse(x + kx, y + ky, kr * f * 1.7, kr * f, 0, 0, TAU); g.fill();
+    }
+    g.fillStyle = 'rgba(70,45,20,.4)'; g.fillRect(x, y, 2, ph);
     g.restore();
   };
   for (let r = 0; r < rows; r++) {
-    let x = rand() * S;
-    const end = x + S;
-    while (x < end) {
-      const len = Math.min(S * (0.4 + rand() * 0.5), end - x);
-      const hue = 33 + rand() * 3, sat = 17 + rand() * 5, lig = 56 + rand() * 6;
-      plank(x % S, r * ph, len, hue, sat, lig);
-      if (x % S + len > S) plank(x % S - S, r * ph, len, hue, sat, lig);
-      x += len;
+    const off = rand() * P;
+    for (let i = 0; i < 2; i++) {
+      const x = off + i * P, look = [31 + rand() * 3, 27 + rand() * 6, 60 + rand() * 6, Array.from({ length: Math.floor(rand() * 3) }, () => [rand() * P, 15 + rand() * 72, 3 + rand() * 4])];
+      plank(x, r * ph, ...look);
+      if (x + P > S) plank(x - S, r * ph, ...look);
     }
-    g.fillStyle = 'rgba(70,40,15,.45)'; g.fillRect(0, r * ph, S, 2);
+    g.fillStyle = 'rgba(70,45,20,.35)'; g.fillRect(0, r * ph, S, 2);
   }
   return c;
 }
@@ -288,7 +289,7 @@ const M = {
   wall: std('#efe5d5', { roughness: 0.95 }),
   ceil: std('#f8f5ef', { roughness: 0.95 }),
   slab: std('#cdc7bb'),
-  floor: std('#ffffff', { map: tex(parquet(), [W / 1.2, L / 1.2]), roughness: 0.55 }),
+  floor: std('#ffffff', { map: tex(parquet(), [W / 2.184, L / 1.3]), roughness: 0.55 }),
   velvet: new THREE.MeshPhysicalMaterial({ color: '#151f48', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#5068b8') }),
   bedVelvet: new THREE.MeshPhysicalMaterial({ color: '#7f7d7a', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#c4c2be') }),
   plaid: new THREE.MeshPhysicalMaterial({ color: '#2b2a29', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#565452') }), // bed throw: charcoal, same as the chair and lamp, frames
