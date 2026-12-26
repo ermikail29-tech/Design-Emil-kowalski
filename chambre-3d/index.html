@@ -71,7 +71,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : LED derrière le lit et derrière l’écran, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, un rangement au choix entre le lit et le bureau (10 modèles, flèches en bas), un plafonnier plat à bord noir au centre, une lampe de bureau à pince.</li>
 </ul></details>
-<small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Touche un objet pour ouvrir la page du produit.</small>
+<small>Lit 120 × 200, bureau 100 × 60, tapis 230 × 160. Touche un objet pour ouvrir la page du produit.</small>
 </header>
 <div class="dock">
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><div id="buy"></div><button id="cx" aria-label="Fermer">×</button></div>
@@ -389,16 +389,12 @@ for (const x of [-0.28, 0.28]) mesh(puff(0.56, 0.17, 0.42), M.white, x, 0.57, -B
 mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
 tag(bed, 'Lit 120 × 200', "Gris. Dossier contre le mur de la fenêtre, à côté du rideau ; les pieds sont vers le mur de droite, jamais vers la fenêtre. Le cadre est à environ 12 cm du sol : rien dessous, l'aspirateur robot passe. Il reste environ 37 cm entre le pied du lit et le mur.");
 
-// IKEA MITTZON sit-stand desk, walnut veneer 120×60, white 2-leg frame and white rear cable cover, against the right wall, right after the door's swing; the user faces the wall, window behind
-const DD = 0.6, DX = W / 2 - 0.01 - DD / 2, DZ = 0.4; // desk z -0.2..1.0: 9 cm further from the door than before, so that even a 72 cm leaf (z >= 1.005) opens flat
-const desk = group(scene, DX, 0, DZ, Math.PI / 2), deskWhite = std('#eceae5', { roughness: 0.5, name: 'metal' }), felt = std('#a9aba7', { roughness: 1, name: 'felt' });
-mesh(grain(rbox(1.2, 0.02, DD - 0.12, 0.002), ['y', 'z'], 'x', 0.5, 2), std('#ffffff', { roughness: 0.5, name: 'top' }), 0, 0.7475, -0.06, desk); // walnut board: 2 cm thick, 48 cm deep
-// 12 cm rear strip as in the IKEA manual: hatch in the middle (lid off, the arm's clamp grips the walnut edge through it) and socket slot on the door side
-const slot = (C, x, y, w, h) => { const c = new C(); c.moveTo(x - w / 2, y - h / 2); c.lineTo(x + w / 2, y - h / 2); c.lineTo(x + w / 2, y + h / 2); c.lineTo(x - w / 2, y + h / 2); c.closePath(); return c; };
-const strip = slot(THREE.Shape, 0, DD / 2 - 0.06, 1.2, 0.12); strip.holes.push(slot(THREE.Path, 0, DD / 2 - 0.066, 0.32, 0.1), slot(THREE.Path, -0.4, DD / 2 - 0.06, 0.28, 0.06));
-mesh(new THREE.ExtrudeGeometry(strip, { depth: 0.02, bevelEnabled: false }), deskWhite, 0, 0.7575, 0, desk).rotation.x = Math.PI / 2;
+// Direkt Interiör Standard sit-stand desk, 100 × 60 walnut laminate, black 2-leg frame, against the right wall, right after the door's swing; the user faces the wall, window behind
+const DD = 0.6, TW = 1.0, DX = W / 2 - 0.04 - DD / 2, DZ = 0.5; // desk z 0..1.0: even a 72 cm door leaf (z >= 1.005) opens flat; 4 cm behind it for the skirting, the slats and the arm's clamp
+const desk = group(scene, DX, 0, DZ, Math.PI / 2), deskWhite = std('#eceae5', { roughness: 0.5, name: 'metal' });
+mesh(grain(rbox(TW, 0.025, DD, 0.002), ['y', 'z'], 'x', 0.5, 2), std('#ffffff', { roughness: 0.5, name: 'top' }), 0, 0.745, 0, desk);
 for (const sx of [-1, 1]) { // electric frame, 75 cm high: three nested square tubes, widest at the bottom
-  const leg = group(desk, sx * 0.5);
+  const leg = group(desk, sx * 0.4);
   mesh(rbox(0.085, 0.5, 0.055, 0.004), deskWhite, 0, 0.27, 0, leg);
   mesh(rbox(0.075, 0.1, 0.046, 0.003), deskWhite, 0, 0.565, 0, leg);
   mesh(rbox(0.065, 0.12, 0.037, 0.003), deskWhite, 0, 0.66, 0, leg);
@@ -407,22 +403,20 @@ for (const sx of [-1, 1]) { // electric frame, 75 cm high: three nested square t
   for (const z of [-0.27, 0.27]) mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.008, 16), M.black, 0, 0.004, z, leg);
   const arm = new THREE.Shape(); arm.moveTo(-0.24, 0.7365); arm.lineTo(-0.24, 0.728); arm.lineTo(-0.05, 0.695); arm.lineTo(0.05, 0.695); arm.lineTo(0.27, 0.722); arm.lineTo(0.27, 0.7365); arm.closePath(); // tapered bracket under the board
   mesh(new THREE.ExtrudeGeometry(arm, { depth: 0.055, bevelEnabled: false }), deskWhite, 0.0275, 0, 0, leg).rotation.y = -Math.PI / 2;
-  const hook = new THREE.CatmullRomCurve3([[0, 0.735, 0], [0, 0.705, 0], [0, 0.69, -0.012], [0, 0.692, -0.03], [0, 0.704, -0.034]].map(p => new THREE.Vector3(...p))); // bag hook of the MITTZON frame
+  const hook = new THREE.CatmullRomCurve3([[0, 0.735, 0], [0, 0.705, 0], [0, 0.69, -0.012], [0, 0.692, -0.03], [0, 0.704, -0.034]].map(p => new THREE.Vector3(...p))); // bag hook
   mesh(new THREE.TubeGeometry(hook, 16, 0.005, 8), deskWhite, sx * 0.055, 0, -0.17, leg);
 }
-mesh(rbox(0.96, 0.045, 0.06, 0.004), deskWhite, 0, 0.71, 0.1, desk); // motor beam, set back under the board
-mesh(box(1.12, 0.09, 0.006), felt, 0, 0.69, DD / 2 - 0.004, desk); // felt cable tray under the strip
-mesh(box(1.12, 0.006, 0.11), felt, 0, 0.645, DD / 2 - 0.058, desk);
-mesh(rbox(0.13, 0.02, 0.06, 0.008), deskWhite, -0.36, 0.7275, -0.265, desk); // control box, four keys on its front edge
-for (let k = 0; k < 4; k++) mesh(rbox(0.021, 0.012, 0.004, 0.0015), std('#3a3c40', { roughness: 0.6 }), -0.4 + k * 0.0265, 0.7285, -0.296, desk);
-tag(desk, 'Bureau IKEA MITTZON 120 × 60, plaqué noyer / blanc', "Électrique assis-debout, 62 à 126 cm, placage noyer, bande de 12 cm à l'arrière pour cacher les câbles, avec une trappe au milieu. Contre le mur de droite, entre le rangement et la zone où s'ouvre la porte (environ 2 cm de marge avec la porte ouverte à fond).");
+mesh(rbox(0.76, 0.045, 0.06, 0.004), deskWhite, 0, 0.71, 0.1, desk); // motor beam, set back under the board
+mesh(rbox(0.13, 0.02, 0.06, 0.008), deskWhite, -0.26, 0.7275, -0.265, desk); // control box, four keys on its front edge
+for (let k = 0; k < 4; k++) mesh(rbox(0.021, 0.012, 0.004, 0.0015), std('#3a3c40', { roughness: 0.6 }), -0.3 + k * 0.0265, 0.7285, -0.296, desk);
+tag(desk, 'Bureau Direkt Interiör Standard 100 × 60, noyer / noir', "Électrique assis-debout, pieds noirs, plateau stratifié noyer, garanti 10 ans. Hauteur du cadre 70 à 117 cm, 50 kg maximum : le PC reste donc au sol. Contre le mur de droite, entre le rangement et la porte.");
 
 // Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm sits on its face
 const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
 const slats = group(G.right);
-mesh(box(0.009, SH, 1.2), std('#1f2022', { roughness: 1, name: 'backing' }), W / 2 - 0.0045, SY, DZ, slats).castShadow = false;
+mesh(box(0.009, SH, TW), std('#1f2022', { roughness: 1, name: 'backing' }), W / 2 - 0.0045, SY, DZ, slats).castShadow = false;
 const slatMat = std('#6c5b4c', { roughness: 0.85, name: 'slat' }); // coloured by setLook, here and behind the bed
-for (let k = 0; k < 30; k++) mesh(grain(box(0.013, SH, 0.027), ['x', 'z'], 'y', 0.16, 1.2, k * 0.137), slatMat, W / 2 - 0.0155, SY, DZ - 0.58 + k * 0.04, slats);
+for (let k = 0; k < 25; k++) mesh(grain(box(0.013, SH, 0.027), ['x', 'z'], 'y', 0.16, 1.2, k * 0.137), slatMat, W / 2 - 0.0155, SY, DZ - 0.48 + k * 0.04, slats);
 // same slats behind the bed, floor to 1.20 m
 const bedSlats = group(G.far);
 mesh(box(W, 1.2, 0.009), std('#1f2022', { roughness: 1, name: 'backing' }), 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
@@ -431,8 +425,8 @@ mesh(grain(box(W, 0.03, 0.04), ['y', 'z'], 'x', 0.16, 1.2), slatMat, 0, 1.215, -
 tag(bedSlats, 'Lattes derrière le lit', 'Les mêmes lattes que derrière le bureau, sur 1,20 m de haut : deux panneaux 240 × 60 coupés en deux. Une baguette de la même couleur cache la LED 2700 K.');
 tag(slats, 'Panneaux HAGEFOL noyer, feutre noir', 'Un panneau 240 × 60 coupé en trois morceaux de 80 cm ; deux morceaux côte à côte font 120 × 80 derrière le bureau. Le feutre calme l’écho.');
 
-// MSI MAG 272QP QD-OLED X24 on a white BONTEC gas-spring arm, clamped to the back edge of the walnut board through the open hatch: no drilling. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
-const mon = group(desk, 0, 0, DD / 2 - 0.165, -Math.PI / 2), MY = 1.15;
+// MSI MAG 272QP QD-OLED X24 on a white BONTEC gas-spring arm, clamped to the back edge of the board: no drilling. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
+const mon = group(desk, 0, 0, DD / 2 - 0.045, -Math.PI / 2), MY = 1.15;
 const armWhite = std('#eeeeec', { roughness: 0.22, name: 'arm' }), screw = std('#b9bcc1', { metalness: 0.9, roughness: 0.25 });
 const beam = (a, b, w, h, drop = 0) => {
   const p = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(p), m = mesh(rbox(w, h, d.length(), 0.012, 4), armWhite, ...p.addScaledVector(d, 0.5).toArray(), mon);
@@ -441,11 +435,11 @@ const beam = (a, b, w, h, drop = 0) => {
 const pin = (x, y, z, r, h, m = armWhite) => mesh(new THREE.CylinderGeometry(r, r, h, 28), m, x, y, z, mon);
 // Invision MX450: square foot, one-piece tube arm, gas-spring arm with its lower cover, tilting head
 mesh(rbox(0.11, 0.028, 0.11, 0.008, 4), armWhite, 0, 0.7725, 0, mon);
-mesh(box(0.006, 0.1, 0.07), armWhite, 0.05, 0.715, 0, mon); // clamp: down through the hatch, back under the board, screw pressing up
+mesh(box(0.006, 0.1, 0.07), armWhite, 0.05, 0.715, 0, mon); // clamp: down behind the board, back under it, screw pressing up
 mesh(box(0.075, 0.006, 0.07), armWhite, 0.0155, 0.668, 0, mon);
 pin(0, 0.69, 0, 0.005, 0.09, screw); pin(0, 0.7345, 0, 0.02, 0.006); pin(0, 0.645, 0, 0.016, 0.012);
-const EL = [0.075, 1.12, -0.25], HD = [0.02, MY, -0.012];
-mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0.78, 0], [0, 0.85, 0], [0.012, 0.9, -0.03], [0.055, 1.0, -0.19], [0.073, 1.045, -0.245], [...EL.slice(0, 1), 1.09, EL[2]]].map(p => new THREE.Vector3(...p))), 60, 0.0215, 20), armWhite, 0, 0, 0, mon);
+const EL = [0.03, 1.12, -0.25], HD = [0.02, MY, -0.012];
+mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0.78, 0], [0, 0.85, 0], [0.006, 0.9, -0.03], [0.022, 1.0, -0.19], [0.029, 1.045, -0.245], [...EL.slice(0, 1), 1.09, EL[2]]].map(p => new THREE.Vector3(...p))), 60, 0.0215, 20), armWhite, 0, 0, 0, mon);
 pin(0, 0.795, 0, 0.026, 0.02); pin(EL[0], 1.1, EL[2], 0.0245, 0.03); pin(EL[0], 1.145, EL[2], 0.0245, 0.055);
 beam([EL[0], 1.165, EL[2]], HD, 0.034, 0.05); beam([EL[0] - 0.012, 1.16, EL[2] + 0.05], [HD[0] + 0.008, MY, HD[2] - 0.05], 0.028, 0.03, 0.03);
 for (const [x, y, z] of [[EL[0] - 0.02, 1.166, EL[2] + 0.012], [EL[0] - 0.016, 1.138, EL[2] + 0.02]]) pin(x, y, z, 0.006, 0.02, screw).rotation.z = Math.PI / 2;
@@ -461,11 +455,11 @@ mesh(rbox(0.018, 0.014, 0.608, 0.004), M.black, -0.053, MY - 0.171, 0, mon);
 const logo = cv(256, 64); { const c = logo.getContext('2d'); c.fillStyle = '#c9ccd0'; c.font = 'italic 800 58px Figtree, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('msi', 128, 30); }
 mesh(new THREE.PlaneGeometry(0.036, 0.009), std('#ffffff', { map: tex(logo), transparent: true, roughness: 0.4 }), -0.0624, MY - 0.1705, 0, mon).rotation.y = -Math.PI / 2;
 mesh(new THREE.PlaneGeometry(0.594, 0.334), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.15 }), -0.0604, MY + 0.0045, 0, mon).rotation.y = -Math.PI / 2;
-tag(mon, 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc', "Écran 26,5″ 1440p 240 Hz, sur un bras à ressort à gaz. Pincé sans percer sur le bord arrière du plateau en noyer, au centre, par la trappe de la bande arrière (couvercle enlevé). Il monte et descend avec le bureau.");
+tag(mon, 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc', "Écran 26,5″ 1440p 240 Hz, sur un bras à ressort à gaz. Pincé sans percer sur le bord arrière du plateau, au centre (couvercle enlevé). Il monte et descend avec le bureau.");
 
 // Gamakay TK75HE V2 (330 × 143 mm, 75 % ANSI) and Logitech G502 X Lightspeed (131 × 79 × 41 mm), both turned to face the user: +x is the user's right, +z comes toward them. The keyboard's RGB lighting is set to white.
 const U = 0.01905, KW = 16.25 * U, KD = 6.25 * U;
-const kb = group(desk, 0.125, 0.7575, -0.15, Math.PI), kbIn = group(kb, 0, 0.0185, 0);
+const kb = group(desk, 0.18, 0.7575, -0.15, Math.PI), kbIn = group(kb, 0, 0.0185, 0);
 kbIn.rotation.x = 0.07;
 mesh(rbox(0.33, 0.024, 0.143, 0.006), std('#17181a', { roughness: 0.55, name: 'kcase' }), 0, 0, 0, kbIn);
 const caps = [], put = (row, x, list) => { for (const k of list.split(' ')) { const [t, w = 1] = k.split('|'); if (t !== '_') caps.push([t, x, row, +w]); x += +w; } };
@@ -495,7 +489,7 @@ tag(kb, 'Clavier Gamakay TK75HE V2 noir', 'Format 75 %, 33 × 14 cm, sans fil, Q
 
 // Mouse: outlines traced on the maker's top and side photos. px, py are pixels of the 914 x 1500 top view (front at the top), heights are in mm
 // Artisan Ninja FX Zero Soft XL, black: 490 x 420 x 4 mm, hem stitched just inside the edge, small silver logo bottom right; right of the keyboard, clear of the arm's foot
-const ninja = group(desk, -0.31, 0.7575, -0.085, Math.PI);
+const ninja = group(desk, -0.25, 0.7575, -0.085, Math.PI);
 {
   const w = 0.49, d = 0.42, r = 0.016, q = new THREE.Shape();
   q.moveTo(-w / 2 + r, -d / 2); q.lineTo(w / 2 - r, -d / 2); q.absarc(w / 2 - r, -d / 2 + r, r, -Math.PI / 2, 0); q.absarc(w / 2 - r, d / 2 - r, r, 0, Math.PI / 2); q.absarc(-w / 2 + r, d / 2 - r, r, Math.PI / 2, Math.PI); q.absarc(-w / 2 + r, -d / 2 + r, r, Math.PI, Math.PI * 1.5);
@@ -512,7 +506,7 @@ const ninja = group(desk, -0.31, 0.7575, -0.085, Math.PI);
   mesh(geo, std('#ffffff', { map: tex(c), roughness: 0.95 }), 0, 0.0008, 0, ninja).rotation.x = -Math.PI / 2;
 }
 tag(ninja, 'Tapis Artisan Ninja FX Zero Soft XL, noir', '49 × 42 cm, 4 mm, mousse souple. Bords cousus sous la surface, dessous antidérapant.');
-const mouse = group(desk, -0.3, 0.7615, -0.13, Math.PI);
+const mouse = group(desk, -0.24, 0.7615, -0.13, Math.PI);
 const curve = pts => v => { let i = 0; while (i < pts.length - 2 && v > pts[i + 1][0]) i++; const [a, b] = [pts[i], pts[i + 1]]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0]))); };
 const soft = pts => { const c = curve(pts); return v => [-45, -30, -15, 0, 15, 30, 45].reduce((a, d) => a + c(v + d * Math.min(1, (1480 - v) / 60)), 0) / 7; }; // rounds the corners of the traced outline
 const mL = soft([[15, 264], [45, 214], [250, 180], [380, 150], [600, 114], [700, 134], [830, 166], [1000, 200], [1060, 214], [1200, 212], [1300, 250], [1390, 320], [1440, 390], [1465, 445], [1480, 520]]); // left edge of the deck
@@ -596,14 +590,13 @@ const thumb = (p0, h0, p1, h1, w, t, mat) => { // button lying along the thumb w
 thumb(625, 19, 812, 21.5, 0.005, 0.0052, mGloss); thumb(842, 21.8, 1040, 24.5, 0.005, 0.0052, mGloss); thumb(500, 9, 655, 13, 0.011, 0.0046, mGloss); // G5, G4, sniper button
 tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102 g. Repose-pouce à gauche, molette à deux modes, 13 boutons.');
 
-// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, crosswise in front of the storage, back to the bed (11 cm free for cables and warm air), front reaching under the desk. A 4 cm stand straddles the desk's foot (2.8 cm high). -x is its glass side (toward the room), +z its front. Its RGB is set to white, like the keyboard
-const pc = group(scene, W / 2 - 0.47, 0.04, -0.165);
+// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, crosswise in front of the storage, back to the bed (11 cm free for cables and warm air), front just under the desk, 1 cm before its foot. -x is its glass side (toward the room), +z its front. Its RGB is set to white, like the keyboard
+const pc = group(scene, W / 2 - 0.47, 0, -0.172);
 {
   const X = 0.1155, H0 = 0.018, H1 = 0.463, Z = 0.225, HM = (H0 + H1) / 2;
   const shellB = std('#1b1c1e', { roughness: 0.55 }), dark = std('#0f1011', { roughness: 0.7 }), alu = std('#9a9da2', { metalness: 0.85, roughness: 0.35 }), white = std('#f4f7ff', { emissive: '#eef3ff', emissiveIntensity: 0.9 });
   const put = (w, h, d, m, x, y, z) => mesh(box(w, h, d), m, x, y, z, pc);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(rbox(0.04, H0 + 0.004, 0.045, 0.004), dark, sx * 0.085, H0 / 2, sz * 0.17, pc);
-  put(0.225, 0.008, 0.43, dark, 0, -0.004, 0); for (const z of [-0.19, 0.155]) put(0.21, 0.032, 0.03, dark, 0, -0.024, z); // stand: one bar on each side of the desk's foot
   // chassis: right side, floor, top, back, and the steel frame round the glass
   put(0.004, H1 - H0, 0.41, shellB, X - 0.002, HM, -0.02);
   for (const y of [H0 + 0.002, H1 - 0.002]) put(0.231, 0.004, 0.41, shellB, 0, y, -0.02);
@@ -639,9 +632,9 @@ const pc = group(scene, W / 2 - 0.47, 0.04, -0.165);
   put(0.122, 0.003, 0.286, alu, -0.008, 0.2455, -0.072);
   for (const z of [-0.168, -0.072, 0.024]) fan(-0.008, 0.199, z, 0.043, 0.008, 'y');
 }
-tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Entre le lit et le bureau, l'avant sous le plateau, vitre côté chambre. Sur un support de 4 cm pour passer au-dessus du pied du bureau. 23 × 46 × 45 cm.");
+tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Entre le lit et le bureau, l'avant sous le plateau, vitre côté chambre. 23 × 46 × 45 cm.");
 
-const ps5 = group(desk, 0.4, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
+const ps5 = group(desk, 0.23, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // chrome ring + dark base; glossy black core between two white shells that open out toward the top
   const ring = mesh(new THREE.TorusGeometry(0.118, 0.0045, 16, 96), std('#dfe2e6', { metalness: 1, roughness: 0.08 }), 0, 0.005, 0, ps5); ring.rotation.x = Math.PI / 2;
   mesh(rbox(0.078, 0.012, 0.225, 0.004), std('#1a1e28', { roughness: 0.55 }), 0, 0.01, 0, ps5);
@@ -803,11 +796,11 @@ $('night').addEventListener('click', () => { night = !night; $('night').setAttri
 
 // ---------- decor from the research: black shelf + prints + plant above the slats, print above the bed ----------
 const shelfG = group(G.right);
-mesh(grain(rbox(0.2, 0.04, 1.2, 0.002), ['x', 'y'], 'z', 0.3, 1.6), std('#eceae5', { roughness: 0.6, name: 'shelf' }), W / 2 - 0.1, 1.575, DZ, shelfG); // LAMO 120 x 20 x 4, solid ash, white, hidden brackets
+mesh(grain(rbox(0.2, 0.04, TW, 0.002), ['x', 'y'], 'z', 0.3, 1.6), std('#eceae5', { roughness: 0.6, name: 'shelf' }), W / 2 - 0.1, 1.575, DZ, shelfG); // LAMO 120 x 20 x 4, solid ash, white, hidden brackets
 led(0.6, W / 2 - 0.18, 1.549, DZ - 0.2, G.right, -1, Math.PI / 2); led(0.4, W / 2 - 0.18, 1.549, DZ + 0.3, G.right, -1, Math.PI / 2); // under the lip, grazing the slats
-halo(1.2, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], G.right);
-tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Bord droit. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Dessus : des livres et la plante, avec l’horloge au mur, au-dessus.');
-const plant = group(G.right), PZ = DZ + 0.45, PTX = W / 2 - 0.1;
+halo(TW, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], G.right);
+tag(shelfG, 'Étagère LAMO Manufaktur 100 × 20, frêne massif blanc', 'Bord droit. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Dessus : des livres et la plante, avec l’horloge au mur, au-dessus.');
+const plant = group(G.right), PZ = DZ + 0.36, PTX = W / 2 - 0.1;
 { // LE TAUCI pot, 17.3 x 13.5 cm: straight satin wall, rounded rim, matching saucer
   const lathe = (pts, m) => mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 64), m, PTX, 1.595, PZ, plant);
   const potMat = std('#e4e2dd', { roughness: 0.32, name: 'pot', side: THREE.DoubleSide });
@@ -842,11 +835,11 @@ tag(plant, 'Pothos artificiel Der Rose, pot LE TAUCI 17 cm', 'La seule touche de
 const books = group(G.right), SX = W / 2 - 0.1, ST = 1.595;
 const endMat = std('#18191b', { roughness: 0.45, name: 'end' });
 const plate2 = new THREE.Shape(); plate2.moveTo(-0.065, 0); plate2.lineTo(-0.065, 0.12); plate2.quadraticCurveTo(-0.065, 0.14, -0.045, 0.14); plate2.lineTo(0.045, 0.14); plate2.quadraticCurveTo(0.065, 0.14, 0.065, 0.12); plate2.lineTo(0.065, 0); plate2.closePath(); // ALCO: 13 x 14 cm steel sheet, rounded top corners
-for (const [z, dir] of [[-0.53, 1], [-0.36, -1]]) {
+for (const [z, dir] of [[-0.45, 1], [-0.28, -1]]) {
   mesh(new THREE.ExtrudeGeometry(plate2, { depth: 0.0015, bevelEnabled: false }), endMat, SX, ST, DZ + z, books);
   mesh(box(0.13, 0.0015, 0.07), endMat, SX, ST + 0.001, DZ + z + dir * 0.035, books); // foot, under the books
 }
-let bz = DZ - 0.528;
+let bz = DZ - 0.448;
 [[0.036, 0.22, 'bk0'], [0.028, 0.2, 'bk1'], [0.04, 0.23, 'bk2'], [0.024, 0.19, 'bk1'], [0.036, 0.21, 'bk0']].forEach(([t, h, name]) => { // hard covers, rounded spine to the room, paper inside
   const m = std('#ffffff', { roughness: 0.75, name }), y = ST + 0.002 + h / 2, z = bz + t / 2;
   for (const sd of [-1, 1]) mesh(box(0.136, h, 0.0025), m, SX + 0.002, y, z + sd * (t / 2 - 0.00125), books);
@@ -912,7 +905,7 @@ const rod = (a, b, r, mat, parent) => {
 const lacq = std('#0c0d0f', { roughness: 0.2 }), steel = std('#c3c6cb', { metalness: 0.9, roughness: 0.3 });
 const deskLamp = group(scene);
 { // Alba Archi: 42 + 39 cm arms made of two bars each, springs, 16.5 cm dome with a vented neck; used with its clamp
-  const V3 = THREE.Vector3, X = DX + DD / 2 - 0.095, Z = DZ + 0.6;
+  const V3 = THREE.Vector3, X = DX + DD / 2 - 0.095, Z = DZ + 0.5;
   mesh(box(0.03, 0.075, 0.012), lacq, X, 0.735, Z + 0.005, deskLamp); // clamp on the door-side end edge, near the wall
   for (const y of [0.7615, 0.7185]) mesh(box(0.05, 0.008, 0.06), lacq, X, y, Z - 0.03, deskLamp);
   rod([X, 0.66, Z - 0.035], [X, 0.72, Z - 0.035], 0.004, steel, deskLamp);
@@ -1026,7 +1019,7 @@ function glow(o) {
 // ---------- product pages: [text, price seen on 26 Dec 2026, address] ----------
 const PAINT = [['Peinture Dulux', '95,98 € en tout', 'https://www.leroymerlin.fr/produits/peinture-mur-creme-de-couleur-lin-intense-velours-dulux-valentine-2-25l-98917802.html']];
 const LINKS = new Map([
-  [desk, [['Bureau IKEA', '469 €', 'https://www.ikea.com/fr/fr/p/mittzon-bureau-assis-debout-electrique-plaque-noyer-noir-s49526874/']]],
+  [desk, [['Bureau 100 × 60', '299 €', 'https://www.dpj-workspace.com/fr/bureaux-reglables-en-hauteur/15577-218170-bureau-assis-debout-electrique-standard.html']]],
   [slats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL']]],
   [bedSlats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL'], ['LED, 6 pièces', '65,99 €', 'https://www.amazon.fr/dp/B0HPNLHF2P']]],
   [mon, [['Écran MSI', '368,90 €', 'https://www.alternate.fr/MSI/MAG-272QPDE-QD-OLED-X24-26-Zoll-Moniteur-gaming/html/product/100186527'], ['Bras Invision', '59,99 €', 'https://www.amazon.fr/dp/B08B8X4KBV']]],
@@ -1036,7 +1029,7 @@ const LINKS = new Map([
   [pc, [['Boîtier', '85,49 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_boi_sa_puis_ref_est_in20027737.html'], ['Carte graphique', '842,97 €', 'https://www.pccomponentes.fr/carte-graphique-asrock-radeon-rx-9070-challenger-16gb-gddr6-fsr-4'], ['Processeur', '248,05 €', 'https://www.pccomponentes.fr/processeurs-processeur-amd-ryzen-5-7500x3d-6-coeurs-4-0-ghz-4-5-ghz-turbo-3d-v-cache-socket-am5-boite'], ['Mémoire', '246,99 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wme_ddr5_puis_ref_est_in20030590.html'], ['SSD', '154,11 €', 'https://www.pccomponentes.fr/disque-dur-kingston-technology-nv3-1-to-m-2-pci-express-4-0-nvme-3d-nand'], ['Carte mère', '99,74 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_cm_am5_puis_ref_est_in20032904.html'], ['Alimentation', '75,99 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ali_puis_ref_est_in20030100.html'], ['Ventirad', '18,04 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ven_puis_ref_est_in20032020.html']]],
   [ps5, [['Support Sony', '25,60 €', 'https://www.amazon.fr/dp/B0CMXKVZDX']]],
   [chair, [['Chaise Sihoo', '459,99 €', 'https://fr.sihoo.com/products/doro-c300-pro-v2?variant=51084137496891']]],
-  [shelfG, [['Étagère LAMO', '96,59 €', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845']]],
+  [shelfG, [['Étagère LAMO, vue en 120 cm', '96,59 €', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845']]],
   [plant, [['Plante Der Rose', '11,99 €', 'https://www.amazon.fr/dp/B0F611LS94'], ['Pot LE TAUCI', '29,99 €', 'https://www.amazon.fr/dp/B0G127L5CM']]],
   [books, [['Serre-livres ALCO', '8,35 €', 'https://www.amazon.fr/dp/B000MPN8CA']]],
   [clockN, [['Horloge', '49,99 €', 'https://www.amazon.fr/dp/B0GJK78GFC']]],
@@ -1176,7 +1169,7 @@ scene.traverse(({ material: m }) => {
   m.color.set(v[0] === '#' ? v : '#ffffff');
   m.needsUpdate = true;
 });
-['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Panneaux HAGEFOL noyer, feutre noir', 'Étagère LAMO 120 × 20, noire'].forEach((name, i) => { [chair, mon, desk, slats, shelfG][i].userData.label.name = name; });
+['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau Direkt Interiör Standard 100 × 60, noyer / noir', 'Panneaux HAGEFOL noyer, feutre noir', 'Étagère LAMO 100 × 20, noire'].forEach((name, i) => { [chair, mon, desk, slats, shelfG][i].userData.label.name = name; });
 
 // ---------- storage beside the desk: ten types to choose from, built the first time they are shown; no product picked yet ----------
 {
@@ -1193,18 +1186,18 @@ scene.traverse(({ material: m }) => {
   const cup = (y, z, d = 0.22) => { mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.1, 24), blk, X - d / 2, y + 0.05, z, g); for (let i = 0; i < 5; i++) mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.16, 6), std(COL[i + 1]), X - d / 2 + (rnd() - 0.5) * 0.03, y + 0.1, z + (rnd() - 0.5) * 0.03, g).rotation.set((rnd() - 0.5) * 0.25, 0, (rnd() - 0.5) * 0.25); };
   const cube = (y, z, s, d, n = 1) => { board(y, z, z + s, d); board(y + s - T, z, z + s, d); for (const q of [z + T / 2, z + s - T / 2]) B(d, s, T, wal, X - d / 2, y + s / 2, q); B(0.006, s, s, wal, X - 0.003, y + s / 2, z + s / 2); };
   const tower = (y0, y1, z0, z1, d, n) => { for (const q of [z0 + T / 2, z1 - T / 2]) B(d, y1 - y0, T, wal, X - d / 2, (y0 + y1) / 2, q); B(0.006, y1 - y0, z1 - z0, wal, X - 0.003, (y0 + y1) / 2, (z0 + z1) / 2); const ys = []; for (let i = 0; i <= n; i++) { const y = y0 + (y1 - y0 - T) * i / n; board(y, z0 + T, z1 - T, d); ys.push(y + T); } return ys; };
-  const A = -0.66, Z = -0.23, C = (A + Z) / 2; // the 43 cm beside the desk
+  const A = -0.63, Z = -0.03, C = (A + Z) / 2; // 60 cm beside the desk
   const V = [ // same order as INFO
-    () => { for (const y of [0.72, 1.0, 1.28, 1.56]) board(y, A, Z, 0.22, wal, 0.03); books(0.75, A + 0.02, 8); pot(0.75, Z - 0.08); bin(1.03, C, 0.36); stack(1.31, A + 0.13); cup(1.31, Z - 0.07); books(1.59, A + 0.14, 7, 0.22, 0.21); },
+    () => { for (const y of [0.72, 1.0, 1.28, 1.56]) board(y, A, Z, 0.22, wal, 0.03); books(0.75, A + 0.02, 12); pot(0.75, Z - 0.08); bin(1.03, A + 0.2, 0.34); pot(1.03, Z - 0.1); stack(1.31, A + 0.13); cup(1.31, Z - 0.07); books(1.59, A + 0.14, 7, 0.22, 0.21); },
     () => { const L0 = -1.63; for (const y of [0.92, 1.24, 1.56]) board(y, L0, Z, 0.22, wal, 0.035); books(0.955, L0 + 0.05, 12); bin(0.955, -0.92, 0.34); stack(0.955, -0.5); pot(1.275, L0 + 0.12); books(1.275, -1.3, 9); cup(1.275, -0.78); bin(1.275, -0.45, 0.34); books(1.595, -1.6, 6, 0.22, 0.2); pot(1.595, -1.1); stack(1.595, -0.42); },
     () => { const s = 0.33; [[0.62, Z - s], [0.95, Z - s * 2 - 0.0], [1.27, Z - s], [1.27, Z - s * 3]].forEach(([y, z]) => cube(y, z, s, 0.24)); books(0.642, Z - s + 0.03, 8, 0.24); bin(0.972, Z - s * 1.5, 0.27, 0.24); pot(1.292, Z - s / 2, 0.24); books(1.292, Z - s * 3 + 0.03, 7, 0.24); },
-    () => { const y = tower(0.62, 1.6, A, Z, 0.26, 3); books(y[0], A + 0.03, 10, 0.26, 0.25); bin(y[1], C, 0.36, 0.26); stack(y[2], A + 0.15, 0.26); cup(y[2], Z - 0.09, 0.26); pot(y[3], C, 0.26); },
+    () => { const y = tower(0.62, 1.6, A, Z, 0.26, 3); books(y[0], A + 0.03, 14, 0.26, 0.25); bin(y[1], C, 0.36, 0.26); stack(y[2], A + 0.15, 0.26); cup(y[2], Z - 0.09, 0.26); pot(y[3], C, 0.26); },
     () => { const L0 = -1.45, h = 0.4, y = 1.18, d = 0.28; mesh(rbox(d, h, Z - L0, 0.004), wal, X - d / 2, y + h / 2, (L0 + Z) / 2, g); const w = (Z - L0) / 3; for (let i = 0; i < 3; i++) { B(0.004, h - 0.012, w - 0.006, wal, X - d - 0.002, y + h / 2, L0 + w * (i + 0.5)); if (i) B(0.005, h, 0.004, blk, X - d - 0.0005, y + h / 2, L0 + w * i); B(0.012, 0.012, 0.12, blk, X - d - 0.01, y + 0.03, L0 + w * (i + 0.5)); } board(0.86, L0, Z, 0.22, wal, 0.03); books(0.89, L0 + 0.05, 10); pot(0.89, -0.75); stack(0.89, -0.42); },
-    () => { const L0 = -1.15; for (const z of [L0 + 0.12, C - 0.03, Z - 0.05]) B(0.014, 1.0, 0.024, blk, X - 0.007, 1.1, z); for (const y of [0.7, 1.0, 1.3, 1.58]) { const a = y === 0.7 || y === 1.3 ? A : L0; board(y, a, Z, 0.24, wal, 0.024); for (const z of [L0 + 0.12, C - 0.03, Z - 0.05]) if (z > a) B(0.22, 0.012, 0.012, blk, X - 0.11, y - 0.006, z); } books(0.724, A + 0.03, 9, 0.24); bin(1.024, -0.98, 0.3, 0.24); books(1.024, -0.72, 6, 0.24); pot(1.024, Z - 0.1, 0.24); stack(1.324, C, 0.24); books(1.604, L0 + 0.03, 8, 0.24, 0.21); cup(1.604, Z - 0.12, 0.24); },
-    () => { const yT = 1.6; for (const z of [A, Z - 0.02]) { rod([X - 0.34, 0, z], [X - 0.03, yT, z], 0.011, blk, g); rod([X - 0.03, 0, z], [X - 0.03, yT, z], 0.009, blk, g); } [[0.56, 0.24], [0.88, 0.2], [1.2, 0.15], [1.5, 0.1]].forEach(([y, d], i) => { board(y, A + 0.01, Z - 0.03, d + 0.02, wal); if (i === 0) bin(y + T, C, 0.34, d); if (i === 1) { books(y + T, A + 0.03, 8, d); } if (i === 2) { stack(y + T, C, d + 0.02); } if (i === 3) pot(y + T, C, d); }); },
-    () => { const d = 0.3; for (const x of [X - 0.012, X - d]) for (const z of [A, Z - 0.02]) B(0.018, 1.6, 0.018, blk, x, 0.8, z); for (const y of [0.55, 0.9, 1.25, 1.58]) { board(y, A - 0.008, Z - 0.012, d); for (const z of [A, Z - 0.02]) B(d, 0.014, 0.014, blk, X - d / 2, y - 0.007, z); } books(0.572, A + 0.03, 9, d, 0.26); bin(0.922, C, 0.34, d); stack(1.272, A + 0.15, d); cup(1.272, Z - 0.1, d); pot(1.602, C, d); },
+    () => { const L0 = -1.15; for (const z of [L0 + 0.12, C - 0.03, Z - 0.05]) B(0.014, 1.0, 0.024, blk, X - 0.007, 1.1, z); for (const y of [0.7, 1.0, 1.3, 1.58]) { const a = y === 0.7 || y === 1.3 ? A : L0; board(y, a, Z, 0.24, wal, 0.024); for (const z of [L0 + 0.12, C - 0.03, Z - 0.05]) if (z > a) B(0.22, 0.012, 0.012, blk, X - 0.11, y - 0.006, z); } books(0.724, A + 0.03, 13, 0.24); bin(1.024, -0.98, 0.3, 0.24); books(1.024, -0.72, 6, 0.24); pot(1.024, Z - 0.1, 0.24); stack(1.324, C, 0.24); books(1.604, L0 + 0.03, 8, 0.24, 0.21); cup(1.604, Z - 0.12, 0.24); },
+    () => { const yT = 1.6; for (const z of [A, Z - 0.02]) { rod([X - 0.34, 0, z], [X - 0.03, yT, z], 0.011, blk, g); rod([X - 0.03, 0, z], [X - 0.03, yT, z], 0.009, blk, g); } [[0.56, 0.24], [0.88, 0.2], [1.2, 0.15], [1.5, 0.1]].forEach(([y, d], i) => { board(y, A + 0.01, Z - 0.03, d + 0.02, wal); if (i === 0) bin(y + T, C, 0.34, d); if (i === 1) { books(y + T, A + 0.03, 12, d); } if (i === 2) { stack(y + T, C, d + 0.02); } if (i === 3) pot(y + T, C, d); }); },
+    () => { const d = 0.3; for (const x of [X - 0.012, X - d]) for (const z of [A, Z - 0.02]) B(0.018, 1.6, 0.018, blk, x, 0.8, z); for (const y of [0.55, 0.9, 1.25, 1.58]) { board(y, A - 0.008, Z - 0.012, d); for (const z of [A, Z - 0.02]) B(d, 0.014, 0.014, blk, X - d / 2, y - 0.007, z); } books(0.572, A + 0.03, 13, d, 0.26); bin(0.922, C, 0.34, d); stack(1.272, A + 0.15, d); cup(1.272, Z - 0.1, d); pot(1.602, C, d); },
     () => { const d = 0.3, h = 1.6; mesh(rbox(d, h, Z - A, 0.004), wal, X - d / 2, h / 2, C, g); for (const [y, q] of [[0.03, 0.75], [0.79, 0.78]]) B(0.016, q, Z - A - 0.008, wal, X - d - 0.008, y + q / 2, C); B(0.014, 0.22, 0.012, blk, X - d - 0.024, 1.0, Z - 0.05); B(0.014, 0.12, 0.012, blk, X - d - 0.024, 0.68, Z - 0.05); pot(h, C, d); },
-    () => { const y = tower(0.0, 1.595, A, Z, 0.3, 5); bin(y[1], C, 0.35, 0.3); books(y[2], A + 0.03, 10, 0.3, 0.25); stack(y[3], A + 0.15, 0.3); cup(y[3], Z - 0.09, 0.3); books(y[4], A + 0.03, 6, 0.3, 0.24); pot(y[4], Z - 0.11, 0.3); },
+    () => { const y = tower(0.0, 1.595, A, Z, 0.3, 5); bin(y[1], C, 0.35, 0.3); books(y[2], A + 0.03, 14, 0.3, 0.25); stack(y[3], A + 0.15, 0.3); cup(y[3], Z - 0.09, 0.3); books(y[4], A + 0.03, 9, 0.3, 0.24); pot(y[4], Z - 0.11, 0.3); },
   ];
   const INFO = [
     ['Étagères courtes', 'Simple et léger. Mur à percer.'],
