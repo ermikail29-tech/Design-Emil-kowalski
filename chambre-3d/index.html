@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Le coin bureau existe en trois ambiances, à changer avec les boutons du bas : noyer et blanc (conseillée : étagère à 1,80 m pour que le bureau puisse monter, mur nu derrière le lit), noir et noyer, noyer et taupe. Le lit gris ne change pas. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
+<li>Le coin bureau existe en deux ambiances, à changer avec les boutons du bas : noir et noyer, noyer et taupe. Le lit gris ne change pas. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Les produits à acheter seront choisis une fois les couleurs validées.</small>
@@ -69,8 +69,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><button id="cx" aria-label="Fermer">×</button></div>
 <div class="tools"><button id="night" aria-pressed="false">Soir</button><button id="edit" aria-pressed="false">Modifier</button><button id="rot" hidden disabled>Pivoter 90°</button><button id="rst" hidden>Remettre</button></div>
 <div class="tools" id="looks" role="group" aria-label="Ambiance du coin bureau">
-<button data-k="archi" aria-pressed="true">Noyer et blanc (conseillé)</button>
-<button data-k="noir" aria-pressed="false">Noir et noyer</button>
+<button data-k="noir" aria-pressed="true">Noir et noyer</button>
 <button data-k="b" aria-pressed="false">Noyer et taupe</button>
 </div>
 <nav aria-label="Points de vue">
@@ -387,9 +386,8 @@ const bedSlats = group(G.far);
 mesh(box(W, 1.2, 0.009), std('#1f2022', { roughness: 1, name: 'backing' }), 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
 for (let k = 0; k < 61; k++) mesh(box(0.027, 1.2, 0.013), slatMat, -1.2 + k * 0.04, 0.6, -L / 2 + 0.0155, bedSlats);
 mesh(box(W, 0.03, 0.04), slatMat, 0, 1.215, -L / 2 + 0.02, bedSlats);
-const bedRail = mesh(box(W, 0.03, 0.04), std('#d5cfc7', { roughness: 0.95, name: 'wall' }), 0, 1.215, -L / 2 + 0.02, G.far); // without slats: a slim batten painted like the wall hides the LED
 tag(bedSlats, 'Lattes derrière le lit', 'Les mêmes lattes que derrière le bureau, sur 1,20 m de haut : deux panneaux 240 × 60 coupés en deux. Une baguette de la même couleur cache la LED 2700 K.');
-tag(slats, 'Lattes Walleu noyer, feutre noir', 'Un seul panneau 240 × 60 suffit : deux morceaux côte à côte font 120 cm de large, du plateau jusqu’à l’étagère. Le feutre calme l’écho.');
+tag(slats, 'Lattes Walleu noyer, feutre noir', 'Un panneau 240 × 60 coupé en trois morceaux de 80 cm ; deux morceaux côte à côte font 120 × 80 derrière le bureau. Le feutre calme l’écho.');
 
 // MSI MAG 272QP QD-OLED X24 on a white BONTEC gas-spring arm, clamped to the back edge of the walnut board through the open hatch: no drilling. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
 const mon = group(desk, 0, 0, DD / 2 - 0.165, -Math.PI / 2), MY = 1.15;
@@ -561,10 +559,9 @@ $('night').addEventListener('click', () => { night = !night; $('night').setAttri
 // ---------- decor from the research: black shelf + prints + plant above the slats, print above the bed ----------
 const shelfG = group(G.right);
 mesh(box(0.2, 0.04, 1.2), std('#eceae5', { roughness: 0.55, name: 'shelf' }), W / 2 - 0.1, 1.575, DZ, shelfG); // LAMO 120 x 20 x 4, solid ash, white, hidden brackets
-const shelfLed = group(G.right);
-mesh(box(0.012, 0.01, 1.1), warm, W / 2 - 0.18, 1.55, DZ, shelfLed).castShadow = false; // warm 2700 K LED under the lip, grazing the slats
-halo(1.2, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], shelfLed);
-tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Bord droit. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Dessus : des livres, un seul objet au milieu et la plante.');
+mesh(box(0.012, 0.01, 1.1), warm, W / 2 - 0.18, 1.55, DZ, G.right).castShadow = false; // warm 2700 K LED under the lip, grazing the slats
+halo(1.2, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], G.right);
+tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Bord droit. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Dessus : des livres et la plante, avec l’horloge au mur, au-dessus.');
 const leafMats = ['#3d5a3a', '#587a4c'].map(c => std(c, { roughness: 0.8 })), leafG = new THREE.SphereGeometry(1, 8, 6);
 const plant = group(G.right);
 const potMat = std('#e4e2dd', { roughness: 0.7, name: 'pot' }); // LE TAUCI, 17 x 13.5 cm on its saucer
@@ -579,7 +576,7 @@ for (let st = 0; st < 6; st++) {
   }
 }
 tag(plant, 'Pothos artificiel Der Rose, pot LE TAUCI 17 cm', 'La seule touche de vert de la pièce. Artificiel : ni arrosage ni lumière à prévoir. Les tiges font 86 cm : pose-en une partie sur l’étagère ou raccourcis-les pour ne pas cacher l’écran.');
-// shelf decor: books between two metal bookends on the left, one low object in the middle (clock or vase, picked by setLook)
+// shelf decor: books between two metal bookends on the left, a low vase in the middle for the taupe look
 const books = group(G.right), SX = W / 2 - 0.1, ST = 1.595;
 const endMat = std('#18191b', { roughness: 0.5, name: 'end' });
 for (const [z, out] of [[-0.53, 1], [-0.36, -1]]) {
@@ -591,14 +588,40 @@ let bz = DZ - 0.528;
   mesh(box(0.14, h, t), std('#ffffff', { roughness: 0.75, name }), SX, ST + h / 2, bz + t / 2, books); bz += t + 0.0005;
 });
 tag(books, 'Livres et serre-livres en métal', 'Cinq livres tenus par une paire de serre-livres de 14 cm. Garde deux ou trois couleurs : elles reprennent celles du coin bureau.');
-const clock = group(G.right, SX, ST + 0.0595, DZ + 0.02, -Math.PI / 2); // Driini, 11.9 x 11.9 x 4.1 cm
-mesh(rbox(0.119, 0.119, 0.041, 0.01), std('#1a1b1d', { roughness: 0.8 }), 0, 0, 0, clock);
-mesh(box(0.098, 0.098, 0.001), std('#26272a', { roughness: 0.9 }), 0, 0, 0.0208, clock);
-const rose = std('#c98d74', { roughness: 0.4, metalness: 0.5 });
-for (let k = 0; k < 4; k++) mesh(box(k % 2 ? 0.012 : 0.004, k % 2 ? 0.004 : 0.012, 0.002), rose, [0, 0.038, 0, -0.038][k], [0.038, 0, -0.038, 0][k], 0.022, clock);
-mesh(box(0.005, 0.026, 0.002), rose, -0.009, 0.008, 0.023, clock).rotation.z = 0.85;
-mesh(box(0.004, 0.036, 0.002), rose, 0.012, 0.011, 0.0235, clock).rotation.z = -0.85;
-tag(clock, 'Horloge Driini noire, 12 × 12', 'Silencieuse, noir mat avec des aiguilles or rose qui rappellent le noyer. Assez basse pour garder du vide au-dessus de l’écran.');
+// wall clocks above the shelf, one per look; the dial is drawn on a canvas, 512 px across
+const dial = (d, ink, paint) => {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 512;
+  g.fillStyle = d; g.fillRect(0, 0, 512, 512); g.fillStyle = g.strokeStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineCap = 'round';
+  for (let h = 1; h <= 12; h++) paint(g, h, 256 + Math.sin(h * Math.PI / 6) * 205, 256 - Math.cos(h * Math.PI / 6) * 205, h * Math.PI / 6);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 });
+};
+const hands = (g, m, y, z, r) => [[-Math.PI / 3 + 0.09, r * 0.5, 0.006], [Math.PI / 3, r * 0.74, 0.0045]].forEach(([a, l, w], k) => { // 10:10
+  mesh(box(w, l, 0.002), m, Math.sin(a) * l * 0.42, y + Math.cos(a) * l * 0.42, z + k * 0.002, g).rotation.z = -a;
+});
+const onWall = y => group(G.right, W / 2, y, DZ + 0.02, -Math.PI / 2);
+const clockN = onWall(1.99); { // Decoray Eclissi, 40 x 20 x 5 cm
+  const pill = r => { const p = new THREE.Path(); p.absarc(0, 0.1, r, 0, Math.PI); p.absarc(0, -0.1, r, Math.PI, 2 * Math.PI); p.closePath(); return p; };
+  const band = new THREE.Shape(pill(0.1).getPoints(40)); band.holes.push(pill(0.0965));
+  const black = std('#1b1c1e', { roughness: 0.6 }), gold = std('#c39a5b', { roughness: 0.35, metalness: 0.6 });
+  mesh(new THREE.ExtrudeGeometry(band, { depth: 0.05, bevelEnabled: false, curveSegments: 40 }), black, 0, 0, 0, clockN);
+  mesh(new THREE.CylinderGeometry(0.0965, 0.0965, 0.02, 48), black, 0, 0.1, 0.02, clockN).rotation.x = Math.PI / 2;
+  mesh(new THREE.CircleGeometry(0.095, 48), dial('#1f2022', '#c9a063', (g, h, x, y) => {
+    if (h % 3 === 0) { g.font = '56px sans-serif'; g.fillText(h, x, y); } else { g.lineWidth = 4; g.beginPath(); g.arc(x, y, 7, 0, 7); g.stroke(); }
+  }), 0, 0.1, 0.0305, clockN);
+  hands(clockN, gold, 0.1, 0.032, 0.085);
+  mesh(box(0.0025, 0.1, 0.0025), gold, 0, -0.04, 0.02, clockN);
+  mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.004, 32), gold, 0, -0.1, 0.02, clockN).rotation.x = Math.PI / 2;
+}
+tag(clockN, 'Horloge murale Decoray Eclissi, 40 × 20', 'Accrochée au mur, au-dessus du milieu de l’étagère. Noir mat avec un balancier doré qui répond au noyer. Mouvement silencieux.');
+const clockB = onWall(2.0); { // Cander Berlin MNU 2625 V, 25 cm
+  mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.012, 64), std('#f1f0ec', { roughness: 0.8 }), 0, 0, 0.02, clockB).rotation.x = Math.PI / 2;
+  mesh(new THREE.CircleGeometry(0.124, 64), dial('#f4f3ef', '#c2a076', (g, h, x, y, a) => {
+    if (h % 3 === 0) { g.font = '58px sans-serif'; g.fillText(h, x, y); } else { g.lineWidth = 8; g.beginPath(); g.moveTo(x, y); g.lineTo(x - Math.sin(a) * 40, y + Math.cos(a) * 40); g.stroke(); }
+  }), 0, 0, 0.0265, clockB);
+  hands(clockB, std('#c2a076', { roughness: 0.7 }), 0, 0.028, 0.115);
+}
+tag(clockB, 'Horloge murale Cander Berlin blanche, 25 cm', 'Accrochée au mur, au-dessus du milieu de l’étagère. Aiguilles et chiffres en chêne massif, mouvement silencieux.');
 const vase = group(G.right);
 mesh(new THREE.LatheGeometry([[0, 0], [0.04, 0], [0.043, 0.004], [0.029, 0.15], [0.027, 0.152], [0.024, 0.148], [0.034, 0.02]].map(p => new THREE.Vector2(...p)), 40), std('#d9cbb9', { roughness: 0.9, side: THREE.DoubleSide }), SX, ST, DZ + 0.02, vase);
 tag(vase, 'Vase en céramique beige, 15 cm', 'Il reste vide ou avec une seule branche sèche. Beige mat, entre le noyer de l’étagère et le gris-beige du mur.');
@@ -851,8 +874,6 @@ camera.aspect = host.clientWidth / host.clientHeight;
 const light = { metal: '#eceae5', felt: '#a9aba7', arm: '#eeeeec', weave: '#a4a5a9', band: '#96979b', frame: '#eceef0', chrome: '#c4c7cc', rib: '#c9ccd0', pivot: '#c3c6ca', pad: '#75818d', pot: '#e4e2dd' };
 const WHITE = ['Sihoo Doro C300 Pro V2 blanche avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc'];
 const LOOKS = {
-  archi: { mat: { ...light, top: 'w#6a5038', slat: 'w#6c5b4c', backing: '#1f2022', wall: '#d5cfc7', col: 'w#6a5038', shelf: 'w#6a5038', end: '#eceae5', bk0: '#d9cdbb', bk1: '#f0ece4', bk2: '#a39685' },
-    names: [...WHITE, 'Bureau IKEA MITTZON 120 × 60, noyer / blanc', 'Lattes Walleu noyer, feutre noir', 'Étagère noyer 120, posée à 1,80 m', 'Colonne Tylko noyer 40 × 32 × 160'] },
   noir: { mat: { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', chrome: '#7b7e84', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#2b2a28', top: 'w#6a5038', slat: 'w#6c5b4c', backing: '#1f2022', wall: '#cac0b7', col: 'w#6a5038', shelf: '#18191b', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248' },
     names: ['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Lattes Walleu noyer, feutre noir', 'Étagère LAMO 120 × 20, noire', 'Colonne Tylko noyer 40 × 32 × 160'] },
   b: { mat: { ...light, top: 'w#6a5038', slat: '#9d978f', backing: '#1f2022', wall: '#d5cfc7', col: 'w#6a5038', shelf: 'w#6a5038', end: '#eceae5', bk0: '#d9cdbb', bk1: '#f0ece4', bk2: '#a39685' },
@@ -868,17 +889,12 @@ function setLook(k) {
     m.needsUpdate = true;
   });
   [chair, mon, desk, slats, shelfG, colO].forEach((o, i) => { o.userData.label.name = LOOKS[k].names[i]; });
-  const archi = k === 'archi'; // shelf top at 1.80 m: the monitor clears it with the desk raised to about 1.19 m
-  clock.visible = k === 'noir'; vase.visible = !clock.visible;
-  bedSlats.visible = !archi; bedRail.visible = archi;
-  for (const g of [shelfG, shelfLed, plant, books, vase]) g.position.y = archi ? 0.205 : 0;
-  vase.position.z = archi ? -0.27 : 0; // next to the books, the middle stays empty
-  slats.scale.y = archi ? 1.25 : 1; slats.position.y = archi ? -0.19 : 0; // 0.76 to 1.76 m instead of 1.56
+  clockN.visible = k === 'noir'; clockB.visible = vase.visible = k === 'b';
   select(null); // an open card would keep the previous palette's title
   for (const b of $('looks').children) b.setAttribute('aria-pressed', b.dataset.k === k);
 }
 $('looks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shrink(); setLook(b.dataset.k); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } });
-setLook('archi');
+setLook('noir');
 
 const [p0, t0] = view('ensemble');
 camera.position.copy(p0);
