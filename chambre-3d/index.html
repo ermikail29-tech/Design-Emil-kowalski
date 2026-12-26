@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI 26,5″ sur bras Invision fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Quatre couleurs, les mêmes au bureau et au lit : blanc chaud (murs, draps, tapis), noyer (bureau, lattes derrière le bureau, colonne, placard, porte), gris (lit, couverture) et noir (écran, pieds du bureau, étagère), avec la chaise en blanc et gris clair ; derrière le lit, des lattes beige doux font le passage entre le mur et le gris. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
+<li>Quatre couleurs, les mêmes au bureau et au lit : blanc chaud (murs, draps, tapis), noyer (bureau, lattes derrière le bureau, colonne, placard, porte), gris (lit, couverture) et noir (écran, chaise) ; derrière le lit, des lattes beige doux font le passage entre le mur et le gris. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère noire avec une plante, une colonne en noyer entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Les produits à acheter seront choisis une fois les couleurs validées.</small>
@@ -421,15 +421,15 @@ mesh(rbox(0.05, 0.385, 0.25, 0.012), M.black, 0, 0.2175, 0, ps5); // PS5: black 
 for (const sx of [-1, 1]) mesh(rbox(0.03, 0.39, 0.26, 0.014), M.white, sx * 0.04, 0.22, 0, ps5);
 tag(ps5, 'PlayStation 5 sur le support vertical Sony', "Sous le bureau, côté lit, contre le mur : rien sur le plateau. Le HDMI et l'alimentation montent dans le passe-câbles jusqu'au bras d'écran ; laissez assez de câble pour que le bureau monte. Gardez 10 cm d'air autour pour la ventilation.");
 
-// Sihoo Doro C300 Pro V2, white, with footrest: shapes read off the product photos, sizes from the spec sheet (seat 52 cm, base Ø 70 cm), facing the desk
+// Sihoo Doro C300 Pro V2, black, with footrest: shapes read off the product photos, sizes from the spec sheet (seat 52 cm, base Ø 70 cm), facing the desk
 const chair = group(scene, DX - DD / 2 - 0.22, 0, DZ, Math.PI / 2);
 const weave = document.createElement('canvas'); weave.width = weave.height = 64;
-{ const c = weave.getContext('2d'); c.fillStyle = '#a4a5a9'; c.fillRect(0, 0, 64, 64); c.globalCompositeOperation = 'destination-out';
+{ const c = weave.getContext('2d'); c.fillStyle = '#26272b'; c.fillRect(0, 0, 64, 64); c.globalCompositeOperation = 'destination-out';
   for (const [x, y] of [[16, 16], [48, 48], [48, -16], [-16, 48], [80, 16], [16, 80]]) { c.beginPath(); c.ellipse(x, y, 12, 9, 0, 0, TAU); c.fill(); } }
 const weaveTex = tex(weave, [1, 1]); weaveTex.wrapS = weaveTex.wrapT = THREE.RepeatWrapping;
 const chairMesh = std('#ffffff', { map: weaveTex, roughness: 0.95, transparent: true, side: THREE.DoubleSide, depthWrite: false });
-const chairBand = std('#96979b', { roughness: 0.95, side: THREE.DoubleSide }), frameWhite = std('#eceef0', { roughness: 0.38 }), casterBlack = std('#17181a', { roughness: 0.4 });
-const chrome = std('#c4c7cc', { metalness: 0.9, roughness: 0.2 }), silver = std('#c9ccd1', { metalness: 0.85, roughness: 0.25 });
+const chairBand = std('#1b1c1f', { roughness: 0.95, side: THREE.DoubleSide }), frameBlack = std('#131416', { roughness: 0.38 });
+const darkChrome = std('#7b7e84', { metalness: 0.9, roughness: 0.2 }), silver = std('#c9ccd1', { metalness: 0.85, roughness: 0.25 });
 const v3 = p => new THREE.Vector3(...p);
 const tube = (pts, r, m, parent, closed = false) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(v3), closed), closed ? 96 : 28, r, 10, closed), m, 0, 0, 0, parent);
 // curved panel: see-through weave inside, dense woven band around it, moulded rim. low = width at the bottom / width at the top; bend(x, y) gives the depth; dip lowers the middle of the top edge
@@ -447,30 +447,30 @@ const panel = (w, h, low, bend, rim, parent, { band = 0.78, dip = 0, n = 3.2 } =
     return mesh(g, m, 0, 0, 0, parent);
   };
   ringMesh(0, band, 10, chairMesh); ringMesh(band, 1, 4, chairBand);
-  tube(Array.from({ length: 48 }, (_, k) => at(k / 48 * TAU, 1)), rim, frameWhite, parent, true);
+  tube(Array.from({ length: 48 }, (_, k) => at(k / 48 * TAU, 1)), rim, frameBlack, parent, true);
 };
 // base: five arched arms, twin-wheel casters
 for (let i = 0; i < 5; i++) {
   const leg = group(chair); leg.rotation.y = i / 5 * TAU + Math.PI / 2;
-  for (const dz of [-0.009, 0.009]) tube([[0.02, 0.125, dz * 1.6], [0.15, 0.118, dz * 1.3], [0.26, 0.092, dz], [0.322, 0.066, dz * 0.7]], 0.0135, chrome, leg);
-  mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.03, 10), chrome, 0.322, 0.055, 0, leg);
+  for (const dz of [-0.009, 0.009]) tube([[0.02, 0.125, dz * 1.6], [0.15, 0.118, dz * 1.3], [0.26, 0.092, dz], [0.322, 0.066, dz * 0.7]], 0.0135, darkChrome, leg);
+  mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.03, 10), darkChrome, 0.322, 0.055, 0, leg);
   for (const dz of [-0.015, 0.015]) {
-    mesh(new THREE.CylinderGeometry(0.029, 0.029, 0.018, 24), casterBlack, 0.322, 0.029, dz, leg).rotation.x = Math.PI / 2;
+    mesh(new THREE.CylinderGeometry(0.029, 0.029, 0.018, 24), frameBlack, 0.322, 0.029, dz, leg).rotation.x = Math.PI / 2;
     mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.0195, 24), std('#4a4c51', { roughness: 0.5 }), 0.322, 0.029, dz, leg).rotation.x = Math.PI / 2;
   }
 }
-mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.1, 24), chrome, 0, 0.12, 0, chair);
-mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.08, 20), chrome, 0, 0.2, 0, chair);
-mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.16, 16), frameWhite, 0, 0.29, 0, chair);
+mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.1, 24), darkChrome, 0, 0.12, 0, chair);
+mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.08, 20), darkChrome, 0, 0.2, 0, chair);
+mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.16, 16), frameBlack, 0, 0.29, 0, chair);
 // mechanism and seat: waterfall front edge, sides slightly raised at the back
-mesh(rbox(0.2, 0.075, 0.24, 0.02, 4), frameWhite, 0, 0.385, 0, chair);
-mesh(rbox(0.43, 0.035, 0.38, 0.016), frameWhite, 0, 0.428, -0.015, chair);
+mesh(rbox(0.2, 0.075, 0.24, 0.02, 4), frameBlack, 0, 0.385, 0, chair);
+mesh(rbox(0.43, 0.035, 0.38, 0.016), frameBlack, 0, 0.428, -0.015, chair);
 const seat = group(chair, 0, 0.47, 0); seat.rotation.x = -Math.PI / 2; // the panel's top edge is the back of the seat, its depth axis points up
 panel(0.515, 0.46, 1, (x, y) => 0.45 * x * x * (0.6 + y * 1.6) - 2.6 * Math.max(0, -y - 0.09) ** 2, 0.015, seat, { band: 0.88, n: 3.6 });
 // wide J-shaped spine from under the seat up to mid-back, ribbed plate on its rear face
 const J = new THREE.Shape(); J.moveTo(-0.04, 0.37); J.quadraticCurveTo(-0.35, 0.36, -0.368, 0.6); J.lineTo(-0.358, 0.88); J.quadraticCurveTo(-0.345, 0.925, -0.33, 0.88); J.lineTo(-0.33, 0.62); J.quadraticCurveTo(-0.315, 0.41, -0.04, 0.41);
-mesh(new THREE.ExtrudeGeometry(J, { depth: 0.08, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.012, bevelSegments: 4, curveSegments: 20 }), frameWhite, 0.04, 0, 0, chair).rotation.y = -Math.PI / 2;
-for (let k = -3; k <= 3; k++) mesh(rbox(0.005, 0.25 - Math.abs(k) * 0.012, 0.006, 0.002), std('#c9ccd0', { roughness: 0.3 }), k * 0.0125, 0.74, -0.375, chair).rotation.x = 0.035;
+mesh(new THREE.ExtrudeGeometry(J, { depth: 0.08, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.012, bevelSegments: 4, curveSegments: 20 }), frameBlack, 0.04, 0, 0, chair).rotation.y = -Math.PI / 2;
+for (let k = -3; k <= 3; k++) mesh(rbox(0.005, 0.25 - Math.abs(k) * 0.012, 0.006, 0.002), std('#2c2d31', { roughness: 0.3 }), k * 0.0125, 0.74, -0.375, chair).rotation.x = 0.035;
 // back, lumbar pad and headrest
 const back = group(chair, 0, 0.86, -0.25); back.rotation.x = -0.12;
 panel(0.52, 0.48, 0.84, (x, y) => 0.7 * x * x - 0.35 * y * y, 0.014, back, { band: 0.84, n: 4.4 });
@@ -478,23 +478,23 @@ const lumbar = group(back, 0, -0.215, 0.045); lumbar.rotation.x = 0.1;
 panel(0.49, 0.225, 0.92, (x, y) => 0.95 * x * x - 1.2 * y * y, 0.012, lumbar, { band: 0.74, n: 2.9 });
 const head = group(back, 0, 0.345, 0.045); head.rotation.x = 0.12;
 panel(0.35, 0.18, 0.9, (x, y) => 1.5 * x * x - 1.5 * y * y, 0.013, head, { band: 0.76, dip: 0.009, n: 3.4 });
-tube([[0, 0.15, -0.012], [0, 0.17, -0.05], [0, 0.24, -0.078], [0, 0.31, -0.07], [0, 0.345, 0.025]], 0.017, frameWhite, back); // headrest neck
-mesh(rbox(0.12, 0.022, 0.02, 0.008), frameWhite, 0, 0.345, 0.028, back);
-mesh(rbox(0.08, 0.1, 0.09, 0.02), frameWhite, 0, -0.03, -0.045, back); // back to spine
+tube([[0, 0.15, -0.012], [0, 0.17, -0.05], [0, 0.24, -0.078], [0, 0.31, -0.07], [0, 0.345, 0.025]], 0.017, frameBlack, back); // headrest neck
+mesh(rbox(0.12, 0.022, 0.02, 0.008), frameBlack, 0, 0.345, 0.028, back);
+mesh(rbox(0.08, 0.1, 0.09, 0.02), frameBlack, 0, -0.03, -0.045, back); // back to spine
 tube([[-0.2, -0.17, 0.06], [-0.13, -0.225, 0.0], [0, -0.245, -0.03], [0.13, -0.225, 0.0], [0.2, -0.17, 0.06]], 0.0095, silver, back); // metal arc behind the lumbar pad
 // armrests: curved carrier from under the seat, collar, pivot, soft pad
 for (const sx of [-1, 1]) {
-  tube([[sx * 0.08, 0.395, -0.09], [sx * 0.22, 0.385, -0.09], [sx * 0.292, 0.41, -0.085], [sx * 0.305, 0.48, -0.08]], 0.018, frameWhite, chair);
+  tube([[sx * 0.08, 0.395, -0.09], [sx * 0.22, 0.385, -0.09], [sx * 0.292, 0.41, -0.085], [sx * 0.305, 0.48, -0.08]], 0.018, frameBlack, chair);
   mesh(new THREE.CylinderGeometry(0.0205, 0.0205, 0.006, 20), silver, sx * 0.305, 0.485, -0.08, chair);
-  tube([[sx * 0.305, 0.485, -0.08], [sx * 0.306, 0.56, -0.08], [sx * 0.303, 0.63, -0.075], [sx * 0.292, 0.668, -0.045]], 0.0195, frameWhite, chair);
-  mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.046, 20), std('#c3c6ca', { metalness: 0.3, roughness: 0.4 }), sx * 0.3, 0.645, -0.068, chair).rotation.z = Math.PI / 2;
-  const pad = mesh(new THREE.CapsuleGeometry(0.048, 0.17, 8, 24), std('#75818d', { roughness: 0.6 }), sx * 0.287, 0.69, -0.015, chair); pad.rotation.x = Math.PI / 2; pad.scale.z = 0.36;
+  tube([[sx * 0.305, 0.485, -0.08], [sx * 0.306, 0.56, -0.08], [sx * 0.303, 0.63, -0.075], [sx * 0.292, 0.668, -0.045]], 0.0195, frameBlack, chair);
+  mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.046, 20), std('#55575c', { metalness: 0.5, roughness: 0.4 }), sx * 0.3, 0.645, -0.068, chair).rotation.z = Math.PI / 2;
+  const pad = mesh(new THREE.CapsuleGeometry(0.048, 0.17, 8, 24), std('#1a1b1d', { roughness: 0.6 }), sx * 0.287, 0.69, -0.015, chair); pad.rotation.x = Math.PI / 2; pad.scale.z = 0.36;
 }
 // footrest folded under the front of the seat
 const foot = group(chair, 0, 0.335, 0.165); foot.rotation.x = -0.95;
 panel(0.4, 0.15, 0.92, (x, y) => 0.5 * x * x + 2 * y * y, 0.011, foot, { band: 0.72, n: 3 });
-for (const sx of [-1, 1]) tube([[sx * 0.13, 0.405, 0.03], [sx * 0.13, 0.4, 0.09], [sx * 0.135, 0.378, 0.112]], 0.012, frameWhite, chair);
-tag(chair, 'Sihoo Doro C300 Pro V2 avec repose-pieds', "Blanche, maille gris clair aérée, accoudoirs gris bleuté, pied chromé, repose-pieds qui se replie sous l'assise. Appui-tête large, soutien lombaire qui suit le dos, assise réglable en profondeur, accoudoirs 8D. Garantie 3 ans. Elle roule sur le bord du tapis. Environ 60 cm entre la chaise et le lit : on se lève sans le toucher.");
+for (const sx of [-1, 1]) tube([[sx * 0.13, 0.405, 0.03], [sx * 0.13, 0.4, 0.09], [sx * 0.135, 0.378, 0.112]], 0.012, frameBlack, chair);
+tag(chair, 'Sihoo Doro C300 Pro V2 avec repose-pieds', "Noire, dossier et assise en maille aérée, pied en métal foncé, repose-pieds qui se replie sous l'assise. Appui-tête large, soutien lombaire qui suit le dos, assise réglable en profondeur, accoudoirs 8D. Garantie 3 ans. Elle roule sur le bord du tapis. Environ 60 cm entre la chaise et le lit : on se lève sans le toucher.");
 
 // ---------- rug ----------
 const rug = group(scene, -W / 2 + 0.01 + 0.8, 0, 0.1); // 230×160 along the window wall: z -1.05..1.25, so ~55 cm sit under the bed
