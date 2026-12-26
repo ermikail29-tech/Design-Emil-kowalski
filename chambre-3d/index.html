@@ -58,7 +58,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Pièce 2,45 × 3,46 m, porte 62 cm (à mesurer), fenêtre 116 cm, placard 128 cm : votre plan.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
-<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
+<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris sur le plateau, quatre combinaisons noir et blanc à essayer avec les boutons du bas.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau existe en deux ambiances, à changer avec les boutons du bas : noir et noyer, noyer et taupe. Le lit gris ne change pas. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
@@ -71,6 +71,12 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <div class="tools" id="looks" role="group" aria-label="Ambiance du coin bureau">
 <button data-k="noir" aria-pressed="true">Noir et noyer</button>
 <button data-k="b" aria-pressed="false">Noyer et taupe</button>
+</div>
+<div class="tools" id="gear" role="group" aria-label="Couleur du clavier et de la souris">
+<button data-g="nn" aria-pressed="true">Clavier et souris noirs</button>
+<button data-g="bb" aria-pressed="false">Clavier et souris blancs</button>
+<button data-g="nb" aria-pressed="false">Clavier noir, souris blanche</button>
+<button data-g="bn" aria-pressed="false">Clavier blanc, souris noire</button>
 </div>
 <nav aria-label="Points de vue">
 <button data-v="ensemble" aria-pressed="true">Vue d'ensemble</button>
@@ -412,6 +418,60 @@ mesh(rbox(0.012, 0.355, 0.608, 0.004), M.black, -0.055, MY, 0, mon);
 mesh(new THREE.PlaneGeometry(0.59, 0.334), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.3 }), -0.062, MY, 0, mon).rotation.y = -Math.PI / 2;
 tag(mon, 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc', "Écran 26,5″ 1440p 240 Hz, sur un bras à ressort à gaz. Pincé sans percer sur le bord arrière du plateau en noyer, au centre, par la trappe de la bande arrière (couvercle enlevé). Il monte et descend avec le bureau.");
 
+// Gamakay TK75HE V2 (330 × 143 mm, 75 % ANSI) and Logitech G502 X Lightspeed (131 × 79 × 41 mm), both turned to face the user: +x is the user's right, +z comes toward them. setGear colours them.
+const U = 0.01905, KW = 16.25 * U, KD = 6.25 * U;
+const kb = group(desk, 0.04, 0.7575, -0.15, Math.PI), kbIn = group(kb, 0, 0.0185, 0);
+kbIn.rotation.x = 0.07;
+mesh(rbox(0.33, 0.024, 0.143, 0.006), std('#17181a', { roughness: 0.55, name: 'kcase' }), 0, 0, 0, kbIn);
+const caps = [], put = (row, x, list) => { for (const k of list.split(' ')) { const [t, w = 1] = k.split('|'); if (t !== '_') caps.push([t, x, row, +w]); x += +w; } };
+put(0, 0, 'ESC _|.25 F1 F2 F3 F4 _|.25 F5 F6 F7 F8 _|.25 F9 F10 F11 F12 _|.25 DEL');
+put(1.25, 0, '` 1 2 3 4 5 6 7 8 9 0 - = ←|2 _|.25 HOME');
+put(2.25, 0, 'TAB|1.5 Q W E R T Y U I O P [ ] \\|1.5 _|.25 PGUP');
+put(3.25, 0, "CAPS|1.75 A S D F G H J K L ; ' ENTER|2.25 _|.25 PGDN");
+put(4.25, 0, 'SHIFT|2.25 Z X C V B N M , . / SHIFT|1.75 _|.25 ↑');
+put(5.25, 0, 'CTRL|1.25 WIN|1.25 ALT|1.25 —|6.25 ALT FN CTRL _|.25 ← ↓ →');
+const capMesh = new THREE.InstancedMesh(rbox(U - 0.002, 0.009, U - 0.002, 0.002, 2), std('#1d1e21', { roughness: 0.6, name: 'kcap' }), caps.length);
+const lg = cv(1625, 625), lx = lg.getContext('2d'), rainbow = lx.createLinearGradient(0, 0, 1625, 0);
+[['#ff8a4a', 0], ['#ffe24a', 0.22], ['#4aff7a', 0.45], ['#4ad4ff', 0.68], ['#6a7bff', 0.85], ['#ff5ab4', 1]].forEach(([c, o]) => rainbow.addColorStop(o, c));
+lx.fillStyle = rainbow; lx.textAlign = 'center'; lx.textBaseline = 'middle';
+caps.forEach(([t, x, z, w], i) => {
+  capMesh.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3((x + w / 2) * U - KW / 2, 0.0155, (z + 0.5) * U - KD / 2), new THREE.Quaternion(), new THREE.Vector3((w * U - 0.002) / (U - 0.002), 1, 1)));
+  lx.font = `700 ${t.length > 1 ? 21 : 36}px Figtree`; lx.fillText(t, (x + w / 2) * 100, z * 100 + 42);
+});
+capMesh.castShadow = capMesh.receiveShadow = true; kbIn.add(capMesh);
+const bar = lx.createLinearGradient(0, 130, 0, 420); ['#ff5a5a', '#ffd84a', '#4aff8a', '#4a9bff', '#d45aff'].forEach((c, i) => bar.addColorStop(i / 4, c));
+lx.fillStyle = bar; lx.fillRect(1507, 130, 11, 290); // light bar beside the right-hand column
+const lgT = tex(lg), legend = mesh(new THREE.PlaneGeometry(KW, KD), std('#ffffff', { map: lgT, emissive: '#ffffff', emissiveMap: lgT, transparent: true, depthWrite: false, name: 'klegend' }), 0, 0.0203, 0, kbIn);
+legend.rotation.x = -Math.PI / 2; legend.castShadow = false;
+mesh(new THREE.CylinderGeometry(0.0088, 0.0092, 0.012, 32), std('#2a2b2e', { metalness: 0.6, roughness: 0.35, name: 'kknob' }), 15.75 * U - KW / 2, 0.017, 0.5 * U - KD / 2, kbIn);
+mesh(box(0.0165, 0.004, 0.0165), std('#0a1020', { emissive: '#26406e', emissiveIntensity: 0.5, roughness: 0.2 }), 15.75 * U - KW / 2, 0.0135, 4.75 * U - KD / 2, kbIn); // TFT screen
+tag(kb, '', '');
+
+const mouse = group(desk, -0.24, 0.7575, -0.15, Math.PI), prof = (a, t) => { const x = t * (a.length - 1), i = Math.min(a.length - 2, x | 0), k = x - i, s = k * k * (3 - 2 * k); return a[i] + (a[i + 1] - a[i]) * s; };
+const shell = new THREE.PlaneGeometry(1, 1, 48, 60), sp = shell.attributes.position; // lofted half shell: u goes from the thumb side over the top, v from the back to the front
+for (let i = 0; i < sp.count; i++) {
+  const a = (sp.getX(i) + 0.5) * Math.PI, t = 0.5 - sp.getY(i), end = Math.min(1, Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, t / 0.04)) ** 2)), Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, (1 - t) / 0.16)) ** 2)));
+  const c = -Math.cos(a), sn = Math.sin(a), low = 1 + (c < 0 ? 0.22 : 0.05) * (1 - sn) ** 2 * Math.sin(Math.PI * t);
+  sp.setXYZ(i, Math.sign(c) * Math.abs(c) ** 0.7 * prof([0.029, 0.033, 0.031, 0.034, 0.036, 0.032], t) * low * end, 0.002 + sn ** 0.75 * prof([0.016, 0.026, 0.035, 0.0385, 0.034, 0.022], t) * end, (t - 0.5) * 0.131);
+}
+shell.computeVertexNormals();
+const skin = ([body, side, line, logo]) => { // painted on the shell: thumb grip, button split, seams, logo
+  const c = cv(768, 1024), x = c.getContext('2d');
+  x.fillStyle = body; x.fillRect(0, 0, 768, 1024);
+  x.fillStyle = side; x.beginPath(); x.moveTo(0, 330); x.lineTo(150, 420); x.lineTo(215, 700); x.lineTo(120, 1024); x.lineTo(0, 1024); x.fill();
+  x.strokeStyle = line; x.lineWidth = 2; for (let y = 440; y < 1000; y += 13) { x.beginPath(); x.moveTo(0, y); x.lineTo(150, y + 40); x.stroke(); }
+  x.lineWidth = 6; x.beginPath(); x.moveTo(384, 0); x.lineTo(384, 430); x.moveTo(205, 0); x.lineTo(225, 380); x.lineTo(384, 450); x.lineTo(560, 380); x.lineTo(590, 0); x.stroke();
+  x.fillStyle = line; x.fillRect(340, 40, 88, 330);
+  x.strokeStyle = logo; x.lineWidth = 15; x.beginPath(); x.arc(384, 640, 40, -0.9, -TAU + 0.05, true); x.lineTo(384, 640); x.stroke();
+  return tex(c);
+};
+const SKIN = { n: skin(['#1b1c1f', '#101113', '#050506', '#4b4d52']), b: skin(['#ececeb', '#b4b6b9', '#8f9195', '#85888d']) };
+mesh(shell, std('#ffffff', { roughness: 0.5, side: THREE.DoubleSide, name: 'mshell' }), 0, 0, 0, mouse);
+mesh(new THREE.CylinderGeometry(0.0115, 0.0115, 0.0085, 32), std('#85888d', { metalness: 0.7, roughness: 0.35, name: 'mwheel' }), 0, 0.0245, -0.044, mouse).rotation.z = Math.PI / 2;
+for (const z of [-0.024, -0.013]) mesh(rbox(0.008, 0.004, 0.009, 0.0015), std('#ffffff', { roughness: 0.5, name: 'mbtn' }), 0, z < -0.02 ? 0.0345 : 0.0375, z, mouse); // DPI buttons
+for (const z of [-0.018, 0.004]) mesh(rbox(0.005, 0.007, 0.02, 0.002), std('#ffffff', { roughness: 0.5, name: 'mbtn' }), -0.0335, 0.023, z, mouse); // thumb buttons
+tag(mouse, '', '');
+
 const ps5 = group(desk, 0.4, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 mesh(rbox(0.16, 0.025, 0.3, 0.008), M.black, 0, 0.0125, 0, ps5);
 mesh(rbox(0.05, 0.385, 0.25, 0.012), M.black, 0, 0.2175, 0, ps5); // PS5: black core between two white plates
@@ -735,10 +795,11 @@ const V = {
   porte: [[1.1, 2.3, 1.68], [-0.4, 0.3, -0.5]],
   bureau: [[-0.3, 1.35, 1.29], [1.0, 0.85, 0.44]],
   lit: [[-0.6, 1.1, -1.1], [0.9, 0.95, 0.2]],
+  gear: [[0.36, 1.32, 0.68], [0.75, 0.74, 0.51]],
 };
 const view = name => {
   const [p, t] = V[name].map(a => new THREE.Vector3(...a));
-  if (name === 'ensemble' && camera.aspect < 0.8) p.sub(t).multiplyScalar(1.2).add(t);
+  if ((name === 'ensemble' || name === 'gear') && camera.aspect < 0.8) p.sub(t).multiplyScalar(1.2).add(t);
   return [p, t];
 };
 let tw = null;
@@ -900,6 +961,26 @@ function setLook(k) {
 }
 $('looks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shrink(); setLook(b.dataset.k); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } });
 setLook('noir');
+// ---------- keyboard and mouse colours: first letter keyboard, second mouse (n black, b white) ----------
+const GEAR = {
+  n: { kcase: '#17181a', kcap: '#1d1e21', kknob: '#2a2b2e', mbtn: '#232427', mwheel: '#5a5d62' },
+  b: { kcase: '#e6e6e6', kcap: '#efefef', kknob: '#a9abaf', mbtn: '#e4e4e3', mwheel: '#8f9297' },
+};
+function setGear(g) {
+  const paint = (o, c) => o.traverse(({ material: m }) => {
+    if (!m) return;
+    if (GEAR[c][m.name]) m.color.set(GEAR[c][m.name]);
+    if (m.name === 'mshell') { m.map = SKIN[c]; m.needsUpdate = true; }
+    if (m.name === 'klegend') m.opacity = c === 'n' ? 1 : 0.75;
+  });
+  paint(kb, g[0]); paint(mouse, g[1]);
+  kb.userData.label = { name: `Clavier Gamakay TK75HE V2 ${g[0] === 'n' ? 'noir' : 'blanc'}`, note: 'Format 75 %, 33 × 14 cm, sans fil, QWERTY, avec molette et petit écran.' };
+  mouse.userData.label = { name: `Souris Logitech G502 X Lightspeed ${g[1] === 'n' ? 'noire' : 'blanche'}`, note: 'Sans fil, 13 × 8 cm, repose-pouce à gauche.' };
+  select(null);
+  for (const b of $('gear').children) b.setAttribute('aria-pressed', b.dataset.g === g);
+}
+$('gear').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shrink(); setGear(b.dataset.g); press(null); fly(...view('gear')); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } });
+setGear('nn');
 
 const [p0, t0] = view('ensemble');
 camera.position.copy(p0);
