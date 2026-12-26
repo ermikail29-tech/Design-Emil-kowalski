@@ -57,10 +57,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Pièce 2,45 × 3,46 m, porte 62 cm (à mesurer), fenêtre 116 cm, placard 128 cm : votre plan.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
-<li>Écran MSI 26,5″ sur bras Invision fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
+<li>Écran MSI 26,5″ sur bras blanc fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Quatre couleurs, les mêmes au bureau et au lit : blanc chaud (murs, draps, tapis), noyer (bureau, lattes derrière le bureau, colonne, placard, porte), gris (lit, couverture, maille de la chaise) et blanc franc (chaise, pieds du bureau, bras d’écran, étagère) ; le noir ne reste que sur l’écran, la console et quelques détails ; derrière le lit, des lattes beige doux font le passage entre le mur et le gris. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère blanche avec une plante, une colonne en noyer entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère blanche, une colonne en noyer entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Les produits à acheter seront choisis une fois les couleurs validées.</small>
 </header>
@@ -559,24 +559,12 @@ let night = false, nk = 0;
 const mix = (a, b) => a + (b - a) * nk;
 $('night').addEventListener('click', () => { night = !night; $('night').setAttribute('aria-pressed', night); });
 
-// ---------- decor from the research: black shelf + prints + plant above the slats, print above the bed ----------
+// ---------- decor from the research: white shelf above the slats, print above the bed ----------
 const shelfG = group(G.right);
 mesh(box(0.2, 0.04, 1.2), deskWhite, W / 2 - 0.1, 1.575, DZ, shelfG); // LAMO 120 x 20 x 4, solid ash, white, hidden brackets
 mesh(box(0.012, 0.01, 1.1), warm, W / 2 - 0.18, 1.55, DZ, G.right).castShadow = false; // warm 2700 K LED under the lip, grazing the slats
 halo(1.2, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], G.right);
-tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Fixation invisible, bord droit, huile-cire. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Elle ne porte que la plante : le seul tableau est au-dessus du lit.');
-const leafMats = ['#3d5a3a', '#587a4c'].map(c => std(c, { roughness: 0.8 })), leafG = new THREE.SphereGeometry(1, 8, 6);
-const plant = group(G.right);
-mesh(new THREE.CylinderGeometry(0.085, 0.07, 0.15, 24), std('#e4e2dd', { roughness: 0.7 }), W / 2 - 0.1, 1.67, DZ + 0.45, plant); // pot Ø 17
-for (let st = 0; st < 6; st++) {
-  const zz = DZ + 0.45 + (rand() - 0.5) * 0.14, len = 0.18 + rand() * 0.22;
-  for (let k = 0; k < 10; k++) {
-    const t = k / 9, out = Math.min(1, t * 3);
-    const l = mesh(leafG, leafMats[k % 2], W / 2 - 0.1 - 0.11 * out, 1.75 - 0.08 * out - Math.max(0, t - 0.33) * len * 1.5, zz + (rand() - 0.5) * 0.02, plant);
-    l.scale.set(0.014, 0.03, 0.009); l.rotation.z = (rand() - 0.5) * 0.8; l.castShadow = false;
-  }
-}
-tag(plant, 'Pothos IKEA EPIPREMNUM, pot 17 cm', 'Sur l\'étagère : la seule plante et la seule touche de vert de la pièce. Le pothos pousse avec peu de lumière, supporte les oublis d\'arrosage (un arrosage par semaine ou moins) et retombe naturellement. Attention : il est toxique pour les chats et les chiens. Contrairement à ce qu\'on lit partout, une plante ne nettoie pas l\'air d\'une chambre (revue de Cummings et Waring, 2019) : pour l\'air, il faut aérer 10 minutes par jour. Elle est là pour la vue et l\'ambiance.');
+tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Fixation invisible, bord droit, huile-cire. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois.');
 const bigFrame = group(G.far, -0.145, 1.34, -L / 2 + 0.005);
 mesh(box(1.2, 0.6, 0.005), std('#ffffff', { map: tex(artCanvas('mist', 1.2, 0.6)), roughness: 0.12 }), 0, 0.3, 0.0125, bigFrame); // 5 mm glossy plexiglas, printed edge to edge, held 1 cm off the wall
 tag(bigFrame, 'Tableau 120 × 60, sans cadre', '« Forêt brumeuse en noir et blanc », plexiglas brillant imprimé jusqu’au bord, sans cadre. Il est centré sur le lit, bas à 134 cm : 10 cm au-dessus de la LED.');
@@ -607,34 +595,6 @@ pend.castShadow = false;
 tag(pend, 'Philips Hue Tento Ø 42,1 blanc', "Plafonnier plat connecté (blanc chaud à froid, variateur dans l'application), 42 cm, collé au plafond, à la prise (centre de la pièce) : avec 2,55 m de hauteur, un plafonnier plat est le bon choix, et sa vasque fermée évite l'éblouissement quand on est allongé. Ampoule 2700 K avec variateur : il ne sert qu'à circuler.");
 const pendMats = [pend.material]; // the clone made by tag(): it is the one that glows at night
 lamp('#ffb468', 1.2, 0, H - 0.3, 0);
-
-// ---------- task light: clamp desk lamp (2700 K, on the door-side end of the desk: nothing on the top) ----------
-const rod = (a, b, r, mat, parent) => {
-  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
-  const m = mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), mat, (A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2, parent);
-  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.castShadow = false;
-};
-const joint = (p, parent) => { mesh(new THREE.SphereGeometry(0.014, 12, 8), deskWhite, ...p, parent).castShadow = false; };
-function lampHead(parent, pos, target, glow, intensity, color) { // white cone, local +z points at the target; spot light at the lens
-  const g = group(parent, ...pos);
-  const cone = mesh(new THREE.CylinderGeometry(0.055, 0.02, 0.1, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#eceae5', roughness: 0.5, side: THREE.DoubleSide }), 0, 0, 0.03, g);
-  cone.rotation.x = Math.PI / 2; cone.castShadow = false;
-  mesh(new THREE.CircleGeometry(0.052, 24), std('#f2eadb', { emissive: glow, emissiveIntensity: 0, roughness: 0.4, name: 'glow' }), 0, 0, 0.08, g);
-  g.lookAt(...target);
-  const sl = new THREE.SpotLight(color, 0, 0, 0.75, 0.6, 2); sl.position.set(...pos); sl.target.position.set(...target); scene.add(sl, sl.target); lamps.push([sl, intensity]);
-  return g;
-}
-const deskLamp = group(scene);
-const DB = [DX + DD / 2 - 0.095, 0.7575, DZ + 0.6]; // clamp on the door-side end edge, near the wall (the bed-side end touches the column)
-mesh(box(0.025, 0.075, 0.012), deskWhite, DB[0], 0.735, DB[2] + 0.005, deskLamp); // clamp back bar
-mesh(box(0.05, 0.008, 0.06), deskWhite, DB[0], DB[1] + 0.004, DB[2] - 0.03, deskLamp); // upper jaw on the desk top
-mesh(box(0.05, 0.008, 0.06), deskWhite, DB[0], 0.7185, DB[2] - 0.03, deskLamp); // lower jaw under it
-const J0 = [DB[0], 0.93, DB[2] - 0.03], J1 = [DB[0] - 0.05, 1.19, DB[2] - 0.1], J2 = [DB[0] - 0.24, 1.08, DB[2] - 0.2];
-rod([DB[0], DB[1], J0[2]], J0, 0.008, deskWhite, deskLamp); rod(J0, J1, 0.007, deskWhite, deskLamp); rod(J1, J2, 0.007, deskWhite, deskLamp);
-[J0, J1, J2].forEach(j => joint(j, deskLamp));
-lampHead(deskLamp, J2, [J2[0] - 0.03, 0.76, J2[2] - 0.1], '#ffb468', 1.3, '#ffb468');
-tag(deskLamp, 'Lampe d’architecte blanche + pince', "Pincée sur le bout du bureau côté porte, contre le mur : aucune place prise sur le plateau, qui reste libre pour les devoirs. Bras articulé blanc, ampoule 2700 K comme tout le reste de la pièce : une seule teinte de lumière. Si elle fatigue pour écrire, passer à une ampoule 3000 à 3500 K. Dans la maquette elle s'allume avec « Soir ».");
-deskLamp.traverse(m => { if (m.isMesh && m.material.name === 'glow') pendMats.push(m.material); });
 
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
