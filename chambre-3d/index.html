@@ -66,7 +66,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Pièce 2,45 × 3,46 m, porte 62 cm (à mesurer), fenêtre 116 cm, placard 128 cm : votre plan.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
-<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, laptop fermé, debout sur un support au bout du bureau.</li>
+<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout sur un support au bout du bureau.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : LED derrière le lit et derrière l’écran, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, un rangement au choix entre le lit et le bureau (18 modèles, flèches en bas ; les 8 premiers sont de vrais meubles, avec leur lien), un plafonnier plat à bord noir au centre, une lampe de bureau à pince.</li>
@@ -587,16 +587,18 @@ const thumb = (p0, h0, p1, h1, w, t, mat) => { // button lying along the thumb w
 thumb(625, 19, 812, 21.5, 0.005, 0.0052, mGloss); thumb(842, 21.8, 1040, 24.5, 0.005, 0.0052, mGloss); thumb(500, 9, 655, 13, 0.011, 0.0046, mGloss); // G5, G4, sniper button
 tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102 g. Repose-pouce à gauche, molette à deux modes, 13 boutons.');
 
-// Laptop, generic 16-inch size (36 × 25 × 2 cm) until a model is known: closed and upright on a stand, at the bed-side end of the desk
+// Gigabyte Aero X16, 35,5 × 25,1 × 2 cm: closed and upright on a stand, hinge up, at the bed-side end of the desk
 const laptop = group(desk, 0.51, 0.7575, 0.05);
 {
-  const alu = std('#2a2c30', { roughness: 0.4, metalness: 0.6 }), dark = std('#141518', { roughness: 0.6 });
+  const alu = std('#5c5f67', { roughness: 0.55, metalness: 0.15 }), dark = std('#141518', { roughness: 0.6 });
   mesh(rbox(0.085, 0.01, 0.2, 0.004), dark, 0, 0.005, 0, laptop);
   for (const x of [-0.017, 0.017]) mesh(rbox(0.008, 0.055, 0.16, 0.003), dark, x, 0.0365, 0, laptop);
-  mesh(rbox(0.0125, 0.25, 0.36, 0.004), alu, -0.0035, 0.136, 0, laptop); // base, then the lid
-  mesh(rbox(0.006, 0.25, 0.36, 0.0025), alu, 0.0067, 0.136, 0, laptop);
+  mesh(rbox(0.0137, 0.251, 0.355, 0.004), dark, -0.0031, 0.1365, 0, laptop); // black base with its hinge edge, then the grey lid
+  mesh(rbox(0.0058, 0.236, 0.355, 0.0025), alu, 0.0069, 0.129, 0, laptop);
+  const slash = new THREE.Shape([[0, 0], [0.05, 0], [0.058, 0.011], [0, 0.011]].map(([x, y]) => new THREE.Vector2(x, y))); // blue accent, flush with the lid's edge
+  mesh(new THREE.ShapeGeometry(slash), std('#1f9ad6', { roughness: 0.25, metalness: 0.4 }), 0.00995, 0.118, 0.175, laptop).rotation.y = Math.PI / 2;
 }
-tag(laptop, 'Ton laptop, fermé sur un support vertical', "Taille d'un 16 pouces, à ajuster selon ton modèle. Branché à l'écran, au clavier et à la souris, il prend 9 cm de large sur le bureau.");
+tag(laptop, 'Laptop Gigabyte Aero X16', "Fermé, debout sur un support vertical (modèle à choisir) : 35,5 × 25,1 × 2 cm, 1,9 kg. Ryzen 9 270, RTX 5060, 16 Go, 1 To. Il se branche à l'écran MSI en HDMI 2.1 et prend 9 cm de large sur le bureau.");
 
 const ps5 = group(desk, 0.36, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // chrome ring + dark base; glossy black core between two white shells that open out toward the top
@@ -991,6 +993,7 @@ const LINKS = new Map([
   [kb, [['Clavier Gamakay', '≈ 79,41 €', 'https://gamakay.com/products/gamakay-tk75he-v2-8k-polling-rate-rt-accuracy-hall-effect-keyboard?variant=44792900616381']]],
   [ninja, [['Tapis Artisan', '64,90 €', 'https://maxesport.gg/fr/products/artisan-fx-zero-soft-xl-noir']]],
   [mouse, [['Souris Logitech', '96,30 €', 'https://www.amazon.fr/dp/B07W6JNY7T']]],
+  [laptop, [['Laptop Gigabyte', '1 349,99 €', 'https://www.fnac.com/PC-portable-Gaming-Gigabyte-Aero-X16-3VHL3FRC94DH-16-WQXGA-165-Hz-Copilot-PC-AMD-Ryzen-AI-9-16-Go-RAM-1-To-SSD-Nvidia-GeForce-RTX-5060-Gris-sideral/a22676556/w-4']]],
   [ps5, [['Support Sony', '25,60 €', 'https://www.amazon.fr/dp/B0CMXKVZDX']]],
   [chair, [['Chaise Sihoo', '459,99 €', 'https://fr.sihoo.com/products/doro-c300-pro-v2?variant=51084137496891']]],
   [shelfG, [['Étagère LAMO', '96,59 €', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845']]],
