@@ -897,6 +897,15 @@ const colO = column(Object.assign(M.oak.clone(), { name: 'col' }), 0.4, 1.595, 0
 tag(colO, '', "Dessinée en 40 × 32 × 160. Le modèle compté dans le prix, en pause, est plus petit : 32 × 24 × 132.");
 
 
+// wall sockets, 8 x 7.5 cm, 23 cm above the floor (measured). Window side: 18.8 cm to the right of the window, just beside the headboard. Desk side: said to be the same one opposite; shortcut: same z assumed, move it once measured
+for (const [sx, wall] of [[-1, G.left], [1, G.right]]) {
+  const p = group(wall, sx * W / 2, 0.2675, WZ - 0.58 - 0.188 - 0.04, -sx * Math.PI / 2), hole = std('#d9d7d0', { roughness: 0.6 });
+  mesh(rbox(0.08, 0.075, 0.01, 0.004), M.cream, 0, 0, 0.005, p);
+  mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.002, 32), hole, 0, 0, 0.0105, p).rotation.x = Math.PI / 2;
+  for (const x of [-0.0095, 0.0095]) mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.002, 12), M.black, x, 0, 0.0118, p).rotation.x = Math.PI / 2;
+  tag(p, 'Prise électrique', sx < 0 ? 'Côté fenêtre, à 18,8 cm de son bord et 23 cm du sol, juste à côté de la tête de lit.' : 'Côté bureau, à 23 cm du sol. Place exacte à mesurer : ici elle est mise en face de l’autre.');
+}
+
 // ---------- ceiling light: Philips Hue Tento White Ambiance Ø 42.1 cm, flat opal disc, flush with the ceiling at the outlet (room centre); enclosed diffuser, dimmed 2700 K at night ----------
 const pend = group(G.ceil, 0, H);
 mesh(new THREE.LatheGeometry([[0.185, 0], [0.2, 0], [0.2105, -0.006], [0.2105, -0.026], [0.207, -0.03], [0.198, -0.03], [0.196, -0.027]].map(p => new THREE.Vector2(...p)), 96), std('#17181a', { roughness: 0.5, side: THREE.DoubleSide }), 0, 0, 0, pend).castShadow = false;
