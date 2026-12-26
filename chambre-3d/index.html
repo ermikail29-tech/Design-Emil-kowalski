@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a free desk against the side wall, a 27-inch monitor on a desk arm and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap it to read why it sits there. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a black and walnut desk with keyboard and mouse against the side wall, a 27-inch monitor on a desk arm and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -42,6 +42,11 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #card[hidden]{display:none}
 #card b{display:block;font-size:17px}
 #card p{margin:2px 0 0;color:var(--mut);font-size:15px}
+#buy{display:flex;flex-direction:column;gap:6px;margin-right:-36px}
+#buy:empty{display:none}
+#buy a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:8px;padding:8px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none}
+#buy a+a{margin-top:0}
+#buy a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #cx{position:absolute;top:4px;right:4px;width:44px;padding:0;border:0;background:none;font-size:22px;-webkit-backdrop-filter:none;backdrop-filter:none}
 #tip{position:fixed;left:0;top:0;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;pointer-events:none;opacity:0;transform:translate(14px,14px);transition:opacity .12s ease-out;white-space:nowrap}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
@@ -61,12 +66,12 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
-<small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Les produits à acheter seront choisis une fois les couleurs validées.</small>
+<small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Touche un objet pour ouvrir la page du produit.</small>
 </header>
 <div class="dock">
-<div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><button id="cx" aria-label="Fermer">×</button></div>
+<div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><div id="buy"></div><button id="cx" aria-label="Fermer">×</button></div>
 <div class="tools"><button id="night" aria-pressed="false">Soir</button><button id="door" aria-pressed="false">Porte ouverte</button><button id="edit" aria-pressed="false">Modifier</button><button id="rot" hidden disabled>Pivoter 90°</button><button id="rst" hidden>Remettre</button></div>
 <nav aria-label="Points de vue">
 <button data-v="ensemble" aria-pressed="true">Vue d'ensemble</button>
@@ -318,14 +323,15 @@ function tag(obj, name, note) {
 // ---------- room shell (each wall group hides when the camera is behind it) ----------
 const G = { left: group(), right: group(), far: group(), near: group(), ceil: group() };
 const outside = { left: p => p.x < -W / 2, right: p => p.x > W / 2, far: p => p.z < -L / 2, near: p => p.z > L / 2, ceil: p => p.y > H };
-const wall = (g, w, h, d, x, y, z, m = M.wall) => { mesh(box(w, h, d), m, x, y, z, g).castShadow = false; };
+const wall = (g, w, h, d, x, y, z, m = M.wall) => { const o = mesh(box(w, h, d), m, x, y, z, g); o.castShadow = false; if (m === M.wall) o.userData.label = { name: 'Peinture Dulux Valentine Lin intense', note: 'Crème de Couleur, velours, 2,25 L.' }; };
 wall(G.far, W + 0.2, H, 0.1, 0, H / 2, -L / 2 - 0.05);
 wall(G.near, W + 0.2, H, 0.1, 0, H / 2, L / 2 + 0.05);
 wall(G.left, 0.1, H, L, -W / 2 - 0.05, H / 2, 0);
 wall(G.right, 0.1, H, L, W / 2 + 0.05, H / 2, 0);
 wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
 mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
-mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene).castShadow = false;
+const ground = mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene); ground.castShadow = false;
+ground.userData.label = { name: 'Parquet GoodHome Belve M, chêne verni blanc', note: '10 paquets, avec une sous-couche et des plinthes blanches.' };
 
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight('#ffffff', '#a39b8f', 0.75);
@@ -384,7 +390,7 @@ mesh(box(W, 1.2, 0.009), std('#1f2022', { roughness: 1, name: 'backing' }), 0, 0
 for (let k = 0; k < 61; k++) mesh(box(0.027, 1.2, 0.013), slatMat, -1.2 + k * 0.04, 0.6, -L / 2 + 0.0155, bedSlats);
 mesh(box(W, 0.03, 0.04), slatMat, 0, 1.215, -L / 2 + 0.02, bedSlats);
 tag(bedSlats, 'Lattes derrière le lit', 'Les mêmes lattes que derrière le bureau, sur 1,20 m de haut : deux panneaux 240 × 60 coupés en deux. Une baguette de la même couleur cache la LED 2700 K.');
-tag(slats, 'Lattes Walleu noyer, feutre noir', 'Un panneau 240 × 60 coupé en trois morceaux de 80 cm ; deux morceaux côte à côte font 120 × 80 derrière le bureau. Le feutre calme l’écho.');
+tag(slats, 'Panneaux HAGEFOL noyer, feutre noir', 'Un panneau 240 × 60 coupé en trois morceaux de 80 cm ; deux morceaux côte à côte font 120 × 80 derrière le bureau. Le feutre calme l’écho.');
 
 // MSI MAG 272QP QD-OLED X24 on a white BONTEC gas-spring arm, clamped to the back edge of the walnut board through the open hatch: no drilling. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
 const mon = group(desk, 0, 0, DD / 2 - 0.165, -Math.PI / 2), MY = 1.15;
@@ -727,8 +733,8 @@ const clockN = onWall(1.99); { // Decoray Eclissi, 40 x 20 x 5 cm
 }
 tag(clockN, 'Horloge murale Decoray Eclissi, 40 × 20', 'Accrochée au mur, au-dessus du milieu de l’étagère. Noir mat avec un balancier doré qui répond au noyer. Mouvement silencieux.');
 const bigFrame = group(G.far, -0.145, 1.34, -L / 2 + 0.005);
-mesh(box(1.2, 0.6, 0.005), std('#ffffff', { map: tex(artCanvas('mist', 1.2, 0.6)), roughness: 0.12 }), 0, 0.3, 0.0125, bigFrame); // 5 mm glossy plexiglas, printed edge to edge, held 1 cm off the wall
-tag(bigFrame, 'Tableau 120 × 60, sans cadre', '« Forêt brumeuse en noir et blanc », plexiglas brillant imprimé jusqu’au bord, sans cadre. Il est centré sur le lit, bas à 134 cm : 10 cm au-dessus de la LED.');
+mesh(box(1.2, 0.6, 0.02), std('#ffffff', { map: tex(artCanvas('mist', 1.2, 0.6)), roughness: 0.95 }), 0, 0.3, 0.01, bigFrame); // matte canvas on a wooden stretcher
+tag(bigFrame, 'Tableau 120 × 60, sans cadre', 'Montagnes dans la brume, noir et blanc. Toile mate tendue sur châssis en bois, imprimée jusqu’au bord. Il est centré sur le lit, bas à 134 cm : 10 cm au-dessus de la LED.');
 
 // open 5-cubby column (local +x = front, local z = width)
 const CT = 0.018;
@@ -741,7 +747,7 @@ const column = (mat, w, h, d, x, z, ry) => {
 };
 // Tylko walnut-veneer column 40 x 32 x 160 (same wood tone as the desk, top flush with the black shelf above the slats) against the desk wall, between the bed foot (z -0.52) and the desk (z -0.11)
 const colO = column(Object.assign(M.oak.clone(), { name: 'col' }), 0.4, 1.595, 0.32, W / 2 - 0.01 - 0.16, -0.315, Math.PI);
-tag(colO, 'Colonne Tylko noyer 40 × 32 × 160', "Sur mesure (hauteur la plus proche de 160 au configurateur), même teinte que le bureau ; le haut est à la hauteur de l'étagère au-dessus des lattes (1,60 m), entre le lit et le bureau. Cinq cases ouvertes, face tournée vers la pièce. Fixation au mur conseillée.");
+tag(colO, '', "Dessinée en 40 × 32 × 160. Le modèle compté dans le prix, en pause, est plus petit : 32 × 24 × 132.");
 
 
 // ---------- ceiling light: Philips Hue Tento White Ambiance Ø 42.1 cm, flat opal disc, flush with the ceiling at the outlet (room centre); enclosed diffuser, dimmed 2700 K at night ----------
@@ -849,12 +855,33 @@ const press = name => buttons.forEach(b => b.setAttribute('aria-pressed', b.data
 
 let hovered = null, selected = null;
 function glow(o) {
-  if (!o) return;
+  if (!o?.userData.mats) return; // walls and floor do not light up
   const on = o === hovered || o === selected;
   for (const [m, e, i] of o.userData.mats) {
     if (on) { m.emissive.set('#9bb53a'); m.emissiveIntensity = 0.16; } else { m.emissive.copy(e); m.emissiveIntensity = i; }
   }
 }
+// ---------- product pages: [text, price seen on 26 Dec 2026, address] ----------
+const PAINT = [['Peinture Dulux', '95,98 € en tout', 'https://www.leroymerlin.fr/produits/peinture-mur-creme-de-couleur-lin-intense-velours-dulux-valentine-2-25l-98917802.html']];
+const LINKS = new Map([
+  [desk, [['Bureau IKEA', '469 €', 'https://www.ikea.com/fr/fr/p/mittzon-bureau-assis-debout-electrique-plaque-noyer-noir-s49526874/']]],
+  [slats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL']]],
+  [bedSlats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL'], ['LED, 6 pièces', '65,99 €', 'https://www.amazon.fr/dp/B0HPNLHF2P']]],
+  [mon, [['Écran MSI', '368,90 €', 'https://www.alternate.fr/MSI/MAG-272QPDE-QD-OLED-X24-26-Zoll-Moniteur-gaming/html/product/100186527'], ['Bras Invision', '59,99 €', 'https://www.amazon.fr/dp/B08B8X4KBV']]],
+  [kb, [['Clavier Gamakay', '≈ 79,41 €', 'https://gamakay.com/products/gamakay-tk75he-v2-8k-polling-rate-rt-accuracy-hall-effect-keyboard?variant=44792900616381']]],
+  [mouse, [['Souris Logitech', '96,30 €', 'https://www.amazon.fr/dp/B07W6JNY7T']]],
+  [ps5, [['Support Sony', '25,60 €', 'https://www.amazon.fr/dp/B0CMXKVZDX']]],
+  [chair, [['Chaise Sihoo', '459,99 €', 'https://fr.sihoo.com/products/doro-c300-pro-v2?variant=51084137496891']]],
+  [shelfG, [['Étagère LAMO', '96,59 €', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845']]],
+  [plant, [['Plante Der Rose', '11,99 €', 'https://www.amazon.fr/dp/B0F611LS94'], ['Pot LE TAUCI', '29,99 €', 'https://www.amazon.fr/dp/B0G127L5CM']]],
+  [books, [['Serre-livres ALCO', '8,35 €', 'https://www.amazon.fr/dp/B000MPN8CA']]],
+  [clockN, [['Horloge', '49,99 €', 'https://www.amazon.fr/dp/B0GJK78GFC']]],
+  [bigFrame, [['Tableau', '60,95 € + 12 €', 'https://www.amazon.fr/dp/B0CJP1HJ5R']]],
+  [colO, [['Vida Designs (en pause)', '45,99 €', 'https://www.amazon.fr/dp/B079NH3C6W']]],
+  [pend, [['Plafonnier Philips Hue', '119,99 €', 'https://www.philips-hue.com/fr-fr/p/hue-white-ambiance-panneau-de-plafond-rond-tento-wa-led-42-1-cm-blanc/8720169330672']]],
+  [deskLamp, [['Lampe Alba', '48 €', 'https://www.amazon.fr/dp/B015Z4BK5E']]],
+  [ground, [['Parquet (10 paquets)', '39,50 € / paquet', 'https://www.castorama.fr/parquet-contrecolle-clipsable-en-chene-verni-blanc-goodhome-belve-m/5059340351773_CAFR.prd'], ['Sous-couche', '39,90 €', 'https://www.castorama.fr/sous-couche-pour-parquet-volden-ep-2mm-10m-/5063022038869_CAFR.prd'], ['Plinthes, lot de 5', '20,50 €', 'https://www.castorama.fr/plinthe-mdf-blanche-220-x-6-cm-goodhome-decor-10-lot-de-5-/3663602530978_CAFR.prd']]],
+]);
 function setHover(o) { if (o === hovered) return; const prev = hovered; hovered = o; glow(prev); glow(o); }
 function select(o, stay) {
   const prev = selected; selected = o; glow(prev); glow(o);
@@ -863,7 +890,11 @@ function select(o, stay) {
   if (!o) return;
   $('cname').textContent = o.userData.label.name;
   $('cnote').textContent = stay ? '' : o.userData.label.note; // while editing, keep the card small so it doesn't hide the room
-  if (stay) return;
+  $('buy').replaceChildren(...(stay ? [] : LINKS.get(o) ?? (o.material?.name === 'wall' ? PAINT : [])).map(([text, price, href]) => {
+    const a = Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener' }), p = document.createElement('span');
+    p.textContent = price; a.append(text, p); return a;
+  }));
+  if (stay || !o.userData.mats) return; // walls and floor: the view stays where it is
   const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3());
   const dir = camera.position.clone().sub(controls.target).normalize();
   press(null);
@@ -953,6 +984,7 @@ $('edit').addEventListener('click', () => {
   select(null);
   if (!editing) return;
   shrink(); press('plan'); fly(...view('plan'));
+  $('buy').replaceChildren();
   $('cname').textContent = 'Glissez un meuble pour le déplacer';
   $('cnote').textContent = '';
   $('card').hidden = false;
@@ -981,7 +1013,7 @@ scene.traverse(({ material: m }) => {
   m.color.set(v[0] === 'w' ? '#ffffff' : v);
   m.needsUpdate = true;
 });
-['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Lattes Walleu noyer, feutre noir', 'Étagère LAMO 120 × 20, noire', 'Colonne Tylko noyer 40 × 32 × 160'].forEach((name, i) => { [chair, mon, desk, slats, shelfG, colO][i].userData.label.name = name; });
+['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Panneaux HAGEFOL noyer, feutre noir', 'Étagère LAMO 120 × 20, noire', 'Bibliothèque noyer, 5 cases'].forEach((name, i) => { [chair, mon, desk, slats, shelfG, colO][i].userData.label.name = name; });
 
 const [p0, t0] = view('ensemble');
 camera.position.copy(p0);
