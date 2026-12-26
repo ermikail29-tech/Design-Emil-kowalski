@@ -68,7 +68,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, PC par terre entre le lit et le bureau.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : LED derrière le lit et derrière l’écran, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un plafonnier plat à bord noir au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Touche un objet pour ouvrir la page du produit.</small>
 </header>
@@ -899,10 +899,10 @@ tag(colO, '', "Dessinée en 40 × 32 × 160. Le modèle compté dans le prix, en
 
 // ---------- ceiling light: Philips Hue Tento White Ambiance Ø 42.1 cm, flat opal disc, flush with the ceiling at the outlet (room centre); enclosed diffuser, dimmed 2700 K at night ----------
 const pend = group(G.ceil, 0, H);
-mesh(new THREE.LatheGeometry([[0.185, 0], [0.2, 0], [0.2105, -0.006], [0.2105, -0.026], [0.207, -0.03], [0.198, -0.03], [0.196, -0.027]].map(p => new THREE.Vector2(...p)), 96), std('#f7f7f5', { roughness: 0.4, side: THREE.DoubleSide }), 0, 0, 0, pend).castShadow = false;
+mesh(new THREE.LatheGeometry([[0.185, 0], [0.2, 0], [0.2105, -0.006], [0.2105, -0.026], [0.207, -0.03], [0.198, -0.03], [0.196, -0.027]].map(p => new THREE.Vector2(...p)), 96), std('#17181a', { roughness: 0.5, side: THREE.DoubleSide }), 0, 0, 0, pend).castShadow = false;
 const opal = mesh(new THREE.CylinderGeometry(0.197, 0.197, 0.02, 96), std('#f6f3ec', { emissive: '#ffb468', emissiveIntensity: 0, roughness: 0.6, name: 'glow' }), 0, -0.018, 0, pend);
 opal.castShadow = false;
-tag(pend, 'Philips Hue Tento Ø 42,1 blanc', "Plafonnier plat connecté (blanc chaud à froid, variateur dans l'application), 42 cm, collé au plafond, à la prise (centre de la pièce) : avec 2,55 m de hauteur, un plafonnier plat est le bon choix, et sa vasque fermée évite l'éblouissement quand on est allongé. Ampoule 2700 K avec variateur : il ne sert qu'à circuler.");
+tag(pend, 'Philips Hue Tento Ø 42,1 noir', "Plafonnier plat connecté (blanc chaud à froid, variateur dans l'application), 42 cm, collé au plafond, à la prise (centre de la pièce) : avec 2,55 m de hauteur, un plafonnier plat est le bon choix, et sa vasque fermée évite l'éblouissement quand on est allongé. Ampoule 2700 K avec variateur : il ne sert qu'à circuler.");
 const pendMats = [opal.material]; // the clone made by tag(): it is the one that glows at night
 lamp('#ffb468', 1.2, 0, H - 0.3, 0);
 
@@ -1043,7 +1043,7 @@ const LINKS = new Map([
   [clockN, [['Horloge', '49,99 €', 'https://www.amazon.fr/dp/B0GJK78GFC']]],
   [bigFrame, [['Tableau', '60,95 € + 12 €', 'https://www.amazon.fr/dp/B0CJP1HJ5R']]],
   [colO, [['Vida Designs (en pause)', '45,99 €', 'https://www.amazon.fr/dp/B079NH3C6W']]],
-  [pend, [['Plafonnier Philips Hue', '119,99 €', 'https://www.philips-hue.com/fr-fr/p/hue-white-ambiance-panneau-de-plafond-rond-tento-wa-led-42-1-cm-blanc/8720169330672']]],
+  [pend, [['Plafonnier Philips Hue', '119,99 €', 'https://www.philips-hue.com/fr-fr/p/hue-white-ambiance-panneau-de-plafond-rond-tento-wa-led-42-1-cm-noir/8720169330733']]],
   [deskLamp, [['Lampe Alba', '48 €', 'https://www.amazon.fr/dp/B015Z4BK5E']]],
   [ground, [['Parquet (10 paquets)', '39,50 € / paquet', 'https://www.castorama.fr/parquet-contrecolle-clipsable-en-chene-verni-blanc-goodhome-belve-m/5059340351773_CAFR.prd'], ['Sous-couche', '39,90 €', 'https://www.castorama.fr/sous-couche-pour-parquet-volden-ep-2mm-10m-/5063022038869_CAFR.prd'], ['Plinthes, lot de 5', '20,50 €', 'https://www.castorama.fr/plinthe-mdf-blanche-220-x-6-cm-goodhome-decor-10-lot-de-5-/3663602530978_CAFR.prd']]],
 ]);
