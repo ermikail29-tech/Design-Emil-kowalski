@@ -61,7 +61,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau : le plateau reste libre pour les devoirs.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau existe en deux ambiances, à changer avec les boutons du bas : noir et noyer, noyer et taupe. Le lit gris ne change pas. Le bouton « Soir » allume l’ambiance 2700 K : ruban LED derrière et autour du lit, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand tableau sur plexiglas, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand tableau sur plexiglas, une longue étagère de 2,40 m au-dessus du bureau et du pied du lit, un coffre bas caché derrière le pied du lit, un miroir organique à l’entrée, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60, tapis 230 × 160. Les produits à acheter seront choisis une fois les couleurs validées.</small>
 </header>
@@ -357,7 +357,7 @@ mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet),
 tag(bed, 'Lit 120 × 200', "Gris. Dossier contre le mur de la fenêtre, à côté du rideau ; les pieds sont vers le mur de droite, jamais vers la fenêtre. Le cadre est à environ 12 cm du sol : rien dessous, l'aspirateur robot passe. Il reste environ 37 cm entre le pied du lit et le mur.");
 
 // IKEA MITTZON sit-stand desk, walnut veneer 120×60, white 2-leg frame and white rear cable cover, against the right wall, right after the door's swing; the user faces the wall, window behind
-const DD = 0.6, DX = W / 2 - 0.01 - DD / 2, DZ = 0.435; // desk z -0.165..1.035: the 34.5 cm walnut column stands between the bed foot and the desk, the door swing (z >= 1.105) stays free
+const DD = 0.6, DX = W / 2 - 0.01 - DD / 2, DZ = 0.3; // desk z -0.3..0.9: 17 cm free beside the bed, and even an 81 cm door leaf (z >= 0.915) opens fully
 const desk = group(scene, DX, 0, DZ, Math.PI / 2), deskWhite = std('#eceae5', { roughness: 0.5, name: 'metal' }), felt = std('#a9aba7', { roughness: 1, name: 'felt' });
 mesh(rbox(1.2, 0.02, DD - 0.12, 0.004), std('#ffffff', { map: tex(woodCanvas('#6a5038')), roughness: 0.55, name: 'top' }), 0, 0.7475, -0.06, desk); // walnut board: 2 cm thick, 48 cm deep
 // 12 cm rear strip as in the IKEA manual: hatch in the middle (lid off, the arm's clamp grips the walnut edge through it) and socket slot on the door side
@@ -373,7 +373,7 @@ mesh(box(0.96, 0.04, 0.04), deskWhite, 0, 0.68, 0, desk); // crossbar with the m
 mesh(box(1.12, 0.09, 0.006), felt, 0, 0.69, DD / 2 - 0.004, desk); // felt cable tray under the strip
 mesh(box(1.12, 0.006, 0.11), felt, 0, 0.645, DD / 2 - 0.058, desk);
 mesh(rbox(0.13, 0.022, 0.05, 0.008), deskWhite, -0.42, 0.727, -0.26, desk); // up/down buttons
-tag(desk, 'Bureau IKEA MITTZON 120 × 60, plaqué noyer / blanc', "Électrique assis-debout, 62 à 126 cm, placage noyer, bande de 12 cm à l'arrière pour cacher les câbles, avec une trappe au milieu. Contre le mur de droite, entre la colonne et la zone où s'ouvre la porte (environ 7 cm de marge avec une porte de 62 cm ouverte à fond, 1 cm avec une porte de 68).");
+tag(desk, 'Bureau IKEA MITTZON 120 × 60, plaqué noyer / blanc', "Électrique assis-debout, 62 à 126 cm, placage noyer, bande de 12 cm à l'arrière pour cacher les câbles, avec une trappe au milieu. Contre le mur de droite, entre le lit et la zone où s'ouvre la porte (environ 20 cm de marge avec une porte de 62 cm ouverte à fond, 1 à 2 cm avec une porte de 81).");
 
 // Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm sits on its face
 const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
@@ -629,21 +629,20 @@ const bigFrame = group(G.far, -0.145, 1.34, -L / 2 + 0.005);
 mesh(box(1.2, 0.6, 0.005), std('#ffffff', { map: tex(artCanvas('mist', 1.2, 0.6)), roughness: 0.12 }), 0, 0.3, 0.0125, bigFrame); // 5 mm glossy plexiglas, printed edge to edge, held 1 cm off the wall
 tag(bigFrame, 'Tableau 120 × 60, sans cadre', '« Forêt brumeuse en noir et blanc », plexiglas brillant imprimé jusqu’au bord, sans cadre. Il est centré sur le lit, bas à 134 cm : 10 cm au-dessus de la LED.');
 
-// 5five Mix'N Modul walnut column 34.5 x 32 x 134, 4 open cubbies, no back panel, against the desk wall between the bed foot (z -0.52) and the desk (z -0.165); local +x = front, local z = width
-const CWD = 0.345, CH = 1.34, CD = 0.32, CT = 0.015, CU = (CH - 5 * CT) / 4;
-const colO = group(scene, W / 2 - 0.01 - CD / 2, 0, -0.345, Math.PI), colMat = std('#ffffff', { roughness: 0.6, name: 'col' });
-for (const sz of [-1, 1]) mesh(box(CD, CH, CT), colMat, 0, CH / 2, sz * (CWD - CT) / 2, colO);
-for (let k = 0; k <= 4; k++) mesh(box(CD, CT, CWD - 2 * CT), colMat, 0, CT / 2 + k * (CU + CT), 0, colO);
-// example contents: books and A4 notebooks in the two lower cubbies, decor above
-const cubby = k => CT + k * (CU + CT), bk = name => std('#ffffff', { roughness: 0.75, name });
-[[[0.03, 0.297, 'bk0'], [0.02, 0.297, 'bk1'], [0.02, 0.297, 'bk2'], [0.035, 0.28, 'bk0'], [0.02, 0.297, 'bk1'], [0.03, 0.26, 'bk2']],
-  [[0.03, 0.22, 'bk2'], [0.025, 0.24, 'bk0'], [0.035, 0.21, 'bk1'], [0.03, 0.23, 'bk0'], [0.025, 0.2, 'bk2']]].forEach((row, k) => {
-  let z = CWD / 2 - CT - 0.002; // from the bed side
-  for (const [t, h, name] of row) { mesh(box(0.21 - k * 0.06, h, t), bk(name), 0.03, cubby(k) + h / 2, z - t / 2, colO); z -= t + 0.001; }
+// second 120 cm shelf in line with the desk one, over the bed foot (contents are examples)
+const shelf2 = group(G.right), Z2 = DZ - 1.2005;
+mesh(box(0.2, 0.04, 1.2), std('#eceae5', { roughness: 0.55, name: 'shelf' }), SX, 1.575, Z2, shelf2);
+let b2 = Z2 + 0.02;
+[[0.03, 0.24, 'bk0'], [0.022, 0.21, 'bk1'], [0.034, 0.23, 'bk0'], [0.02, 0.25, 'bk1'], [0.03, 0.2, 'bk2'], [0.026, 0.23, 'bk0'], [0.022, 0.22, 'bk1'], [0.034, 0.24, 'bk0'], [0.02, 0.21, 'bk1']].forEach(([t, h, name]) => {
+  mesh(box(0.15, h, t), std('#ffffff', { roughness: 0.75, name }), SX + 0.005, ST + h / 2, b2 + t / 2, shelf2); b2 += t + 0.001;
 });
-[[0.03, 'bk0'], [0.025, 'bk1']].reduce((y, [t, name]) => { mesh(box(0.16, t, 0.22), bk(name), 0.04, y + t / 2, 0, colO); return y + t; }, cubby(2));
-mesh(new THREE.LatheGeometry([[0, 0], [0.045, 0], [0.07, 0.05], [0.06, 0.1], [0.03, 0.125], [0.034, 0.14]].map(p => new THREE.Vector2(...p)), 40), std('#d9cbb9', { roughness: 0.9, side: THREE.DoubleSide }), 0.04, cubby(3), 0, colO);
-tag(colO, 'Colonne 5five noyer 34,5 × 32 × 134', "Entre le lit et le bureau. Plus étroite que l'ancienne (40 cm) : le bureau recule de 5,5 cm et la porte s'ouvre en grand. Quatre cases d'environ 31 cm : cahiers et livres dans les deux du bas (A4 debout), déco dans les deux du haut. Pas de fond, on voit le mur. 35 kg au total ; à fixer au mur. Les objets dedans sont des exemples.");
+for (const z of [-0.42, -0.2]) mesh(rbox(0.18, 0.15, 0.19, 0.006), std('#ffffff', { roughness: 0.9, name: 'bk1' }), SX, ST + 0.075, Z2 + z, shelf2);
+tag(shelf2, 'Deuxième étagère 120 cm', "La même que celle du bureau, dans son prolongement : une seule ligne de 2,40 m. Livres, déco et une ou deux petites boîtes ; le lourd va dans le coffre. Les objets posés dessus sont des exemples.");
+// vidaXL lidded chest 102 x 35 x 35, lower than the mattress, in the 37 cm strip between the bed foot and the wall
+const chest = group(scene, W / 2 - 0.18, 0, -1.1), chestMat = std('#1c1b1b', { roughness: 0.6 });
+mesh(box(0.34, 0.33, 1.0), chestMat, 0, 0.165, 0, chest);
+mesh(box(0.35, 0.02, 1.02), chestMat, 0, 0.34, 0, chest);
+tag(chest, 'Coffre vidaXL chêne noir 102 × 35 × 35', "Caché derrière le pied du lit, plus bas que le matelas. Il s'ouvre par le dessus : cahiers, livres, câbles, affaires d'hiver. 1 à 2 cm de jeu : il faut au moins 36 cm entre le lit et le mur.");
 
 
 // frameless cloud-shaped mirror 43 x 71 cm (outline traced from the chosen product photo) on the wall strip between the wardrobe and the door; local +z = into the room
@@ -676,7 +675,7 @@ function lampHead(parent, pos, target, glow, intensity, color) { // white cone, 
   return g;
 }
 const deskLamp = group(scene);
-const DB = [DX + DD / 2 - 0.095, 0.7575, DZ + 0.6]; // clamp on the door-side end edge, near the wall (the bed-side end touches the column)
+const DB = [DX + DD / 2 - 0.095, 0.7575, DZ + 0.6]; // clamp on the door-side end edge, near the wall (the bed-side end is close to the bed)
 mesh(box(0.025, 0.075, 0.012), deskWhite, DB[0], 0.735, DB[2] + 0.005, deskLamp); // clamp back bar
 mesh(box(0.05, 0.008, 0.06), deskWhite, DB[0], DB[1] + 0.004, DB[2] - 0.03, deskLamp); // upper jaw on the desk top
 mesh(box(0.05, 0.008, 0.06), deskWhite, DB[0], 0.7185, DB[2] - 0.03, deskLamp); // lower jaw under it
@@ -727,7 +726,7 @@ mesh(box(DW, 2.05, 0.04), std('#2a2623', { roughness: 0.8 }), -DW / 2, 1.025, 0,
 for (let k = 0; k < 16; k++) mesh(box(0.026, 1.98, 0.008), M.oak, -DW / 2 - 0.285 + k * 0.038, 1.025, -0.024, doorLeaf);
 mesh(box(0.016, 0.4, 0.016), M.black, -DW / 2 - 0.25, 1.0, -0.058, doorLeaf);
 for (const dy of [-0.15, 0.15]) mesh(box(0.012, 0.012, 0.03), M.black, -DW / 2 - 0.25, 1.0 + dy, -0.043, doorLeaf);
-tag(doorLeaf, 'Porte rainurée 62 × 205', "Rainurée, même noyer que le reste, poignée barre noire. Ouverte à fond, il reste environ 7 cm avant le bureau. Largeur à mesurer chez toi : ça passe jusqu'à 68 cm.");
+tag(doorLeaf, 'Porte rainurée 62 × 205', "Rainurée, même noyer que le reste, poignée barre noire. Ouverte à fond, il reste environ 20 cm avant le bureau. Largeur à mesurer chez toi : ça passe jusqu'à 81 cm.");
 let doorOpen = false;
 $('door').addEventListener('click', () => { doorOpen = !doorOpen; $('door').setAttribute('aria-pressed', doorOpen); });
 
@@ -882,10 +881,10 @@ camera.aspect = host.clientWidth / host.clientHeight;
 const light = { metal: '#eceae5', felt: '#a9aba7', arm: '#eeeeec', weave: '#a4a5a9', band: '#96979b', frame: '#eceef0', chrome: '#c4c7cc', rib: '#c9ccd0', pivot: '#c3c6ca', pad: '#75818d', pot: '#e4e2dd' };
 const WHITE = ['Sihoo Doro C300 Pro V2 blanche avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc'];
 const LOOKS = {
-  noir: { mat: { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', chrome: '#7b7e84', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#2b2a28', top: 'w#6a5038', slat: 'w#6c5b4c', backing: '#1f2022', wall: '#cac0b7', col: 'w#6e594b', shelf: '#18191b', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248' },
-    names: ['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Lattes Walleu noyer, feutre noir', 'Étagère LAMO 120 × 20, noire', 'Colonne 5five noyer 34,5 × 32 × 134'] },
-  b: { mat: { ...light, top: 'w#6a5038', slat: '#9d978f', backing: '#1f2022', wall: '#d5cfc7', col: 'w#6e594b', shelf: 'w#6a5038', end: '#eceae5', bk0: '#d9cdbb', bk1: '#f0ece4', bk2: '#a39685' },
-    names: [...WHITE, 'Bureau IKEA MITTZON 120 × 60, noyer / blanc', 'Lattes Walleu cendré, feutre noir', 'Étagère Richer House 120 × 23,5, noyer', 'Colonne 5five noyer 34,5 × 32 × 134'] },
+  noir: { mat: { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', chrome: '#7b7e84', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#2b2a28', top: 'w#6a5038', slat: 'w#6c5b4c', backing: '#1f2022', wall: '#cac0b7', shelf: '#18191b', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248' },
+    names: ['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau IKEA MITTZON 120 × 60, noyer / noir', 'Lattes Walleu noyer, feutre noir', 'Étagère LAMO 120 × 20, noire', 'Deuxième étagère LAMO 120 × 20, noire'] },
+  b: { mat: { ...light, top: 'w#6a5038', slat: '#9d978f', backing: '#1f2022', wall: '#d5cfc7', shelf: 'w#6a5038', end: '#eceae5', bk0: '#d9cdbb', bk1: '#f0ece4', bk2: '#a39685' },
+    names: [...WHITE, 'Bureau IKEA MITTZON 120 × 60, noyer / blanc', 'Lattes Walleu cendré, feutre noir', 'Étagère Richer House 120 × 23,5, noyer', 'Deuxième étagère Richer House 120 × 23,5, noyer'] },
 };
 const woods = {}, wood = b => woods[b] ??= tex(woodCanvas(b));
 function setLook(k) {
@@ -896,7 +895,7 @@ function setLook(k) {
     m.color.set(v[0] === 'w' ? '#ffffff' : v);
     m.needsUpdate = true;
   });
-  [chair, mon, desk, slats, shelfG, colO].forEach((o, i) => { o.userData.label.name = LOOKS[k].names[i]; });
+  [chair, mon, desk, slats, shelfG, shelf2].forEach((o, i) => { o.userData.label.name = LOOKS[k].names[i]; });
   clockN.visible = k === 'noir'; clockB.visible = vase.visible = k === 'b';
   select(null); // an open card would keep the previous palette's title
   for (const b of $('looks').children) b.setAttribute('aria-pressed', b.dataset.k === k);
