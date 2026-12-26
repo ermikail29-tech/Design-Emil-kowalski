@@ -359,7 +359,7 @@ wall(G.right, 0.1, H, L, W / 2 + 0.05, H / 2, 0);
 wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
 mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
 const ground = mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene); ground.castShadow = false;
-ground.userData.label = { name: 'Parquet GoodHome Belve M, chêne verni blanc', note: '10 paquets, avec une sous-couche et des plinthes blanches.' };
+ground.userData.label = { name: 'Parquet GoodHome Belve M, chêne verni blanc', note: '10 paquets, avec une sous-couche et des plinthes blanches. Parquet et sous-couche compatibles avec le chauffage au sol.' };
 
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight('#ffffff', '#a39b8f', 0.75);
@@ -388,7 +388,7 @@ mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet),
 tag(bed, 'Lit 120 × 200', "Gris. Dossier contre le mur de la fenêtre, à côté du rideau ; les pieds sont vers le mur de droite, jamais vers la fenêtre. Le cadre est à environ 12 cm du sol : rien dessous, l'aspirateur robot passe. Il reste environ 37 cm entre le pied du lit et le mur.");
 
 // IKEA MITTZON sit-stand desk, walnut veneer 120×60, white 2-leg frame and white rear cable cover, against the right wall, right after the door's swing; the user faces the wall, window behind
-const DD = 0.6, DX = W / 2 - 0.01 - DD / 2, DZ = 0.49; // desk z -0.11..1.09: the walnut column fills the 40 cm between the bed foot and the desk, the door swing (z >= 1.11) stays free
+const DD = 0.6, DX = W / 2 - 0.01 - DD / 2, DZ = 0.4; // desk z -0.2..1.0: 9 cm further from the door than before, so that even a 72 cm leaf (z >= 1.005) opens flat
 const desk = group(scene, DX, 0, DZ, Math.PI / 2), deskWhite = std('#eceae5', { roughness: 0.5, name: 'metal' }), felt = std('#a9aba7', { roughness: 1, name: 'felt' });
 mesh(grain(rbox(1.2, 0.02, DD - 0.12, 0.002), ['y', 'z'], 'x', 0.5, 2), std('#ffffff', { roughness: 0.5, name: 'top' }), 0, 0.7475, -0.06, desk); // walnut board: 2 cm thick, 48 cm deep
 // 12 cm rear strip as in the IKEA manual: hatch in the middle (lid off, the arm's clamp grips the walnut edge through it) and socket slot on the door side
@@ -594,14 +594,14 @@ const thumb = (p0, h0, p1, h1, w, t, mat) => { // button lying along the thumb w
 thumb(625, 19, 812, 21.5, 0.005, 0.0052, mGloss); thumb(842, 21.8, 1040, 24.5, 0.005, 0.0052, mGloss); thumb(500, 9, 655, 13, 0.011, 0.0046, mGloss); // G5, G4, sniper button
 tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102 g. Repose-pouce à gauche, molette à deux modes, 13 boutons.');
 
-// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, crosswise against the column, back to the bed (7 cm free for cables and warm air), front reaching under the desk. A 4 cm stand lifts it over the desk's foot (2.8 cm high). -x is its glass side (toward the room), +z its front. Its RGB is set to white, like the keyboard
-const pc = group(scene, W / 2 - 0.46, 0.04, -0.205);
+// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, crosswise against the column, back to the bed (11 cm free for cables and warm air), front reaching under the desk. A 4 cm stand straddles the desk's foot (2.8 cm high). -x is its glass side (toward the room), +z its front. Its RGB is set to white, like the keyboard
+const pc = group(scene, W / 2 - 0.47, 0.04, -0.165);
 {
   const X = 0.1155, H0 = 0.018, H1 = 0.463, Z = 0.225, HM = (H0 + H1) / 2;
   const shellB = std('#1b1c1e', { roughness: 0.55 }), dark = std('#0f1011', { roughness: 0.7 }), alu = std('#9a9da2', { metalness: 0.85, roughness: 0.35 }), white = std('#f4f7ff', { emissive: '#eef3ff', emissiveIntensity: 0.9 });
   const put = (w, h, d, m, x, y, z) => mesh(box(w, h, d), m, x, y, z, pc);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(rbox(0.04, H0 + 0.004, 0.045, 0.004), dark, sx * 0.085, H0 / 2, sz * 0.17, pc);
-  put(0.225, 0.008, 0.43, dark, 0, -0.004, 0); for (const z of [-0.19, 0.125]) put(0.21, 0.032, 0.03, dark, 0, -0.024, z); // stand; its front bar stops before the desk's foot
+  put(0.225, 0.008, 0.43, dark, 0, -0.004, 0); for (const z of [-0.19, 0.155]) put(0.21, 0.032, 0.03, dark, 0, -0.024, z); // stand: one bar on each side of the desk's foot
   // chassis: right side, floor, top, back, and the steel frame round the glass
   put(0.004, H1 - H0, 0.41, shellB, X - 0.002, HM, -0.02);
   for (const y of [H0 + 0.002, H1 - 0.002]) put(0.231, 0.004, 0.41, shellB, 0, y, -0.02);
@@ -892,8 +892,8 @@ const column = (mat, w, h, d, x, z, ry) => {
   for (let k = 0; k <= 5; k++) mesh(box(d, CT, w - 2 * CT), mat, 0, k === 5 ? h - CT / 2 : CT + k * (cu + CT) - CT / 2, 0, g);
   return g;
 };
-// Tylko walnut-veneer column 40 x 32 x 160 (same wood tone as the desk, top flush with the black shelf above the slats) against the desk wall, between the bed foot (z -0.52) and the desk (z -0.11)
-const colO = column(Object.assign(M.oak.clone(), { name: 'col' }), 0.4, 1.595, 0.32, W / 2 - 0.01 - 0.16, -0.315, Math.PI);
+// Tylko walnut-veneer column 40 x 32 x 160 (same wood tone as the desk, top flush with the black shelf above the slats) against the desk wall, beside the desk (z -0.2); its far end slips behind the bed foot (x 0.855, column front x 0.895)
+const colO = column(Object.assign(M.oak.clone(), { name: 'col' }), 0.4, 1.595, 0.32, W / 2 - 0.01 - 0.16, -0.405, Math.PI);
 tag(colO, '', "Dessinée en 40 × 32 × 160. Le modèle compté dans le prix, en pause, est plus petit : 32 × 24 × 132.");
 
 
@@ -979,16 +979,16 @@ for (const [t, x, y] of sheets) { // x was laid out for the old 96 cm wardrobe: 
 }
 tag(ward, 'Placard 128 cm, teinte noyer', 'Encastré dans le mur : les portes sont au ras du mur, rien ne dépasse dans la pièce. Rien devant : elles s’ouvrent en grand.');
 mesh(rbox(0.085, 0.085, 0.012, 0.004), M.cream, 0.22, 1.05, L / 2 - 0.006, G.near);
-const door = group(G.near), DC = 0.8825, DW = 0.62; // 62 × 205 leaf in a 68 cm frame: 48.5 cm wall left between the wardrobe and the door (measured)
+const door = group(G.near), DC = 0.865, DW = 0.66; // measured: 72 cm, taken as frame included (128 wardrobe + 48.5 wall + 72 door is already 3.5 cm more than the 245 cm wall, so the leaf cannot be 72)
 mesh(box(DW, 2.05, 0.002), std('#1b1a19', { roughness: 1 }), DC, 1.025, L / 2 - 0.001, door); // dark hallway seen through the open door
-for (const [w, h, x, y] of [[0.03, 2.1, DC - 0.325, 1.05], [0.03, 2.1, DC + 0.325, 1.05], [DW + 0.06, 0.05, DC, 2.075]]) mesh(box(w, h, 0.02), M.black, x, y, L / 2 - 0.02, door);
+for (const [w, h, x, y] of [[0.03, 2.1, DC - DW / 2 - 0.015, 1.05], [0.03, 2.1, DC + DW / 2 + 0.015, 1.05], [DW + 0.06, 0.05, DC, 2.075]]) mesh(box(w, h, 0.02), M.black, x, y, L / 2 - 0.02, door);
 // leaf on its hinge, desk side; opens 86 deg (the bar handle then meets the wall)
 const doorLeaf = group(scene, DC + DW / 2, 0, L / 2 - 0.005);
 mesh(box(DW, 2.05, 0.04), std('#2a2623', { roughness: 0.8 }), -DW / 2, 1.025, 0, doorLeaf); // dark-oak ribs on a dark core, black bar handle
-for (let k = 0; k < 16; k++) mesh(box(0.026, 1.98, 0.008), M.oak, -DW / 2 - 0.285 + k * 0.038, 1.025, -0.024, doorLeaf);
+for (let k = 0; k < 16; k++) mesh(box(0.026, 1.98, 0.008), M.oak, -DW / 2 - 0.304 + k * 0.0405, 1.025, -0.024, doorLeaf);
 mesh(box(0.016, 0.4, 0.016), M.black, -DW / 2 - 0.25, 1.0, -0.058, doorLeaf);
 for (const dy of [-0.15, 0.15]) mesh(box(0.012, 0.012, 0.03), M.black, -DW / 2 - 0.25, 1.0 + dy, -0.043, doorLeaf);
-tag(doorLeaf, 'Porte rainurée 62 × 205', "Rainurée, même noyer que le reste, poignée barre noire. Ouverte à fond, il reste environ 2 cm avant le bureau. Largeur à mesurer chez toi : ça passe jusqu'à 63 cm.");
+tag(doorLeaf, 'Porte rainurée, 72 cm cadre compris', "Rainurée, même noyer que le reste, poignée barre noire. Elle s'ouvre à fond sans toucher le bureau.");
 let doorOpen = false;
 $('door').addEventListener('click', () => { doorOpen = !doorOpen; $('door').setAttribute('aria-pressed', doorOpen); });
 
