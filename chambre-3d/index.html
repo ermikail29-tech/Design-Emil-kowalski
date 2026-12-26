@@ -46,6 +46,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #buy:empty{display:none}
 #buy a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:8px;padding:8px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none}
 #buy a+a{margin-top:0}
+#buy:has(a:nth-child(5)){display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
+#buy:has(a:nth-child(5)) a{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;margin:0;padding:4px 12px;font-size:14px;line-height:1.3}
 #buy a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #cx{position:absolute;top:4px;right:4px;width:44px;padding:0;border:0;background:none;font-size:22px;-webkit-backdrop-filter:none;backdrop-filter:none}
 #tip{position:fixed;left:0;top:0;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;pointer-events:none;opacity:0;transform:translate(14px,14px);transition:opacity .12s ease-out;white-space:nowrap}
@@ -63,7 +65,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Pièce 2,45 × 3,46 m, porte 62 cm (à mesurer), fenêtre 116 cm, placard 128 cm : votre plan.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
-<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau.</li>
+<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; PC, clavier et souris noirs sur le plateau.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : LED derrière le lit et derrière l’écran, LED sous l’étagère, plafonnier plat tamisé.</li>
 <li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, une colonne entre le lit et le bureau, un plafonnier plat blanc au centre, une lampe de bureau à pince.</li>
@@ -592,6 +594,50 @@ const thumb = (p0, h0, p1, h1, w, t, mat) => { // button lying along the thumb w
 thumb(625, 19, 812, 21.5, 0.005, 0.0052, mGloss); thumb(842, 21.8, 1040, 24.5, 0.005, 0.0052, mGloss); thumb(500, 9, 655, 13, 0.011, 0.0046, mGloss); // G5, G4, sniper button
 tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102 g. Repose-pouce à gauche, molette à deux modes, 13 boutons.');
 
+// PC: be quiet! Pure Base 501 DX black, 231 × 463 × 450 mm, on the desk to the left of the screen (31 cm are free there). +x is the user's right, +z comes toward them; the glass is on the left. Its RGB is set to white, like the keyboard
+const pc = group(desk, 0.47, 0.7575, 0.025, Math.PI);
+{
+  const X = 0.1155, H0 = 0.018, H1 = 0.463, Z = 0.225, HM = (H0 + H1) / 2;
+  const shellB = std('#1b1c1e', { roughness: 0.55 }), dark = std('#0f1011', { roughness: 0.7 }), alu = std('#9a9da2', { metalness: 0.85, roughness: 0.35 }), white = std('#f4f7ff', { emissive: '#eef3ff', emissiveIntensity: 0.9 });
+  const put = (w, h, d, m, x, y, z) => mesh(box(w, h, d), m, x, y, z, pc);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(rbox(0.04, H0 + 0.004, 0.045, 0.004), dark, sx * 0.085, H0 / 2, sz * 0.17, pc);
+  // chassis: right side, floor, top, back, and the steel frame round the glass
+  put(0.004, H1 - H0, 0.41, shellB, X - 0.002, HM, -0.02);
+  for (const y of [H0 + 0.002, H1 - 0.002]) put(0.231, 0.004, 0.41, shellB, 0, y, -0.02);
+  put(0.231, H1 - H0, 0.004, dark, 0, HM, -Z + 0.002);
+  for (const y of [H0 + 0.0125, H1 - 0.0125]) put(0.004, 0.025, 0.41, shellB, -X + 0.002, y, -0.02);
+  for (const z of [-Z + 0.012, 0.17]) put(0.004, H1 - H0, 0.024, shellB, -X + 0.002, HM, z);
+  const pane = put(0.003, H1 - H0 - 0.05, 0.36, std('#20242a', { roughness: 0.06, transparent: true, opacity: 0.22, depthWrite: false }), -X + 0.0015, HM, -0.022); pane.castShadow = false;
+  // top grille and ports
+  put(0.17, 0.0015, 0.3, dark, 0, H1 + 0.0005, -0.04);
+  for (const [x, w] of [[-0.05, 0.013], [-0.028, 0.013], [0, 0.009]]) put(w, 0.0012, 0.005, alu, x, H1 + 0.0006, 0.2);
+  for (const x of [0.03, 0.05]) mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.0014, 20), alu, x, H1 + 0.0006, 0.2, pc);
+  // front: rounded block faced with fine mesh, two light bars that flare out at both ends
+  const dots = cv(64, 64); { const c = dots.getContext('2d'); c.fillStyle = '#2b2d30'; c.fillRect(0, 0, 64, 64); c.fillStyle = '#08090a'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(8 + i * 16 + (j % 2 ? 8 : 0), 8 + j * 16, 5, 0, 7); c.arc(8 + i * 16 - (j % 2 ? 56 : 0), 8 + j * 16, 5, 0, 7); c.fill(); } }
+  mesh(rbox(0.231, H1 - H0, 0.045, 0.014, 5), shellB, 0, HM, Z - 0.0225, pc);
+  put(0.2, 0.375, 0.0012, std('#ffffff', { map: tex(dots, [20, 37]), roughness: 0.6 }), 0, 0.24, Z);
+  const bar = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = put(0.0036, l + 0.0036, 0.003, white, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Z + 0.0008); m.rotation.z = Math.atan2(a[0] - b[0], b[1] - a[1]); m.castShadow = false; };
+  for (const s of [-1, 1]) { const line = [[s * 0.1, 0.046], [s * 0.088, 0.06], [s * 0.009, 0.069], [s * 0.009, 0.417], [s * 0.088, 0.426], [s * 0.1, 0.434]]; line.slice(1).forEach((q, i) => bar(line[i], q)); }
+  const lg = cv(256, 64); { const c = lg.getContext('2d'); c.fillStyle = '#b9bcc1'; c.font = '700 46px Figtree, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('be quiet!', 128, 32); }
+  mesh(new THREE.PlaneGeometry(0.044, 0.011), std('#ffffff', { map: tex(lg), transparent: true }), 0, 0.037, Z + 0.0008, pc);
+  // inside, seen through the glass: tray, power-supply cover, board, memory stick, cooler, graphics card, rear fan
+  put(0.003, 0.33, 0.39, shellB, 0.07, 0.285, -0.025);
+  put(0.18, 0.09, 0.395, shellB, -0.015, 0.068, -0.024);
+  put(0.002, 0.244, 0.244, std('#15181b', { roughness: 0.6 }), 0.064, 0.315, -0.095);
+  put(0.03, 0.05, 0.12, dark, 0.05, 0.405, -0.13);
+  put(0.032, 0.133, 0.006, dark, 0.046, 0.35, -0.005); put(0.004, 0.133, 0.007, white, 0.029, 0.35, -0.005);
+  const fan = (x, y, z, r, d, axis) => { const g = group(pc, x, y, z); if (axis === 'y') g.rotation.x = Math.PI / 2;
+    mesh(new THREE.TorusGeometry(r, 0.004, 10, 48), dark, 0, 0, 0, g); mesh(new THREE.CylinderGeometry(r * 0.32, r * 0.32, d, 28), dark, 0, 0, 0, g).rotation.x = Math.PI / 2;
+    for (let k = 0; k < 9; k++) { const p = group(g); p.rotation.z = k * TAU / 9; mesh(box(r * 0.3, r * 0.66, 0.002), shellB, 0, r * 0.64, 0, p).rotation.y = 0.55; } };
+  for (let k = 0; k < 14; k++) put(0.115, 0.12, 0.0012, alu, -0.02, 0.355, -0.125 + k * 0.0042); // tower cooler, fan toward the front
+  fan(-0.02, 0.355, -0.052, 0.058, 0.02);
+  fan(-0.02, 0.37, -Z + 0.02, 0.064, 0.02);
+  mesh(rbox(0.123, 0.044, 0.29, 0.006), std('#232528', { roughness: 0.45 }), -0.008, 0.222, -0.072, pc); // RX 9070 Challenger, 290 × 123 × 51 mm, fans down
+  put(0.122, 0.003, 0.286, alu, -0.008, 0.2455, -0.072);
+  for (const z of [-0.168, -0.072, 0.024]) fan(-0.008, 0.199, z, 0.043, 0.008, 'y');
+}
+tag(pc, 'Ton PC, boîtier be quiet! Pure Base 501 DX', "RX 9070 16 Go et Ryzen 5 7500X3D, 1 771 € en tout. Posé à gauche de l'écran, vitre côté lit. 23 × 46 × 45 cm.");
+
 const ps5 = group(desk, 0.4, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // chrome ring + dark base; glossy black core between two white shells that open out toward the top
   const ring = mesh(new THREE.TorusGeometry(0.118, 0.0045, 16, 96), std('#dfe2e6', { metalness: 1, roughness: 0.08 }), 0, 0.005, 0, ps5); ring.rotation.x = Math.PI / 2;
@@ -987,6 +1033,7 @@ const LINKS = new Map([
   [kb, [['Clavier Gamakay', '≈ 79,41 €', 'https://gamakay.com/products/gamakay-tk75he-v2-8k-polling-rate-rt-accuracy-hall-effect-keyboard?variant=44792900616381']]],
   [ninja, [['Tapis Artisan', '64,90 €', 'https://maxesport.gg/fr/products/artisan-fx-zero-soft-xl-noir']]],
   [mouse, [['Souris Logitech', '96,30 €', 'https://www.amazon.fr/dp/B07W6JNY7T']]],
+  [pc, [['Boîtier', '85,49 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_boi_sa_puis_ref_est_in20027737.html'], ['Carte graphique', '842,97 €', 'https://www.pccomponentes.fr/carte-graphique-asrock-radeon-rx-9070-challenger-16gb-gddr6-fsr-4'], ['Processeur', '248,05 €', 'https://www.pccomponentes.fr/processeurs-processeur-amd-ryzen-5-7500x3d-6-coeurs-4-0-ghz-4-5-ghz-turbo-3d-v-cache-socket-am5-boite'], ['Mémoire', '246,99 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wme_ddr5_puis_ref_est_in20030590.html'], ['SSD', '154,11 €', 'https://www.pccomponentes.fr/disque-dur-kingston-technology-nv3-1-to-m-2-pci-express-4-0-nvme-3d-nand'], ['Carte mère', '99,74 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_cm_am5_puis_ref_est_in20032904.html'], ['Alimentation', '75,99 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ali_puis_ref_est_in20030100.html'], ['Ventirad', '18,04 €', 'https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ven_puis_ref_est_in20032020.html']]],
   [ps5, [['Support Sony', '25,60 €', 'https://www.amazon.fr/dp/B0CMXKVZDX']]],
   [chair, [['Chaise Sihoo', '459,99 €', 'https://fr.sihoo.com/products/doro-c300-pro-v2?variant=51084137496891']]],
   [shelfG, [['Étagère LAMO', '96,59 €', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845']]],
