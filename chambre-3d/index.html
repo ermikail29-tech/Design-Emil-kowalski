@@ -1219,7 +1219,13 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       for (const z of [z0 + E / 2, Z - E / 2]) B(d, 1.47, E, m, X - d / 2, 0.735, z);
       for (const y of [0, 1.43]) board(y, z0 + E, Z - E, d, m, E); for (const i of [1, 2, 3]) board(E + i * p - 0.0165, z0 + E, Z - E, d, m, 0.0165);
       B(0.34, 0.33, 0.334, blk, X - d / 2 + 0.01, E + 2 * p + 0.1675, zc); for (const i of [0, 1]) { const y = E + 2 * p + 0.084 + i * 0.167; B(0.014, 0.164, 0.332, m, X - d + 0.013, y, zc); mesh(new THREE.SphereGeometry(0.009, 14, 10), std('#a98a5c', { metalness: 0.7, roughness: 0.35 }), X - d - 0.002, y, zc, g); }
-      bin(E, zc, 0.3, d, 0.24); books(E + p, z0 + E + 0.01, 10, d, 0.27); books(E + 3 * p, z0 + E + 0.01, 6, d, 0.25); pot(E + 3 * p, Z - 0.12, d);
+      ['#1d1e20', '#8a5a3c', '#1d1e20', '#d9d4c8'].forEach((c, i) => { // four 8 cm binders, spine label and finger ring
+        const z = z0 + E + 0.045 + i * 0.081, x = X - d + 0.02; B(0.285, 0.318, 0.077, std(c, { roughness: 0.7 }), x + 0.1425, E + 0.159, z); B(0.002, 0.12, 0.05, paper, x - 0.0005, E + 0.215, z);
+        mesh(new THREE.TorusGeometry(0.011, 0.002, 10, 28), std('#b9bcc0', { metalness: 0.9, roughness: 0.25 }), x - 0.0005, E + 0.06, z, g).rotation.y = Math.PI / 2;
+      });
+      for (let i = 0, z = z0 + E + 0.008; i < 16; i++) { const t = 0.009 + rnd() * 0.005, big = i % 3 === 0, w = big ? 0.24 : 0.21, h = big ? 0.32 : 0.297; B(w, h, t, std(COL[i % 7], { roughness: 0.75 }), X - d + 0.025 + w / 2, E + p + h / 2, z + t / 2); z += t + 0.0015; } // notebooks, 24 × 32 and A4
+      const y = E + 3 * p, glass = c => std(c, { transparent: true, opacity: 0.8, roughness: 0.08 }), gold = std('#b08d57', { metalness: 0.85, roughness: 0.25 });
+      for (const [dz, dx, w, h, c, cap] of [[-0.11, 0.09, 0.06, 0.085, '#c98a3c', blk], [-0.025, 0.12, 0.05, 0.11, '#23262b', gold], [0.05, 0.08, 0.055, 0.075, '#9fb4bf', blk], [0.12, 0.13, 0.045, 0.1, '#7a4a2a', gold]]) { mesh(rbox(0.032, h, w, 0.005), glass(c), X - d + dx, y + h / 2, zc + dz, g); mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.03, 24), cap, X - d + dx, y + h + 0.015, zc + dz, g); } // perfumes
     },
     () => { // FJÄLLBO 51 × 36 × 136: black metal, curved corner plates, stained pine top
       const d = 0.36, z0 = Z - 0.51, zc = Z - 0.255, s = new THREE.Shape(); s.lineTo(0.08, 0); s.quadraticCurveTo(0.012, -0.012, 0, -0.08); s.closePath(); const plate = new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: false });
@@ -1273,7 +1279,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
     ['Meuble fermé BESTÅ', 'Brun-noir, 60 × 22 × 64 cm. Pousse la porte pour ouvrir. Cache tout. Mur à percer.', [['Meuble mural BESTÅ', '60 €', 'https://www.ikea.com/fr/fr/p/besta-combinaison-rangement-murale-brun-noir-lappviken-brun-noir-s49429665/']]],
     ['Panneau SKÅDIS', 'Noir, 56 × 56 cm, vendu avec 3 boîtes et 5 crochets : câbles, stylos, manettes. Mur à percer.', [['Panneau SKÅDIS complet', '24,50 €', 'https://www.ikea.com/fr/fr/p/skadis-panneau-perfore-combinaison-noir-s09546505/']]],
     ['Tablettes MOSSLANDA', 'Noires, 55 × 12 cm : les livres et mangas se voient de face. Mur à percer.', [['Tablette 55 cm (3 en tout)', '5,99 €', 'https://www.ikea.com/fr/fr/p/mosslanda-tablette-pour-photos-noir-20291767/']]],
-    ['Colonne KALLAX', 'Seulement avec le bureau de 100. 42 × 39 × 147 cm, effet noyer. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
+    ['Colonne KALLAX', 'Seulement avec le bureau de 100. 42 × 39 × 147 cm, effet noyer. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
     ['Métal FJÄLLBO', 'Seulement avec le bureau de 100. 51 × 36 × 136 cm, métal noir et dessus en bois. À fixer au mur.', [['Étagère FJÄLLBO', '59,99 €', 'https://www.ikea.com/fr/fr/p/fjaellbo-etagere-noir-70342199/']], true],
     ['Colonne Levanna', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer, 40 × 36 × 160 cm, deux portes, étagères en verre. Vendue pour la salle de bains. À fixer au mur, cache la prise.', [['Colonne GoodHome Levanna', '189 €', 'https://www.castorama.fr/colonne-de-salle-de-bains-effet-noyer-2-portes-l-40-x-h-160-x-p-36-cm-levanna/5059340765433_CAFR.prd']], true],
     ['Vitrine BLÅLIDEN', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Métal noir et verre, 35 × 32 × 151 cm. Protège de la poussière, montre tout. Bloque la prise. À fixer au mur.', [['Vitrine BLÅLIDEN', '99,95 €', 'https://www.ikea.com/fr/fr/p/blaliden-vitrine-noir-00520519/']], true],
@@ -1296,7 +1302,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
   $('next').addEventListener('click', () => { show(cur + 1); look(); });
   $('sname').addEventListener('click', look);
   $('size').addEventListener('click', () => { select(null); setDesk(!small); show(!small && INFO[cur][3] ? 0 : cur); });
-  show(0);
+  show(6); // the user's pick: KALLAX, with the 100 desk
 }
 
 const [p0, t0] = view('ensemble');
