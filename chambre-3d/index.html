@@ -598,7 +598,7 @@ const laptop = group(desk, 0.51, 0.7575, 0.05);
   const slash = new THREE.Shape([[0, 0], [0.05, 0], [0.058, 0.011], [0, 0.011]].map(([x, y]) => new THREE.Vector2(x, y))); // blue accent, flush with the lid's edge
   mesh(new THREE.ShapeGeometry(slash), std('#1f9ad6', { roughness: 0.25, metalness: 0.4 }), 0.00995, 0.118, 0.175, laptop).rotation.y = Math.PI / 2;
 }
-tag(laptop, 'Laptop Gigabyte Aero X16', "Fermé, debout sur un support vertical (modèle à choisir) : 35,5 × 25,1 × 2 cm, 1,9 kg. Ryzen 9 270, RTX 5060, 16 Go, 1 To. Il se branche à l'écran MSI en HDMI 2.1 et prend 9 cm de large sur le bureau.");
+tag(laptop, 'Laptop Gigabyte Aero X16', "Fermé, debout sur un support vertical UGREEN noir : 35,5 × 25,1 × 2 cm, 1,9 kg. Ryzen 9 270, RTX 5060, 16 Go, 1 To. Il se branche à l'écran MSI en HDMI 2.1 et prend 9 cm de large sur le bureau.");
 
 const ps5 = group(desk, 0.36, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // chrome ring + dark base; glossy black core between two white shells that open out toward the top
@@ -774,7 +774,7 @@ const plant = group(G.right), PZ = DZ + 0.45, PTX = W / 2 - 0.1;
   lathe([[0, 0.002], [0.074, 0.002], [0.08, 0.004], [0.0865, 0.014], [0.0865, 0.017], [0.082, 0.013], [0, 0.012]], potMat);
   lathe([[0, 0.013], [0.074, 0.013], [0.081, 0.016], [0.0835, 0.024], [0.0835, 0.13], [0.0825, 0.1335], [0.08, 0.135], [0.0775, 0.133], [0.0765, 0.128], [0.0765, 0.1]], potMat);
   mesh(new THREE.CircleGeometry(0.077, 40), std('#3a2c22', { roughness: 1 }), PTX, 1.712, PZ, plant).rotation.x = -Math.PI / 2;
-  // Der Rose pothos: pointed bright-green leaves with pale veins, on trailing stems
+  // pothos: pointed bright-green leaves with pale veins, on trailing stems
   const lc = cv(128, 192), g = lc.getContext('2d');
   g.beginPath(); g.moveTo(64, 8); g.bezierCurveTo(10, -6, -22, 88, 64, 190); g.bezierCurveTo(150, 88, 118, -6, 64, 8); g.closePath();
   const lg = g.createLinearGradient(0, 0, 0, 192); lg.addColorStop(0, '#5f9c35'); lg.addColorStop(1, '#3f7f24'); g.fillStyle = lg; g.fill(); g.clip();
@@ -797,7 +797,7 @@ const plant = group(G.right), PZ = DZ + 0.45, PTX = W / 2 - 0.1;
   at.forEach((m, i) => { lv.setMatrixAt(i, m); lv.setColorAt(i, new THREE.Color().setHSL(0.27, 0.12, 0.72 + rand() * 0.26)); });
   lv.castShadow = lv.receiveShadow = true; plant.add(lv);
 }
-tag(plant, 'Pothos artificiel Der Rose, pot LE TAUCI 17 cm', 'La seule touche de vert de la pièce. Artificiel : ni arrosage ni lumière à prévoir. Les tiges font 86 cm : pose-en une partie sur l’étagère ou raccourcis-les pour ne pas cacher l’écran.');
+tag(plant, 'Pothos, vraie plante, pot LE TAUCI 17 cm', 'La seule touche de vert de la pièce. Un peu d’eau une fois par semaine, pas de soleil direct. Il arrive petit (15 à 20 cm) : les tiges retombent comme ici après quelques mois. Toxique pour les chats et les chiens.');
 // shelf decor: books between two metal bookends on the left
 const books = group(G.right), SX = W / 2 - 0.1, ST = 1.595;
 const endMat = std('#18191b', { roughness: 0.45, name: 'end' });
@@ -945,7 +945,7 @@ mesh(box(DW, 2.05, 0.04), std('#2a2623', { roughness: 0.8 }), -DW / 2, 1.025, 0,
 for (let k = 0; k < 16; k++) mesh(box(0.026, 1.98, 0.008), M.oak, -DW / 2 - 0.304 + k * 0.0405, 1.025, -0.024, doorLeaf);
 mesh(box(0.016, 0.4, 0.016), M.black, -DW / 2 - 0.25, 1.0, -0.058, doorLeaf);
 for (const dy of [-0.15, 0.15]) mesh(box(0.012, 0.012, 0.03), M.black, -DW / 2 - 0.25, 1.0 + dy, -0.043, doorLeaf);
-tag(doorLeaf, 'Porte rainurée, 72 cm cadre compris', "Rainurée, même noyer que le reste, poignée barre noire. Elle s'ouvre à fond sans toucher le bureau.");
+tag(doorLeaf, 'Porte rainurée, 72 cm cadre compris', "Idée de design, pas un produit : je n'ai pas trouvé cette porte rainurée toute faite. Elle s'ouvre à fond sans toucher le bureau.");
 let doorOpen = false;
 $('door').addEventListener('click', () => { doorOpen = !doorOpen; $('door').setAttribute('aria-pressed', doorOpen); });
 
@@ -993,11 +993,11 @@ const LINKS = new Map([
   [kb, [['Clavier Gamakay', '≈ 79,41 €', 'https://gamakay.com/products/gamakay-tk75he-v2-8k-polling-rate-rt-accuracy-hall-effect-keyboard?variant=44792900616381']]],
   [ninja, [['Tapis Artisan', '64,90 €', 'https://maxesport.gg/fr/products/artisan-fx-zero-soft-xl-noir']]],
   [mouse, [['Souris Logitech', '96,30 €', 'https://www.amazon.fr/dp/B07W6JNY7T']]],
-  [laptop, [['Laptop Gigabyte', '1 349,99 €', 'https://www.fnac.com/PC-portable-Gaming-Gigabyte-Aero-X16-3VHL3FRC94DH-16-WQXGA-165-Hz-Copilot-PC-AMD-Ryzen-AI-9-16-Go-RAM-1-To-SSD-Nvidia-GeForce-RTX-5060-Gris-sideral/a22676556/w-4']]],
+  [laptop, [['Laptop Gigabyte', '1 349,99 €', 'https://www.fnac.com/PC-portable-Gaming-Gigabyte-Aero-X16-3VHL3FRC94DH-16-WQXGA-165-Hz-Copilot-PC-AMD-Ryzen-AI-9-16-Go-RAM-1-To-SSD-Nvidia-GeForce-RTX-5060-Gris-sideral/a22676556/w-4'], ['Support UGREEN', '22,09 €', 'https://www.amazon.fr/dp/B0CBJLM51J']]],
   [ps5, [['Support Sony', '25,60 €', 'https://www.amazon.fr/dp/B0CMXKVZDX']]],
   [chair, [['Chaise Sihoo', '459,99 €', 'https://fr.sihoo.com/products/doro-c300-pro-v2?variant=51084137496891']]],
   [shelfG, [['Étagère LAMO', '96,59 €', 'https://www.manomano.fr/p/lamo-manufaktur-etagre-murale-en-bois-massif-bord-regulier-etagre-de-rangement-industrial-bois-brut-equerre-noire-40cm-lwg-01-a-001-40js-32046606?model_id=50148845']]],
-  [plant, [['Plante Der Rose', '11,99 €', 'https://www.amazon.fr/dp/B0F611LS94'], ['Pot LE TAUCI', '29,99 €', 'https://www.amazon.fr/dp/B0G127L5CM']]],
+  [plant, [['Vrai pothos', '23,99 €', 'https://www.truffaut.com/scindapsus-golden-pothos-plante-retombante-grimpante-15-20-cm-pot-12-cm.html'], ['Pot LE TAUCI', '29,99 €', 'https://www.amazon.fr/dp/B0G127L5CM']]],
   [books, [['Serre-livres ALCO', '8,35 €', 'https://www.amazon.fr/dp/B000MPN8CA']]],
   [clockN, [['Horloge', '49,99 €', 'https://www.amazon.fr/dp/B0GJK78GFC']]],
   [bigFrame, [['Tableau', '60,95 € + 12 €', 'https://www.amazon.fr/dp/B0CJP1HJ5R']]],
