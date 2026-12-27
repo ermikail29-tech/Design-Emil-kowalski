@@ -362,7 +362,7 @@ wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
 for (const [g, w, d, x, z] of [[G.right, 0.01, L, W / 2 - 0.005, 0], [G.left, 0.01, 1.51, -W / 2 + 0.005, -0.975], [G.left, 0.01, 0.79, -W / 2 + 0.005, 1.335], [G.near, 0.45, 0.01, 0.28, L / 2 - 0.005]]) mesh(box(w, 0.065, d), M.white, x, 0.0325, z, g).userData.label = { name: 'Plinthe blanche', note: '6,5 cm de haut, mesurée sur place.' };
 mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
 const ground = mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene); ground.castShadow = false;
-ground.userData.label = { name: 'Parquet GoodHome Belve M, chêne verni blanc', note: '10 paquets, avec une sous-couche et des plinthes blanches. Parquet et sous-couche compatibles avec le chauffage au sol.' };
+ground.userData.label = { name: 'Parquet GoodHome Belve M, chêne verni blanc', note: '10 paquets, sous-couche en fibre de bois (2 paquets), film pare-vapeur et plinthes blanches. Parquet et sous-couche compatibles avec le chauffage au sol.' };
 
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight('#ffffff', '#a39b8f', 0.75);
@@ -1021,7 +1021,7 @@ const LINKS = new Map([
   [bigFrame, [['Tableau', '60,95 € + 12 €', 'https://www.amazon.fr/dp/B0CJP1HJ5R']]],
   [pend, [['Plafonnier Philips Hue', '119,99 €', 'https://www.philips-hue.com/fr-fr/p/hue-white-ambiance-panneau-de-plafond-rond-tento-wa-led-42-1-cm-noir/8720169330733']]],
   [deskLamp, [['Lampe Alba', '48 €', 'https://www.amazon.fr/dp/B015Z4BK5E']]],
-  [ground, [['Parquet (10 paquets)', '39,50 € / paquet', 'https://www.castorama.fr/parquet-contrecolle-clipsable-en-chene-verni-blanc-goodhome-belve-m/5059340351773_CAFR.prd'], ['Sous-couche', '39,90 €', 'https://www.castorama.fr/sous-couche-pour-parquet-volden-ep-2mm-10m-/5063022038869_CAFR.prd'], ['Plinthes, lot de 5', '20,50 €', 'https://www.castorama.fr/plinthe-mdf-blanche-220-x-6-cm-goodhome-decor-10-lot-de-5-/3663602530978_CAFR.prd']]],
+  [ground, [['Parquet (10 paquets)', '39,50 € / paquet', 'https://www.castorama.fr/parquet-contrecolle-clipsable-en-chene-verni-blanc-goodhome-belve-m/5059340351773_CAFR.prd'], ['Sous-couche bois (2 paquets)', '20,90 € / paquet', 'https://www.castorama.fr/sous-couche-fibre-de-bois-pour-sol-stratifie-volden-ep-5mm-7m-/5063022038852_CAFR.prd'], ['Film pare-vapeur', '19,50 €', 'https://www.castorama.fr/film-pare-vapeur-pour-sol-stratifie-volden-ep-0-15cm-20m-/5063022038333_CAFR.prd'], ['Plinthes, lot de 5', '20,50 €', 'https://www.castorama.fr/plinthe-mdf-blanche-220-x-6-cm-goodhome-decor-10-lot-de-5-/3663602530978_CAFR.prd']]],
 ]);
 function setHover(o) { if (o === hovered) return; const prev = hovered; hovered = o; glow(prev); glow(o); }
 function select(o, stay) {
@@ -1156,7 +1156,7 @@ scene.traverse(({ material: m }) => {
 });
 ['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 274QPF X30MV mini-LED sur bras Invision MX450 noir', 'Bureau Direkt Interiör Professional 120 × 60, noyer / noir', 'Lattes Action, feutre noir', 'Étagère LAMO 120 × 20, noire'].forEach((name, i) => { [chair, mon, desk, slats, shelfG][i].userData.label.name = name; });
 
-for (const o of [shelfG, plant, books, clockN, bigFrame, pend, deskLamp, ground]) o.userData.label.note = 'Plus tard, pas dans la liste à 1 500 €. ' + o.userData.label.note;
+for (const o of [shelfG, plant, books, clockN, bigFrame, pend, deskLamp]) o.userData.label.note = 'Plus tard, pas dans la liste à 1 500 €. ' + o.userData.label.note;
 
 // ---------- desk 120 or 100 cm long, same model: the door-side end stays at z = 1.0, the bed-side end moves ----------
 let small = false;
