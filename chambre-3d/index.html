@@ -69,7 +69,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout sur un support au bout du bureau.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : LED derrière le lit et derrière l’écran, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, un rangement au choix entre le lit et le bureau (18 modèles, flèches en bas ; les 8 premiers sont de vrais meubles, avec leur lien), un plafonnier plat à bord noir au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, un rangement au choix entre le lit et le bureau (13 vrais meubles avec leur lien, flèches en bas), un plafonnier plat à bord noir au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60 ou 100 × 60, tapis 230 × 160. Touche un objet pour ouvrir la page du produit.</small>
 </header>
@@ -1151,7 +1151,7 @@ const SMALL = [ // [object, key, value at 100 cm]; the value at 120 cm is read f
 ].map(([o, k, v]) => [o, k, o[k], v]);
 const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b : a; $('size').setAttribute('aria-pressed', s); };
 
-// ---------- storage beside the desk: eight real products, then ten generic types; each is built the first time it is shown ----------
+// ---------- storage beside the desk: thirteen real products; each is built the first time it is shown ----------
 {
   const X = W / 2, wal = std('#ffffff', { map: wood('s#7f6d62'), roughness: 0.55 }), blk = std('#18191b', { roughness: 0.45, metalness: 0.3 }), paper = std('#efe8d8', { roughness: 1 }), can = std('#3a3b3f', { roughness: 0.95 });
   let g, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1165,9 +1165,12 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
   const pot = (y, z, d = 0.22) => { mesh(new THREE.CylinderGeometry(0.045, 0.036, 0.08, 28), std('#e4e2dd', { roughness: 0.4 }), X - d / 2, y + 0.04, z, g); const m = std('#4f8a35', { roughness: 0.6, side: THREE.DoubleSide }); for (let i = 0; i < 26; i++) { const l = mesh(new THREE.SphereGeometry(0.022, 8, 6), m, X - d / 2 + (rnd() - 0.5) * 0.1, y + 0.1 + rnd() * 0.07, z + (rnd() - 0.5) * 0.11, g); l.scale.set(1, 0.3, 0.7); l.rotation.set(rnd() * 2, rnd() * 6, rnd()); } };
   const cup = (y, z, d = 0.22) => { mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.1, 24), blk, X - d / 2, y + 0.05, z, g); for (let i = 0; i < 5; i++) mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.16, 6), std(COL[i + 1]), X - d / 2 + (rnd() - 0.5) * 0.03, y + 0.1, z + (rnd() - 0.5) * 0.03, g).rotation.set((rnd() - 0.5) * 0.25, 0, (rnd() - 0.5) * 0.25); };
   const cube = (y, z, s, d, m = wal) => { board(y, z, z + s, d, m); board(y + s - T, z, z + s, d, m); for (const q of [z + T / 2, z + s - T / 2]) B(d, s, T, m, X - d / 2, y + s / 2, q); B(0.006, s, s, m, X - 0.003, y + s / 2, z + s / 2); };
-  const tower = (y0, y1, z0, z1, d, n) => { for (const q of [z0 + T / 2, z1 - T / 2]) B(d, y1 - y0, T, wal, X - d / 2, (y0 + y1) / 2, q); B(0.006, y1 - y0, z1 - z0, wal, X - 0.003, (y0 + y1) / 2, (z0 + z1) / 2); const ys = []; for (let i = 0; i <= n; i++) { const y = y0 + (y1 - y0 - T) * i / n; board(y, z0 + T, z1 - T, d); ys.push(y + T); } return ys; };
-  const A = -0.63, Z = -0.23, C = (A + Z) / 2; // 40 cm beside the 120 desk; everything slides 20 cm with the 100 one
+  const Z = -0.23; // the desk side: 40 cm of floor beside the 120 desk; everything slides 20 cm with the 100 one
   const timber = v => std('#ffffff', { map: wood(v), roughness: 0.55 }), pane = opacity => std('#dfe8ea', { transparent: true, opacity, roughness: 0.08 });
+  const reeded = (w, h, x, y, z) => { // fluted glass
+    const c = cv(256, 4), k = c.getContext('2d'); for (let i = 0; i < 256; i++) { k.fillStyle = `rgba(205,214,217,${0.26 + 0.3 * Math.abs(Math.sin(i * Math.PI / 8))})`; k.fillRect(i, 0, 1, 4); }
+    const p = mesh(new THREE.PlaneGeometry(w, h), std('#ffffff', { map: tex(c), transparent: true, roughness: 0.2 }), x, y, z, g); p.rotation.y = -Math.PI / 2; p.castShadow = false;
+  };
   const V = [ // same order as INFO
     () => { // String Pocket: wire ladders 50 cm high, three boards 60 × 15
       const m = timber('s#776254'), z0 = Z - 0.6, y0 = 1.06, x = X - 0.136, y = i => y0 + 0.033 + i * 0.055;
@@ -1175,11 +1178,11 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       for (const i of [0, 4, 8]) board(y(i), z0 + 0.008, Z - 0.008, 0.15, m, 0.018);
       books(y(0) + 0.018, z0 + 0.03, 11, 0.15, 0.19); cup(y(0) + 0.018, Z - 0.08, 0.15); stack(y(4) + 0.018, z0 + 0.16, 0.15); pot(y(4) + 0.018, Z - 0.13, 0.15); books(y(8) + 0.018, z0 + 0.3, 8, 0.15, 0.19);
     },
-    () => { // three EKET cubes, 35 × 35 × 35: two drawers, open, glass door; the top is level with the black shelf
+    () => { // three EKET cubes, 35 × 35 × 35: open, two drawers (above the bed, so they open), glass door; the top is level with the black shelf
       const m = timber('s#7d604d'), s = 0.35, z0 = Z - s, zc = Z - s / 2, y0 = 0.545, F = X - s + 0.006, white = std('#ecebe7', { roughness: 0.4 });
       for (let i = 0; i < 3; i++) cube(y0 + i * s, z0, s, s, m);
-      B(0.004, 0.306, 0.306, blk, F + 0.008, y0 + s / 2, zc); for (const k of [-1, 1]) B(0.012, 0.149, 0.3, m, F, y0 + s / 2 + k * 0.0765, zc);
-      books(y0 + s + T, z0 + T + 0.008, 8, s, 0.25); pot(y0 + 2 * s + T, zc, s);
+      B(0.004, 0.306, 0.306, blk, F + 0.008, y0 + 1.5 * s, zc); for (const k of [-1, 1]) B(0.012, 0.149, 0.3, m, F, y0 + 1.5 * s + k * 0.0765, zc);
+      books(y0 + T, z0 + T + 0.008, 8, s, 0.25); pot(y0 + 2 * s + T, zc, s);
       B(0.004, 0.302, 0.302, pane(0.2), F, y0 + 2.5 * s, zc).castShadow = false; mesh(new THREE.SphereGeometry(0.007, 14, 10), white, F - 0.008, y0 + 2.5 * s, Z - 0.05, g); for (const k of [-1, 1]) B(0.006, 0.026, 0.026, white, F - 0.002, y0 + 2.5 * s + k * 0.13, z0 + 0.04);
     },
     () => { // MOSSJÖN 36 × 18 × 102: anthracite frame, reeded glass door, open niche below
@@ -1190,8 +1193,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       for (const y of [0.985, 1.19, 1.39]) B(d - 0.03, 0.005, 0.32, pane(0.35), X - d / 2, y, zc).castShadow = false;
       for (const z of [z0 + 0.002, Z - 0.002]) B(d - 0.036, h, 0.003, pane(0.22), X - d / 2, yc, z).castShadow = false;
       for (const z of [z0 + 0.018, Z - 0.018]) B(0.014, h, 0.022, m, x, yc, z); for (const k of [-1, 1]) B(0.014, 0.022, 0.32, m, x, yc + k * (h / 2 - 0.011), zc);
-      const c = cv(256, 4), k = c.getContext('2d'); for (let i = 0; i < 256; i++) { k.fillStyle = `rgba(205,214,217,${0.26 + 0.3 * Math.abs(Math.sin(i * Math.PI / 8))})`; k.fillRect(i, 0, 1, 4); }
-      const p = mesh(new THREE.PlaneGeometry(0.306, h - 0.04), std('#ffffff', { map: tex(c), transparent: true, roughness: 0.2 }), x, yc, zc, g); p.rotation.y = -Math.PI / 2; p.castShadow = false;
+      reeded(0.306, h - 0.04, x, yc, zc);
       B(0.014, 0.13, 0.012, blk, x - 0.014, yc, Z - 0.028);
       books(q + 0.006, z0 + 0.03, 9, d, 0.19); stack(0.988, zc, d); pot(1.193, zc, d); books(1.393, z0 + 0.05, 7, d, 0.15); stack(y0 + 0.012, zc, d);
     },
@@ -1226,36 +1228,58 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       for (const y of [0.15, 0.55, 0.95, 1.334]) { if (y < 1) B(d - 0.01, 0.012, 0.5, blk, X - d / 2, y, zc); mesh(plate, blk, X - d + 0.012, y - 0.006, z0 + 0.024, g).rotation.y = -Math.PI / 2; mesh(plate, blk, X - d + 0.008, y - 0.006, Z - 0.024, g).rotation.y = Math.PI / 2; }
       bin(0.156, zc, 0.4, d, 0.24); books(0.556, z0 + 0.03, 14, d, 0.27); books(0.956, z0 + 0.03, 8, d, 0.25); cup(0.956, Z - 0.12, d); stack(1.36, z0 + 0.16, d); pot(1.36, Z - 0.13, d);
     },
-    () => { for (const y of [0.72, 1.0, 1.28, 1.56]) board(y, A, Z, 0.22, wal, 0.03); books(0.75, A + 0.02, 7); pot(0.75, Z - 0.08); bin(1.03, C, 0.34); stack(1.31, A + 0.13); cup(1.31, Z - 0.07); books(1.59, A + 0.14, 7, 0.22, 0.21); },
-    () => { const L0 = -1.63; for (const y of [0.92, 1.24, 1.56]) board(y, L0, Z, 0.22, wal, 0.035); books(0.955, L0 + 0.05, 12); bin(0.955, -0.92, 0.34); stack(0.955, -0.5); pot(1.275, L0 + 0.12); books(1.275, -1.3, 9); cup(1.275, -0.78); bin(1.275, -0.45, 0.34); books(1.595, -1.6, 6, 0.22, 0.2); pot(1.595, -1.1); stack(1.595, -0.42); },
-    () => { const s = 0.33; [[0.62, Z - s], [0.95, Z - s * 2 - 0.0], [1.27, Z - s], [1.27, Z - s * 3]].forEach(([y, z]) => cube(y, z, s, 0.24)); books(0.642, Z - s + 0.03, 8, 0.24); bin(0.972, Z - s * 1.5, 0.27, 0.24); pot(1.292, Z - s / 2, 0.24); books(1.292, Z - s * 3 + 0.03, 7, 0.24); },
-    () => { const y = tower(0.62, 1.6, A, Z, 0.26, 3); books(y[0], A + 0.03, 9, 0.26, 0.25); bin(y[1], C, 0.34, 0.26); stack(y[2], A + 0.15, 0.26); cup(y[2], Z - 0.09, 0.26); pot(y[3], C, 0.26); },
-    () => { const L0 = -1.45, h = 0.4, y = 1.18, d = 0.28; mesh(rbox(d, h, Z - L0, 0.004), wal, X - d / 2, y + h / 2, (L0 + Z) / 2, g); const w = (Z - L0) / 3; for (let i = 0; i < 3; i++) { B(0.004, h - 0.012, w - 0.006, wal, X - d - 0.002, y + h / 2, L0 + w * (i + 0.5)); if (i) B(0.005, h, 0.004, blk, X - d - 0.0005, y + h / 2, L0 + w * i); B(0.012, 0.012, 0.12, blk, X - d - 0.01, y + 0.03, L0 + w * (i + 0.5)); } board(0.86, L0, Z, 0.22, wal, 0.03); books(0.89, L0 + 0.05, 10); pot(0.89, -0.75); stack(0.89, -0.42); },
-    () => { const L0 = -1.15; for (const z of [L0 + 0.12, C - 0.03, Z - 0.05]) B(0.014, 1.0, 0.024, blk, X - 0.007, 1.1, z); for (const y of [0.7, 1.0, 1.3, 1.58]) { const a = y === 0.7 || y === 1.3 ? A : L0; board(y, a, Z, 0.24, wal, 0.024); for (const z of [L0 + 0.12, C - 0.03, Z - 0.05]) if (z > a) B(0.22, 0.012, 0.012, blk, X - 0.11, y - 0.006, z); } books(0.724, A + 0.03, 8, 0.24); bin(1.024, -0.98, 0.3, 0.24); books(1.024, -0.72, 6, 0.24); pot(1.024, Z - 0.1, 0.24); stack(1.324, C, 0.24); books(1.604, L0 + 0.03, 8, 0.24, 0.21); cup(1.604, Z - 0.12, 0.24); },
-    () => { const yT = 1.6; for (const z of [A, Z - 0.02]) { rod([X - 0.34, 0, z], [X - 0.03, yT, z], 0.011, blk, g); rod([X - 0.03, 0, z], [X - 0.03, yT, z], 0.009, blk, g); } [[0.56, 0.24], [0.88, 0.2], [1.2, 0.15], [1.5, 0.1]].forEach(([y, d], i) => { board(y, A + 0.01, Z - 0.03, d + 0.02, wal); if (i === 0) bin(y + T, C, 0.34, d); if (i === 1) { books(y + T, A + 0.03, 8, d); } if (i === 2) { stack(y + T, C, d + 0.02); } if (i === 3) pot(y + T, C, d); }); },
-    () => { const d = 0.3; for (const x of [X - 0.012, X - d]) for (const z of [A, Z - 0.02]) B(0.018, 1.6, 0.018, blk, x, 0.8, z); for (const y of [0.55, 0.9, 1.25, 1.58]) { board(y, A - 0.008, Z - 0.012, d); for (const z of [A, Z - 0.02]) B(d, 0.014, 0.014, blk, X - d / 2, y - 0.007, z); } books(0.572, A + 0.03, 9, d, 0.26); bin(0.922, C, 0.34, d); stack(1.272, A + 0.15, d); cup(1.272, Z - 0.1, d); pot(1.602, C, d); },
-    () => { const d = 0.3, h = 1.6; mesh(rbox(d, h, Z - A, 0.004), wal, X - d / 2, h / 2, C, g); for (const [y, q] of [[0.03, 0.75], [0.79, 0.78]]) B(0.016, q, Z - A - 0.008, wal, X - d - 0.008, y + q / 2, C); B(0.014, 0.22, 0.012, blk, X - d - 0.024, 1.0, Z - 0.05); B(0.014, 0.12, 0.012, blk, X - d - 0.024, 0.68, Z - 0.05); pot(h, C, d); },
-    () => { const y = tower(0.0, 1.595, A, Z, 0.3, 5); bin(y[1], C, 0.33, 0.3); books(y[2], A + 0.03, 9, 0.3, 0.25); stack(y[3], A + 0.15, 0.3); cup(y[3], Z - 0.09, 0.3); books(y[4], A + 0.03, 5, 0.3, 0.24); pot(y[4], Z - 0.11, 0.3); },
+    () => { // GoodHome Levanna 40 × 36 × 160: two walnut doors, the grip is a dark groove down the right edge
+      const m = timber('s#80604b'), d = 0.36, zc = Z - 0.2; B(d - 0.022, 1.6, 0.4, m, X - (d - 0.022) / 2, 0.8, zc);
+      B(0.006, 1.594, 0.394, blk, X - d + 0.019, 0.8, zc); for (const y of [0.4, 1.2]) B(0.016, 0.796, 0.376, m, X - d + 0.008, y, zc - 0.012);
+      pot(1.6, zc, d);
+    },
+    () => { // BLÅLIDEN 35 × 32 × 151: black steel frame, glass on every side, three glass shelves
+      const d = 0.32, z0 = Z - 0.35, zc = Z - 0.175, h = 1.51;
+      for (const x of [X - 0.01, X - d + 0.01]) for (const z of [z0 + 0.01, Z - 0.01]) B(0.02, h, 0.02, blk, x, h / 2, z);
+      for (const y of [0.0175, h - 0.0125]) B(d, y < 1 ? 0.035 : 0.025, 0.35, blk, X - d / 2, y, zc);
+      for (const y of [0.4, 0.77, 1.14]) B(d - 0.03, 0.005, 0.32, pane(0.4), X - d / 2, y, zc).castShadow = false;
+      for (const z of [z0 + 0.004, Z - 0.004]) B(d - 0.04, 1.45, 0.003, pane(0.14), X - d / 2, 0.76, z).castShadow = false;
+      B(0.003, 1.45, 0.31, pane(0.14), X - d + 0.004, 0.76, zc).castShadow = false; mesh(new THREE.SphereGeometry(0.008, 14, 10), blk, X - d - 0.007, 0.8, Z - 0.012, g);
+      books(0.036, z0 + 0.03, 9, d, 0.27); stack(0.403, zc, d); pot(0.773, zc, d); books(1.143, z0 + 0.05, 7, d, 0.24);
+    },
+    () => { // BILLY / OXBERG 40 × 30 × 106: framed walnut door above a plinth
+      const m = timber('s#7d604d'), d = 0.28, z0 = Z - 0.4, zc = Z - 0.2, x = X - d - 0.009, y0 = 0.085, y1 = 1.055, yc = (y0 + y1) / 2;
+      for (const z of [z0 + 0.009, Z - 0.009]) B(d, 1.06, 0.018, m, X - d / 2, 0.53, z);
+      board(1.03, z0 + 0.018, Z - 0.018, d, m); board(0.075, z0 + 0.018, Z - 0.018, d, m); B(0.016, 0.075, 0.364, m, X - d + 0.03, 0.0375, zc); B(0.006, 1.0, 0.364, m, X - 0.003, 0.55, zc);
+      B(0.01, y1 - y0 - 0.1, 0.29, m, x + 0.002, yc, zc); for (const k of [-1, 1]) { B(0.018, y1 - y0, 0.052, m, x, yc, zc + k * 0.172); B(0.018, 0.052, 0.292, m, x, yc + k * ((y1 - y0) / 2 - 0.026), zc); }
+      mesh(new THREE.SphereGeometry(0.009, 14, 10), std('#4a3a30', { roughness: 0.5 }), x - 0.017, 0.62, Z - 0.03, g); stack(1.06, z0 + 0.13, d); pot(1.06, Z - 0.09, d);
+    },
+    () => { // two EKET cubes on black hairpin legs, 35 × 35 × 80: open above, door below
+      const m = timber('s#7d604d'), s = 0.35, z0 = Z - s, zc = Z - s / 2, F = X - s;
+      for (const x of [X - 0.05, F + 0.05]) for (const z of [z0 + 0.05, Z - 0.05]) { const o = z < zc ? 1 : -1; for (const k of [0, 1]) rod([x, 0.1, z + o * k * 0.06], [x, 0.006, z], 0.004, blk, g); mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.012, 20), blk, x, 0.006, z, g); }
+      for (const y of [0.1, 0.45]) cube(y, z0, s, s, m); B(0.012, 0.3, 0.3, m, F + 0.012, 0.275, zc);
+      books(0.472, z0 + T + 0.008, 7, s, 0.25); pot(0.8, zc, s);
+    },
+    () => { // MOSSJÖN 60 × 34 × 146: two reeded glass doors, two open shelves below
+      const m = std('#2b2d30', { roughness: 0.5, metalness: 0.35 }), d = 0.34, z0 = Z - 0.6, zc = Z - 0.3, h = 1.46, q = 0.66, x = X - d + 0.006, yc = (q + h) / 2;
+      for (const a of [X - 0.01, X - d + 0.01]) for (const z of [z0 + 0.01, Z - 0.01]) B(0.02, h, 0.02, m, a, h / 2, z);
+      for (const y of [0.2, 0.42, q, h - 0.02]) B(d, 0.014, 0.6, m, X - d / 2, y, zc);
+      B(0.003, h - q, 0.58, m, X - 0.002, yc, zc); for (const z of [z0 + 0.003, Z - 0.003]) B(d - 0.04, h - q - 0.03, 0.003, pane(0.22), X - d / 2, yc, z).castShadow = false;
+      for (const y of [0.92, 1.18]) B(d - 0.04, 0.005, 0.56, pane(0.35), X - d / 2, y, zc).castShadow = false;
+      for (const k of [-1, 1]) { const c = zc + k * 0.14; for (const e of [-1, 1]) { B(0.014, 0.75, 0.02, m, x, yc, c + e * 0.128); B(0.014, 0.02, 0.276, m, x, yc + e * 0.365, c); } reeded(0.24, 0.72, x, yc, c); B(0.014, 0.12, 0.012, blk, x - 0.014, yc, zc + k * 0.02); }
+      bin(0.207, z0 + 0.16, 0.26, d, 0.17); bin(0.207, Z - 0.16, 0.26, d, 0.17); bin(0.427, z0 + 0.16, 0.26, d, 0.17); stack(0.427, Z - 0.16, d);
+      books(q + 0.008, z0 + 0.04, 16, d, 0.23); stack(0.923, z0 + 0.16, d); pot(0.923, Z - 0.14, d); books(1.183, z0 + 0.06, 12, d, 0.22);
+    },
   ];
-  const INFO = [ // name, note, product pages (prices and stock seen on 26 Dec 2026), true when it only fits beside the 100 desk
+  const INFO = [ // name, note, product pages (prices and stock seen on 26 and 27 Dec 2026), true when it only fits, or only opens, beside the 100 desk
     ['String Pocket', 'Vrai placage noyer et acier noir. 60 × 15 cm, 50 cm de haut, 25 kg par planche. Mur à percer.', [['String Pocket noyer / noir', '165,84 €', 'https://www.nordicnest.fr/marques-de-design/string/etagere-string-pocket-noyer-noir/']]],
-    ['Colonne EKET', 'Trois cubes de 35 cm au mur, 105 cm de haut : deux tiroirs, une niche, une vitrine. La prise reste accessible. Mur à percer.', [['Cube 2 tiroirs', '55 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-a-2-tiroirs-brun-motif-noyer-s89581175/'], ['Cube ouvert', '29,99 €', 'https://www.ikea.com/fr/fr/p/eket-etagere-murale-brun-motif-noyer-s99490274/'], ['Cube vitré', '44,99 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-porte-vitree-brun-motif-noyer-s79533019/']]],
+    ['Colonne EKET', 'Trois cubes de 35 cm au mur, 105 cm de haut : une niche, deux tiroirs, une vitrine. La prise reste accessible. Mur à percer.', [['Cube 2 tiroirs', '55 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-a-2-tiroirs-brun-motif-noyer-s89581175/'], ['Cube ouvert', '29,99 €', 'https://www.ikea.com/fr/fr/p/eket-etagere-murale-brun-motif-noyer-s99490274/'], ['Cube vitré', '44,99 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-porte-vitree-brun-motif-noyer-s79533019/']]],
     ['Vitrine MOSSJÖN', 'Métal anthracite et verre strié, 36 × 18 × 102 cm. Montre un peu, protège de la poussière. Mur à percer.', [['Vitrine murale MOSSJÖN', '79,99 €', 'https://www.ikea.com/fr/fr/p/mossjoen-element-mural-tablettes-pte-vitree-anthracite-60567778/']]],
     ['Meuble fermé BESTÅ', 'Brun-noir, 60 × 22 × 64 cm. Pousse la porte pour ouvrir. Cache tout. Mur à percer.', [['Meuble mural BESTÅ', '60 €', 'https://www.ikea.com/fr/fr/p/besta-combinaison-rangement-murale-brun-noir-lappviken-brun-noir-s49429665/']]],
     ['Panneau SKÅDIS', 'Noir, 56 × 56 cm, vendu avec 3 boîtes et 5 crochets : câbles, stylos, manettes. Mur à percer.', [['Panneau SKÅDIS complet', '24,50 €', 'https://www.ikea.com/fr/fr/p/skadis-panneau-perfore-combinaison-noir-s09546505/']]],
     ['Tablettes MOSSLANDA', 'Noires, 55 × 12 cm : les livres et mangas se voient de face. Mur à percer.', [['Tablette 55 cm (3 en tout)', '5,99 €', 'https://www.ikea.com/fr/fr/p/mosslanda-tablette-pour-photos-noir-20291767/']]],
     ['Colonne KALLAX', 'Seulement avec le bureau de 100. 42 × 39 × 147 cm, effet noyer. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
     ['Métal FJÄLLBO', 'Seulement avec le bureau de 100. 51 × 36 × 136 cm, métal noir et dessus en bois. À fixer au mur.', [['Étagère FJÄLLBO', '59,99 €', 'https://www.ikea.com/fr/fr/p/fjaellbo-etagere-noir-70342199/']], true],
-    ['Étagères courtes', 'Simple et léger. Mur à percer.'],
-    ['Étagères longues', 'Beaucoup de place, au-dessus du bout du lit. Mur à percer.'],
-    ['Cubes au mur', 'Plus déco que rangement. Mur à percer.'],
-    ['Colonne suspendue', 'Le bas reste libre : prise accessible. Mur à percer.'],
-    ['Meuble mural fermé', 'Cache tout. Le plus lourd à fixer au mur.'],
-    ['Rails noirs + planches', 'Hauteur des planches réglable. Mur à percer.'],
-    ['Échelle', 'Posée au sol, prise accessible. Une petite fixation au mur.'],
-    ['Métal noir + noyer', 'Posé au sol, prise accessible. Une petite fixation au mur.'],
-    ['Colonne fermée', 'Cache tout, mais bloque la prise.'],
-    ['Colonne ouverte', 'Posée au sol, mais bloque la prise.'],
+    ['Colonne Levanna', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer, 40 × 36 × 160 cm, deux portes, étagères en verre. Vendue pour la salle de bains. À fixer au mur, cache la prise.', [['Colonne GoodHome Levanna', '189 €', 'https://www.castorama.fr/colonne-de-salle-de-bains-effet-noyer-2-portes-l-40-x-h-160-x-p-36-cm-levanna/5059340765433_CAFR.prd']], true],
+    ['Vitrine BLÅLIDEN', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Métal noir et verre, 35 × 32 × 151 cm. Protège de la poussière, montre tout. Bloque la prise. À fixer au mur.', [['Vitrine BLÅLIDEN', '99,95 €', 'https://www.ikea.com/fr/fr/p/blaliden-vitrine-noir-00520519/']], true],
+    ['Colonne BILLY', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer, 40 × 30 × 106 cm, une porte. Cache tout, même la prise. À fixer au mur.', [['BILLY / OXBERG avec porte', '84,99 €', 'https://www.ikea.com/fr/fr/p/billy-oxberg-bibliotheque-avec-porte-brun-motif-noyer-s49483290/']], true],
+    ['EKET sur pieds', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer et pieds noirs, 35 × 35 × 80 cm : une niche, une porte. Cache la prise. À fixer au mur.', [['EKET avec pieds', '89,99 €', 'https://www.ikea.com/fr/fr/p/eket-combinaison-rangement-avec-pieds-brun-motif-noyer-metal-noir-s29568836/']], true],
+    ['Grande MOSSJÖN', 'Seulement avec le bureau de 100. Métal anthracite et verre strié, 60 × 34 × 146 cm. Le bas est ouvert : prise accessible. À fixer au mur.', [['Vitrine MOSSJÖN 2 portes', '149 €', 'https://www.ikea.com/fr/fr/p/mossjoen-vitrine-2-portes-anthracite-30564333/']], true],
   ];
   const built = []; let cur = 0;
   const show = n => {
