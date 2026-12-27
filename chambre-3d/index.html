@@ -66,10 +66,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Pièce 2,45 × 3,46 m, porte 62 cm (à mesurer), fenêtre 116 cm, placard 128 cm : votre plan.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
-<li>Écran MSI 26,5″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout sur un support au bout du bureau.</li>
+<li>Écran MSI mini-LED 27″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout sur un support au bout du bureau.</li>
 <li>Tapis le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Le coin bureau est en noir et noyer, le lit reste gris. Le bouton « Soir » allume l’ambiance 2700 K : LED derrière le lit et derrière l’écran, LED sous l’étagère, plafonnier plat tamisé.</li>
-<li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, un rangement au choix entre le lit et le bureau (13 vrais meubles avec leur lien, flèches en bas), un plafonnier plat à bord noir au centre, une lampe de bureau à pince.</li>
+<li>Au-dessus du lit un grand tableau sur toile, sur les lattes une étagère avec une plante, un rangement au choix entre le lit et le bureau (KALLAX avec 2 tiroirs dans ta liste, 12 autres avec les flèches en bas), un plafonnier plat à bord noir au centre, une lampe de bureau à pince.</li>
 </ul></details>
 <small>Lit 120 × 200, bureau 120 × 60 ou 100 × 60, tapis 230 × 160. Touche un objet pour ouvrir la page du produit.</small>
 </header>
@@ -419,10 +419,14 @@ const bedSlats = group(G.far);
 mesh(box(W, 1.2, 0.009), std('#1f2022', { roughness: 1, name: 'backing' }), 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
 for (let k = 0; k < 61; k++) mesh(grain(box(0.027, 1.2, 0.013), ['x', 'z'], 'y', 0.16, 1.2, k * 0.173), slatMat, -1.2 + k * 0.04, 0.6, -L / 2 + 0.0155, bedSlats);
 mesh(grain(box(W, 0.03, 0.04), ['y', 'z'], 'x', 0.16, 1.2), slatMat, 0, 1.215, -L / 2 + 0.02, bedSlats);
-tag(bedSlats, 'Lattes derrière le lit', 'Les mêmes lattes que derrière le bureau, sur 1,20 m de haut : deux panneaux 240 × 60 coupés en deux. Une baguette de la même couleur cache la LED 2700 K.');
-tag(slats, 'Panneaux HAGEFOL noyer, feutre noir', 'Un panneau 240 × 60 coupé en trois morceaux de 80 cm ; deux morceaux côte à côte font 120 × 80 derrière le bureau, à recouper pour le bureau de 100. Le feutre calme l’écho.');
+tag(bedSlats, 'Lattes derrière le lit', 'Les mêmes lattes que derrière le bureau, sur 1,20 m de haut : deux rangées de 8 petits panneaux de 30 × 60 cm, donc 4 paquets. Le raccord se voit à 60 cm. La LED de 5 m va derrière la baguette.');
+tag(slats, 'Lattes Action, feutre noir', 'Petits panneaux de 30 × 60 cm, à couper pour monter à 80 cm : 2 paquets derrière le bureau de 100. Couleur prise sur la photo du magasin, plus verte que le bureau : à comparer en vrai avant de tout acheter.');
 
-// MSI MAG 272QP QD-OLED X24 on a white BONTEC gas-spring arm, clamped to the back edge of the board: no drilling. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
+const joint = std('#0c0c0d', { roughness: 1 }); // the panels are 60 cm high: one visible seam on each wall
+mesh(box(W, 0.003, 0.0225), joint, 0, 0.6, -L / 2 + 0.01125, bedSlats).castShadow = false;
+const seam = mesh(box(0.0225, 0.003, TW), joint, W / 2 - 0.01125, 1.36, DZ, slats); seam.castShadow = false;
+
+// MSI MAG 274QPF X30MV on a white BONTEC gas-spring arm, clamped to the back edge of the board: no drilling. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
 const mon = group(desk, 0, 0, DD / 2 - 0.045, -Math.PI / 2), MY = 1.15;
 const armWhite = std('#eeeeec', { roughness: 0.22, name: 'arm' }), screw = std('#b9bcc1', { metalness: 0.9, roughness: 0.25 });
 const beam = (a, b, w, h, drop = 0) => {
@@ -443,16 +447,16 @@ for (const [x, y, z] of [[EL[0] - 0.02, 1.166, EL[2] + 0.012], [EL[0] - 0.016, 1
 mesh(rbox(0.045, 0.045, 0.036, 0.008), armWhite, 0.004, MY, 0, mon); // tilt head
 pin(-0.013, MY, 0, 0.032, 0.012).rotation.z = Math.PI / 2;
 for (const a of [Math.PI / 4, -Math.PI / 4]) mesh(rbox(0.005, 0.15, 0.034, 0.002), armWhite, -0.021, MY, 0, mon).rotation.x = a; // VESA plate, one ear per corner
-// MSI MAG 272QP: 608 x 356 mm, thin panel, thicker lower lip with the logo, two-step shell at the back
+// MSI MAG 274QPF X30MV: 613 mm wide, thin panel, thicker lower lip with the logo, two-step shell at the back
 const shell = (w, h, bev, depth, x) => { const r = new THREE.Shape(); r.moveTo(-w / 2, -h / 2); r.lineTo(w / 2, -h / 2); r.lineTo(w / 2 - 0.025, h / 2); r.lineTo(-w / 2 + 0.025, h / 2); r.closePath();
   mesh(new THREE.ExtrudeGeometry(r, { depth, bevelEnabled: true, bevelSize: bev, bevelThickness: bev * 0.45, bevelSegments: 1 }), M.black, x, MY + 0.02, 0, mon).rotation.y = Math.PI / 2; };
 shell(0.4, 0.17, 0.02, 0.004, -0.043); 
-mesh(rbox(0.014, 0.356, 0.608, 0.004), M.black, -0.053, MY, 0, mon);
-mesh(rbox(0.018, 0.014, 0.608, 0.004), M.black, -0.053, MY - 0.171, 0, mon);
+mesh(rbox(0.014, 0.36, 0.613, 0.004), M.black, -0.053, MY, 0, mon);
+mesh(rbox(0.018, 0.014, 0.613, 0.004), M.black, -0.053, MY - 0.171, 0, mon);
 const logo = cv(256, 64); { const c = logo.getContext('2d'); c.fillStyle = '#c9ccd0'; c.font = 'italic 800 58px Figtree, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('msi', 128, 30); }
 mesh(new THREE.PlaneGeometry(0.036, 0.009), std('#ffffff', { map: tex(logo), transparent: true, roughness: 0.4 }), -0.0624, MY - 0.1705, 0, mon).rotation.y = -Math.PI / 2;
-mesh(new THREE.PlaneGeometry(0.594, 0.334), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.15 }), -0.0604, MY + 0.0045, 0, mon).rotation.y = -Math.PI / 2;
-tag(mon, 'MSI MAG 272QP QD-OLED X24 sur bras BONTEC blanc', "Écran 26,5″ 1440p 240 Hz, sur un bras à ressort à gaz. Pincé sans percer sur le bord arrière du plateau, au centre (couvercle enlevé). Il monte et descend avec le bureau.");
+mesh(new THREE.PlaneGeometry(0.597, 0.336), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.15 }), -0.0604, MY + 0.0045, 0, mon).rotation.y = -Math.PI / 2;
+tag(mon, 'MSI MAG 274QPF X30MV sur bras BONTEC blanc', "Écran mini-LED 27″ 1440p 300 Hz, sur un bras à ressort à gaz. Sur son pied d'origine, il déborderait de 5 cm sur le tapis de souris. Pincé sans percer sur le bord arrière du plateau, au centre (couvercle enlevé). Il monte et descend avec le bureau.");
 
 // Gamakay TK75HE V2 (330 × 143 mm, 75 % ANSI) and Logitech G502 X Lightspeed (131 × 79 × 41 mm), both turned to face the user: +x is the user's right, +z comes toward them. The keyboard's RGB lighting is set to white.
 const U = 0.01905, KW = 16.25 * U, KD = 6.25 * U;
@@ -983,13 +987,13 @@ function glow(o) {
     if (on) { m.emissive.set('#9bb53a'); m.emissiveIntensity = 0.16; } else { m.emissive.copy(e); m.emissiveIntensity = i; }
   }
 }
-// ---------- product pages: [text, price seen on 26 Dec 2026, address] ----------
+// ---------- product pages: [text, price seen on 26-27 Dec 2026, address] ----------
 const PAINT = [['Peinture Dulux', '95,98 € en tout', 'https://www.leroymerlin.fr/produits/peinture-mur-creme-de-couleur-lin-intense-velours-dulux-valentine-2-25l-98917802.html']];
 const LINKS = new Map([
   [desk, [['Bureau 120 × 60, noyer / noir', '397 €', 'https://www.dpj-workspace.com/fr/bureaux-reglables-en-hauteur/14690-184707-bureau-assis-debout-electrique-professional.html#/82-stativ-noir/588-taille-120_x_60_cm/1395-plateau-noyer']]],
-  [slats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL']]],
-  [bedSlats, [['Panneau HAGEFOL (3 en tout)', '109,90 €', 'https://www.amazon.fr/dp/B0CNKXLKQL'], ['LED, 6 pièces', '65,99 €', 'https://www.amazon.fr/dp/B0HPNLHF2P']]],
-  [mon, [['Écran MSI', '368,90 €', 'https://www.alternate.fr/MSI/MAG-272QPDE-QD-OLED-X24-26-Zoll-Moniteur-gaming/html/product/100186527'], ['Bras Invision', '59,99 €', 'https://www.amazon.fr/dp/B08B8X4KBV']]],
+  [slats, [['Lattes Action (6 paquets)', '14,99 € / paquet', 'https://www.action.com/fr-fr/p/3221610/panneaux-muraux-en-bois/'], ['Colle', '18,23 €', 'https://www.amazon.fr/dp/B00ENINY6M']]],
+  [bedSlats, [['Lattes Action (6 paquets)', '14,99 € / paquet', 'https://www.action.com/fr-fr/p/3221610/panneaux-muraux-en-bois/'], ['Colle', '18,23 €', 'https://www.amazon.fr/dp/B00ENINY6M'], ['LED 5 m, port compris', '35,98 €', 'https://www.castorama.fr/mkp/ruban-led-cct-5-m-set-complet-connecteur-m-le-230-v-dimmable-et-t-l-commande/4064161258850_CAFR.prd']]],
+  [mon, [['Écran MSI mini-LED', '299,90 €', 'https://fr-store.msi.com/products/mag-274qpf-x30mv-gaming-monitor'], ['Bras Invision', '59,99 €', 'https://www.amazon.fr/dp/B08B8X4KBV']]],
   [kb, [['Clavier Gamakay', '≈ 79,41 €', 'https://gamakay.com/products/gamakay-tk75he-v2-8k-polling-rate-rt-accuracy-hall-effect-keyboard?variant=44792900616381']]],
   [ninja, [['Tapis Artisan', '64,90 €', 'https://maxesport.gg/fr/products/artisan-fx-zero-soft-xl-noir']]],
   [mouse, [['Souris Logitech', '96,30 €', 'https://www.amazon.fr/dp/B07W6JNY7T']]],
@@ -1127,7 +1131,7 @@ new ResizeObserver(() => {
 }).observe(host);
 camera.aspect = host.clientWidth / host.clientHeight;
 // ---------- desk-corner palette: black and walnut ----------
-const LOOK = { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#121212', top: 's#856a56', slat: 's#7f6d62', backing: '#1f2022', wall: '#cac0b7', col: 'w#6a5038', shelf: 'k#262321', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248', kcase: '#17181a', kcap: '#1d1e21' };
+const LOOK = { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#121212', top: 's#856a56', slat: 's#7e6e59', backing: '#1f2022', wall: '#cac0b7', col: 'w#6a5038', shelf: 'k#262321', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248', kcase: '#17181a', kcap: '#1d1e21' };
 const woods = {}, wood = v => woods[v] ??= tex(v[0] === 'w' ? woodCanvas(v.slice(1)) : v[0] === 'v' ? veneer(v.slice(1), '34,18,9', 0.65) : v[0] === 's' ? veneer(v.slice(1), '45,28,20', 0.6) : veneer(v.slice(1), '0,0,0', 0.9)); // w: wood, v: walnut veneer, s: softer grey walnut, k: black-stained wood
 scene.traverse(({ material: m }) => {
   const v = m && LOOK[m.name];
@@ -1136,7 +1140,9 @@ scene.traverse(({ material: m }) => {
   m.color.set(v[0] === '#' ? v : '#ffffff');
   m.needsUpdate = true;
 });
-['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 272QP QD-OLED X24 sur bras Invision MX450 noir', 'Bureau Direkt Interiör Professional 120 × 60, noyer / noir', 'Panneaux HAGEFOL noyer, feutre noir', 'Étagère LAMO 120 × 20, noire'].forEach((name, i) => { [chair, mon, desk, slats, shelfG][i].userData.label.name = name; });
+['Sihoo Doro C300 Pro V2 noire avec repose-pieds', 'MSI MAG 274QPF X30MV mini-LED sur bras Invision MX450 noir', 'Bureau Direkt Interiör Professional 120 × 60, noyer / noir', 'Lattes Action, feutre noir', 'Étagère LAMO 120 × 20, noire'].forEach((name, i) => { [chair, mon, desk, slats, shelfG][i].userData.label.name = name; });
+
+for (const o of [shelfG, plant, books, clockN, bigFrame, pend, deskLamp, ground]) o.userData.label.note = 'Plus tard, pas dans la liste à 1 500 €. ' + o.userData.label.note;
 
 // ---------- desk 120 or 100 cm long, same model: the door-side end stays at z = 1.0, the bed-side end moves ----------
 let small = false;
@@ -1144,7 +1150,7 @@ const SMALL = [ // [object, key, value at 100 cm]; the value at 120 cm is read f
   ...[desk, chair].flatMap(o => [[o.position, 'z', 0.5], [o.userData.home[0], 'z', 0.5]]), [mid.position, 'z', 0.1], [books.position, 'z', 0.18],
   [desk.children[0].scale, 'x', 1 / 1.2], [desk.children[1].position, 'x', -0.42], [desk.children[2].position, 'x', 0.42], [desk.children[3].scale, 'x', 0.8 / 0.88], [desk.children[4].scale, 'x', 0.8 / 0.88], // top, legs, rails
   [kb.position, 'x', 0.18], [ninja.position, 'x', -0.25], [mouse.position, 'x', -0.24], [ps5.position, 'x', 0.23],
-  ...[slats, shelfG].flatMap(o => [[o.children[0].position, 'z', 0.5], [o.children[0].scale, 'z', 1 / 1.2]]), ...slats.children.slice(1, 6).map(o => [o, 'visible', false]),
+  ...[slats, shelfG].flatMap(o => [[o.children[0].position, 'z', 0.5], [o.children[0].scale, 'z', 1 / 1.2]]), [seam.position, 'z', 0.5], [seam.scale, 'z', 1 / 1.2], ...slats.children.slice(1, 6).map(o => [o, 'visible', false]),
   [laptop.position, 'x', 0.44],
   [desk.userData.label, 'name', 'Bureau Direkt Interiör Professional 100 × 60, noyer / noir'], [shelfG.userData.label, 'name', 'Étagère LAMO 100 × 20, noire'], [LINKS.get(shelfG)[0], 0, 'Étagère LAMO, vue en 120 cm'],
   [LINKS.get(desk), 0, ['Bureau 100 × 60, noyer / noir', '384 €', 'https://www.dpj-workspace.com/fr/bureaux-reglables-en-hauteur/14690-184704-bureau-assis-debout-electrique-professional.html#/82-stativ-noir/1395-plateau-noyer/2566-taille-100_x_60_cm']],
