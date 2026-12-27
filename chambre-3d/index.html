@@ -63,7 +63,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <h1>La chambre idéale</h1>
 <p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, touchez un meuble pour savoir pourquoi il est là, ou « Modifier » pour le déplacer (sans détection de collision).</p>
 <details><summary>Pourquoi ce placement</summary><ul>
-<li>Pièce 2,45 × 3,46 m, porte 62 cm (à mesurer), fenêtre 116 cm, placard 128 cm : votre plan.</li>
+<li>Pièce 2,45 × 3,46 m, plafond 2,55 m, porte 72 cm, fenêtre 116 cm, placard 128 cm, plinthes 6,5 cm : vos mesures.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI mini-LED 27″ sur bras fixé au bureau (il monte avec lui), PlayStation sous le bureau ; clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout sur un support au bout du bureau.</li>
@@ -96,8 +96,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 {
 const $ = id => document.getElementById(id);
 const TAU = Math.PI * 2;
-// shortcut: room size estimated from the photos; replace with tape-measured values for an exact plan
-const W = 2.45, L = 3.46, H = 2.6; // from the user's floor-plan app
+const W = 2.45, L = 3.46, H = 2.55; // width and length from the user's floor-plan app, ceiling measured
 let seed = 7;
 const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -137,7 +136,7 @@ const tex = (c, rep = [1, 1], color = true) => {
   return t;
 };
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o });
-const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const box = (...a) => new THREE.BoxGeometry(...a);
 const rbox = (w, h, d, r = 0.03, s = 3) => new RoundedBoxGeometry(w, h, d, s, r);
 function mesh(geo, mat, x, y, z, parent) {
   const m = new THREE.Mesh(geo, mat);
@@ -179,7 +178,7 @@ function parquet() {
   for (let r = 0; r < rows; r++) {
     const off = rand() * P;
     for (let i = 0; i < 2; i++) {
-      const x = off + i * P, look = [31 + rand() * 3, 27 + rand() * 6, 60 + rand() * 6, Array.from({ length: Math.floor(rand() * 3) }, () => [rand() * P, 15 + rand() * 72, 3 + rand() * 4])];
+      const x = off + i * P, look = [31 + rand() * 3, 27 + rand() * 6, 63 + rand() * 6, Array.from({ length: Math.floor(rand() * 3) }, () => [rand() * P, 15 + rand() * 72, 3 + rand() * 4])];
       plank(x, r * ph, ...look);
       if (x + P > S) plank(x - S, r * ph, ...look);
     }
@@ -359,6 +358,8 @@ wall(G.near, W + 0.2, H, 0.1, 0, H / 2, L / 2 + 0.05);
 wall(G.left, 0.1, H, L, -W / 2 - 0.05, H / 2, 0);
 wall(G.right, 0.1, H, L, W / 2 + 0.05, H / 2, 0);
 wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
+// white skirting, 6.5 cm high (measured), 1 cm thick: everywhere except behind the bed's slats and across the window, the wardrobe and the door
+for (const [g, w, d, x, z] of [[G.right, 0.01, L, W / 2 - 0.005, 0], [G.left, 0.01, 1.51, -W / 2 + 0.005, -0.975], [G.left, 0.01, 0.79, -W / 2 + 0.005, 1.335], [G.near, 0.45, 0.01, 0.28, L / 2 - 0.005]]) mesh(box(w, 0.065, d), M.white, x, 0.0325, z, g).userData.label = { name: 'Plinthe blanche', note: '6,5 cm de haut, mesurée sur place.' };
 mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
 const ground = mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene); ground.castShadow = false;
 ground.userData.label = { name: 'Parquet GoodHome Belve M, chêne verni blanc', note: '10 paquets, avec une sous-couche et des plinthes blanches. Parquet et sous-couche compatibles avec le chauffage au sol.' };
@@ -392,34 +393,38 @@ tag(bed, 'Lit 120 × 200', "Gris. Dossier contre le mur de la fenêtre, à côt�
 // Direkt Interiör Professional electric desk, black frame, walnut laminate 120 × 60, chosen because its brown matches the slats; against the right wall, right after the door's swing; the user faces the wall, window behind
 const DD = 0.6, TW = 1.2, DX = W / 2 - 0.04 - DD / 2, DZ = 0.4; // desk z -0.2..1.0: even a 72 cm door leaf (z >= 1.005) opens flat; 4 cm behind it for the skirting, the slats and the arm's clamp
 const desk = group(scene, DX, 0, DZ, Math.PI / 2), deskWhite = std('#eceae5', { roughness: 0.5, name: 'metal' });
-mesh(grain(rbox(TW, 0.025, DD, 0.002), ['y', 'z'], 'x', 0.5, 2), std('#ffffff', { roughness: 0.5, name: 'top' }), 0, 0.745, 0, desk);
+mesh(grain(rbox(TW, 0.022, DD, 0.001), ['y', 'z'], 'x', 0.5, 2), std('#ffffff', { roughness: 0.5, name: 'top' }), 0, 0.7465, 0, desk); // 22 mm: read off the shop photo, not published
 for (const sx of [-1, 1]) { // electric frame, 75 cm high: the wide tube slides down over the thin one
-  const leg = group(desk, sx * 0.46);
+  const leg = group(desk, sx * 0.475);
   mesh(rbox(0.054, 0.56, 0.08, 0.004), deskWhite, 0, 0.42, 0, leg);
   mesh(rbox(0.046, 0.12, 0.07, 0.003), deskWhite, 0, 0.081, 0, leg);
-  mesh(rbox(0.058, 0.014, 0.58, 0.006), deskWhite, 0, 0.015, 0, leg);
+  mesh(rbox(0.07, 0.014, 0.595, 0.006), deskWhite, 0, 0.015, 0, leg);
   for (const z of [-0.26, 0.26]) mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.008, 16), M.black, 0, 0.004, z, leg);
-  const arm = new THREE.Shape(); arm.moveTo(-0.27, 0.7325); arm.lineTo(-0.27, 0.717); arm.lineTo(-0.06, 0.695); arm.lineTo(0.06, 0.695); arm.lineTo(0.27, 0.717); arm.lineTo(0.27, 0.7325); arm.closePath(); // tapered bracket under the board
+  const arm = new THREE.Shape(); arm.moveTo(-0.27, 0.7355); arm.lineTo(-0.27, 0.717); arm.lineTo(-0.06, 0.695); arm.lineTo(0.06, 0.695); arm.lineTo(0.27, 0.717); arm.lineTo(0.27, 0.7355); arm.closePath(); // tapered bracket under the board
   mesh(new THREE.ExtrudeGeometry(arm, { depth: 0.05, bevelEnabled: false }), deskWhite, 0.025, 0, 0, leg).rotation.y = -Math.PI / 2;
 }
-for (const z of [-0.035, 0.035]) mesh(rbox(0.88, 0.036, 0.022, 0.003), deskWhite, 0, 0.7145, z, desk); // the two rails that set the width
-mesh(rbox(0.11, 0.024, 0.05, 0.006), deskWhite, -0.3, 0.7205, -0.28, desk); // keypad: height display between the up and down keys
-mesh(box(0.034, 0.013, 0.001), std('#dfe6ee', { emissive: '#dfe6ee', emissiveIntensity: 0.35 }), -0.3, 0.7205, -0.3055, desk);
-for (const x of [-0.336, -0.264]) mesh(box(0.008, 0.008, 0.001), std('#8d9095', { roughness: 0.6 }), x, 0.7205, -0.3055, desk);
+for (const z of [-0.035, 0.035]) mesh(rbox(0.91, 0.036, 0.022, 0.003), deskWhite, 0, 0.7175, z, desk); // the two rails that set the width
+mesh(rbox(0.11, 0.024, 0.05, 0.006), deskWhite, -0.3, 0.7235, -0.28, desk); // keypad: height display between the up and down keys
+mesh(box(0.034, 0.013, 0.001), std('#dfe6ee', { emissive: '#dfe6ee', emissiveIntensity: 0.35 }), -0.3, 0.7235, -0.3055, desk);
+for (const x of [-0.336, -0.264]) mesh(box(0.008, 0.008, 0.001), std('#8d9095', { roughness: 0.6 }), x, 0.7235, -0.3055, desk);
 tag(desk, 'Bureau Direkt Interiör Professional 120 × 60, noyer / noir', "Électrique assis-debout, cadre noir, deux moteurs, anti-collision, de 68 à 117 cm sans le plateau, 80 kg maximum, garanti 10 ans. Plateau stratifié noyer, d'un brun très proche de celui des lattes. Contre le mur de droite, entre le rangement et la porte.");
 
-// Oak slat panel on the desk wall, from the desk top to about 20 cm above the monitor: slats on a dark felt backing; the monitor arm sits on its face
-const PX = W / 2 - 0.024, SH = 0.8, SY = 0.76 + SH / 2;
+// Action slat panels on the desk wall, from the desk top to about 20 cm above the monitor. Read off the shop photo: 30 × 60 cm panel, eight rounded slats of 24.5 mm, one every 37.5 mm, on black felt; the thickness is not published
+const SH = 0.8, SY = 0.76 + SH / 2, SP = 0.0375;
 const slats = group(G.right);
 mesh(box(0.009, SH, TW), std('#1f2022', { roughness: 1, name: 'backing' }), W / 2 - 0.0045, SY, DZ, slats).castShadow = false;
 const slatMat = std('#6c5b4c', { roughness: 0.85, name: 'slat' }); // coloured by setLook, here and behind the bed
-for (let k = 0; k < 30; k++) mesh(grain(box(0.013, SH, 0.027), ['x', 'z'], 'y', 0.16, 1.2, k * 0.137), slatMat, W / 2 - 0.0155, SY, DZ - 0.58 + k * 0.04, slats);
+const lath = (h, off) => { // front rounded by 4 mm
+  const g = new THREE.BoxGeometry(0.0245, h, 0.009, 10), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) if (p.getZ(i) > 0) p.setZ(i, 0.0045 + 0.004 * (1 - (p.getX(i) / 0.01225) ** 2));
+  g.computeVertexNormals(); return grain(g, ['x', 'z'], 'y', 0.16, 1.2, off);
+};
+for (let k = 0; k < 32; k++) mesh(lath(SH, k * 0.137), slatMat, W / 2 - 0.0135, SY, DZ + TW / 2 - 0.01225 - k * SP, slats).rotation.y = -Math.PI / 2; // from the door-side end
 // same slats behind the bed, floor to 1.20 m
 const bedSlats = group(G.far);
 mesh(box(W, 1.2, 0.009), std('#1f2022', { roughness: 1, name: 'backing' }), 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
-for (let k = 0; k < 61; k++) mesh(grain(box(0.027, 1.2, 0.013), ['x', 'z'], 'y', 0.16, 1.2, k * 0.173), slatMat, -1.2 + k * 0.04, 0.6, -L / 2 + 0.0155, bedSlats);
-mesh(grain(box(W, 0.03, 0.04), ['y', 'z'], 'x', 0.16, 1.2), slatMat, 0, 1.215, -L / 2 + 0.02, bedSlats);
-tag(bedSlats, 'Lattes derrière le lit', 'Les mêmes lattes que derrière le bureau, sur 1,20 m de haut : deux rangées de 8 petits panneaux de 30 × 60 cm, donc 4 paquets. Le raccord se voit à 60 cm. La LED de 5 m va derrière la baguette.');
+for (let k = 0; k < 65; k++) mesh(lath(1.2, k * 0.173), slatMat, W / 2 - 0.01225 - k * SP, 0.6, -L / 2 + 0.0135, bedSlats); // from the right-hand corner; the cut strip ends up by the window
+tag(bedSlats, 'Lattes derrière le lit', 'Les mêmes lattes que derrière le bureau, sur 1,20 m de haut : deux rangées de 8 panneaux de 30 × 60 cm, plus une bande de 5 cm côté fenêtre. Retirer la plinthe derrière avant de coller. Le raccord se voit à 60 cm. La LED de 5 m se colle sur le haut.');
 tag(slats, 'Lattes Action, feutre noir', 'Petits panneaux de 30 × 60 cm, à couper pour monter à 80 cm : 2 paquets derrière le bureau de 100. Couleur prise sur la photo du magasin, plus verte que le bureau : à comparer en vrai avant de tout acheter.');
 
 const joint = std('#0c0c0d', { roughness: 1 }); // the panels are 60 cm high: one visible seam on each wall
@@ -447,46 +452,53 @@ for (const [x, y, z] of [[EL[0] - 0.02, 1.166, EL[2] + 0.012], [EL[0] - 0.016, 1
 mesh(rbox(0.045, 0.045, 0.036, 0.008), armWhite, 0.004, MY, 0, mon); // tilt head
 pin(-0.013, MY, 0, 0.032, 0.012).rotation.z = Math.PI / 2;
 for (const a of [Math.PI / 4, -Math.PI / 4]) mesh(rbox(0.005, 0.15, 0.034, 0.002), armWhite, -0.021, MY, 0, mon).rotation.x = a; // VESA plate, one ear per corner
-// MSI MAG 274QPF X30MV: 613 mm wide, thin panel, thicker lower lip with the logo, two-step shell at the back
-const shell = (w, h, bev, depth, x) => { const r = new THREE.Shape(); r.moveTo(-w / 2, -h / 2); r.lineTo(w / 2, -h / 2); r.lineTo(w / 2 - 0.025, h / 2); r.lineTo(-w / 2 + 0.025, h / 2); r.closePath();
-  mesh(new THREE.ExtrudeGeometry(r, { depth, bevelEnabled: true, bevelSize: bev, bevelThickness: bev * 0.45, bevelSegments: 1 }), M.black, x, MY + 0.02, 0, mon).rotation.y = Math.PI / 2; };
-shell(0.4, 0.17, 0.02, 0.004, -0.043); 
-mesh(rbox(0.014, 0.36, 0.613, 0.004), M.black, -0.053, MY, 0, mon);
-mesh(rbox(0.018, 0.014, 0.613, 0.004), M.black, -0.053, MY - 0.171, 0, mon);
+// MSI MAG 274QPF X30MV without its stand, 613.1 × 375.3 × 68.8 mm: 21 mm frame, back sloping up to a glossy plate, chin, and the MSI tab under it
+const shell = std('#343639', { roughness: 0.5 }), FX = -0.0923, SC = MY + 0.01, hump = box(0.04, 0.358, 0.609), hp = hump.attributes.position; // FX: front of the chin; SC: middle of the frame, 1 cm above the VESA plate
+for (let i = 0; i < hp.count; i++) if (hp.getX(i) > 0) hp.setXYZ(i, 0.02, hp.getY(i) * 0.68 + 0.006, hp.getZ(i) * 0.6);
+hump.computeVertexNormals();
+mesh(rbox(0.019, 0.3618, 0.6131, 0.002), shell, FX + 0.0115, SC, 0, mon); mesh(hump, shell, FX + 0.041, SC, 0, mon);
+mesh(rbox(0.021, 0.013, 0.6131, 0.002), shell, FX + 0.0105, SC - 0.1744, 0, mon);
+const plateX = (pts, depth, x, m) => { mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), { depth, bevelEnabled: false }), m, x, SC, 0, mon).rotation.y = Math.PI / 2; };
+plateX([[-0.079, 0.1256], [-0.171, 0.064], [-0.17, 0.042], [-0.111, -0.099], [-0.091, -0.11], [0.091, -0.11], [0.111, -0.099], [0.17, 0.042], [0.171, 0.064], [0.079, 0.1256]], 0.0078, FX + 0.061, std('#0b0c0e', { roughness: 0.18 }));
+plateX([[-0.056, -0.1809], [-0.0495, -0.1944], [0.0495, -0.1944], [0.056, -0.1809]], 0.02, FX, shell);
 const logo = cv(256, 64); { const c = logo.getContext('2d'); c.fillStyle = '#c9ccd0'; c.font = 'italic 800 58px Figtree, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('msi', 128, 30); }
-mesh(new THREE.PlaneGeometry(0.036, 0.009), std('#ffffff', { map: tex(logo), transparent: true, roughness: 0.4 }), -0.0624, MY - 0.1705, 0, mon).rotation.y = -Math.PI / 2;
-mesh(new THREE.PlaneGeometry(0.597, 0.336), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.15 }), -0.0604, MY + 0.0045, 0, mon).rotation.y = -Math.PI / 2;
+mesh(new THREE.PlaneGeometry(0.08, 0.02), std('#ffffff', { map: tex(logo), transparent: true, roughness: 0.4 }), FX - 0.0003, SC - 0.1876, 0, mon).rotation.y = -Math.PI / 2;
+mesh(new THREE.PlaneGeometry(0.6095, 0.3473), std('#050506', { roughness: 0.15 }), FX + 0.0018, SC + 0.0057, 0, mon).rotation.y = -Math.PI / 2; // black border round the picture
+mesh(new THREE.PlaneGeometry(0.5967, 0.3357), std('#000000', { emissive: '#ffffff', emissiveMap: tex(wallpaper()), emissiveIntensity: 0.9, roughness: 0.15 }), FX + 0.0015, SC + 0.0049, 0, mon).rotation.y = -Math.PI / 2;
 tag(mon, 'MSI MAG 274QPF X30MV sur bras BONTEC blanc', "Écran mini-LED 27″ 1440p 300 Hz, sur un bras à ressort à gaz. Sur son pied d'origine, il déborderait de 5 cm sur le tapis de souris. Pincé sans percer sur le bord arrière du plateau, au centre (couvercle enlevé). Il monte et descend avec le bureau.");
 
-// Gamakay TK75HE V2 (330 × 143 mm, 75 % ANSI) and Logitech G502 X Lightspeed (131 × 79 × 41 mm), both turned to face the user: +x is the user's right, +z comes toward them. The keyboard's RGB lighting is set to white.
-const U = 0.01905, KW = 16.25 * U, KD = 6.25 * U;
-const kb = group(desk, 0.125, 0.7575, -0.15, Math.PI), kbIn = group(kb, 0, 0.0185, 0);
-kbIn.rotation.x = 0.07;
-mesh(rbox(0.33, 0.024, 0.143, 0.006), std('#17181a', { roughness: 0.55, name: 'kcase' }), 0, 0, 0, kbIn);
+// Gamakay TK75HE V2 (325 × 136 mm, 75 % ANSI, key positions read off the maker's top view) and Logitech G502 X Lightspeed (131 × 79 × 41 mm), both turned to face the user: +x is the user's right, +z comes toward them. The keyboard's RGB lighting is set to white.
+const U = 0.01905, KW = 16.5 * U, KD = 6.5 * U;
+const kb = group(desk, 0.125, 0.7575, -0.15, Math.PI), kbIn = group(kb, 0, 0.012, 0.002);
+kbIn.rotation.x = 0.0588; // the case is 20 mm high at the front, 28 mm at the back
+const kcase = rbox(0.325, 0.024, 0.136, 0.004), kp = kcase.attributes.position;
+for (let i = 0; i < kp.count; i++) if (kp.getY(i) > 0) kp.setY(i, kp.getY(i) - kp.getZ(i) * 0.0588);
+mesh(kcase, std('#17181a', { roughness: 0.55, name: 'kcase' }), 0, 0.012, 0, kb);
 const caps = [], put = (row, x, list) => { for (const k of list.split(' ')) { const [t, w = 1] = k.split('|'); if (t !== '_') caps.push([t, x, row, +w]); x += +w; } };
 put(0, 0, 'ESC _|.25 F1 F2 F3 F4 _|.25 F5 F6 F7 F8 _|.25 F9 F10 F11 F12 _|.25 DEL');
-put(1.25, 0, '` 1 2 3 4 5 6 7 8 9 0 - = ←|2 _|.25 HOME');
-put(2.25, 0, 'TAB|1.5 Q W E R T Y U I O P [ ] \\|1.5 _|.25 PGUP');
-put(3.25, 0, "CAPS|1.75 A S D F G H J K L ; ' ENTER|2.25 _|.25 PGDN");
-put(4.25, 0, 'SHIFT|2.25 Z X C V B N M , . / SHIFT|1.75 _|.25 ↑');
-put(5.25, 0, 'CTRL|1.25 WIN|1.25 ALT|1.25 —|6.25 ALT FN CTRL _|.25 ← ↓ →');
+put(1.25, 0, '` 1 2 3 4 5 6 7 8 9 0 - = ←|2 _|.5 HOME');
+put(2.25, 0, 'TAB|1.5 Q W E R T Y U I O P [ ] \\|1.5 _|.5 PGUP');
+put(3.25, 0, "CAPS|1.75 A S D F G H J K L ; ' ENTER|2.25 _|.5 PGDN");
+put(4.25, 0, 'SHIFT|2.25 Z X C V B N M , . / SHIFT|1.75');
+put(5.25, 0, 'CTRL|1.25 WIN|1.25 ALT|1.25 —|6.25 ALT FN CTRL');
+put(4.5, 14.25, '↑'); put(5.5, 13.25, '← ↓ →'); // the arrows sit a quarter of a key lower
 const capMesh = new THREE.InstancedMesh(rbox(U - 0.002, 0.009, U - 0.002, 0.002, 2), std('#1d1e21', { roughness: 0.6, name: 'kcap' }), caps.length);
-const lg = cv(1625, 625), lx = lg.getContext('2d'), gl = cv(1625, 625), gx = gl.getContext('2d');
+const lg = cv(1650, 650), lx = lg.getContext('2d'), gl = cv(1650, 650), gx = gl.getContext('2d');
 lx.fillStyle = gx.fillStyle = gx.shadowColor = '#ffffff'; gx.shadowBlur = 9; lx.textAlign = 'center'; lx.textBaseline = 'middle';
 caps.forEach(([t, x, z, w], i) => {
   capMesh.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3((x + w / 2) * U - KW / 2, 0.0155, (z + 0.5) * U - KD / 2), new THREE.Quaternion(), new THREE.Vector3((w * U - 0.002) / (U - 0.002), 1, 1)));
   gx.fillRect(x * 100 + 5, z * 100 + 5, w * 100 - 10, 90); // light leaking around the cap
-  lx.font = `700 ${t.length > 1 ? 21 : 36}px Figtree`; lx.fillText(t, (x + w / 2) * 100, z * 100 + 42);
+  lx.font = `700 ${t.length > 1 ? 21 : 36}px Figtree`; lx.fillText(t, (x + w / 2) * 100, z * 100 + 34);
 });
 capMesh.castShadow = capMesh.receiveShadow = true; kbIn.add(capMesh);
-lx.fillRect(1507, 130, 11, 290); // light bar beside the right-hand column
+lx.fillRect(1519, 130, 11, 290); // light bar beside the right-hand column
 for (const [c, y, i] of [[gl, 0.0123, 0.85], [lg, 0.0203, 1]]) { // glow between the keys, then the lit legends
   const map = tex(c), p = mesh(new THREE.PlaneGeometry(KW, KD), std('#ffffff', { map, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: i, opacity: i, transparent: true, depthWrite: false }), 0, y, 0, kbIn);
   p.rotation.x = -Math.PI / 2; p.castShadow = p.receiveShadow = false;
 }
-mesh(new THREE.CylinderGeometry(0.0088, 0.0092, 0.012, 32), std('#2a2b2e', { metalness: 0.6, roughness: 0.35, name: 'kknob' }), 15.75 * U - KW / 2, 0.017, 0.5 * U - KD / 2, kbIn);
-mesh(box(0.0165, 0.004, 0.0165), std('#0a1020', { emissive: '#26406e', emissiveIntensity: 0.5, roughness: 0.2 }), 15.75 * U - KW / 2, 0.0135, 4.75 * U - KD / 2, kbIn); // TFT screen
-tag(kb, 'Clavier Gamakay TK75HE V2 noir', 'Format 75 %, 33 × 14 cm, sans fil, QWERTY, avec molette et petit écran. Éclairage RGB réglé en blanc.');
+mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.012, 32), std('#2a2b2e', { metalness: 0.6, roughness: 0.35, name: 'kknob' }), 16 * U - KW / 2, 0.017, 0.5 * U - KD / 2, kbIn);
+mesh(box(0.019, 0.004, 0.019), std('#0a1020', { emissive: '#26406e', emissiveIntensity: 0.5, roughness: 0.2 }), 15.88 * U - KW / 2, 0.0135, 4.91 * U - KD / 2, kbIn); // TFT screen
+tag(kb, 'Clavier Gamakay TK75HE V2 noir', 'Format 75 %, 32,5 × 13,6 cm, sans fil, QWERTY, avec molette et petit écran. Éclairage RGB réglé en blanc.');
 
 // Mouse: outlines traced on the maker's top and side photos. px, py are pixels of the 914 x 1500 top view (front at the top), heights are in mm
 // Artisan Ninja FX Zero Soft XL, black: 490 x 420 x 4 mm, hem stitched just inside the edge, small silver logo bottom right; right of the keyboard, clear of the arm's foot
@@ -507,7 +519,7 @@ const ninja = group(desk, -0.31, 0.7575, -0.085, Math.PI);
   mesh(geo, std('#ffffff', { map: tex(c), roughness: 0.95 }), 0, 0.0008, 0, ninja).rotation.x = -Math.PI / 2;
 }
 tag(ninja, 'Tapis Artisan Ninja FX Zero Soft XL, noir', '49 × 42 cm, 4 mm, mousse souple. Bords cousus sous la surface, dessous antidérapant.');
-const mouse = group(desk, -0.3, 0.7615, -0.13, Math.PI);
+const mouse = group(desk, -0.3, 0.7615, -0.13, Math.PI); mouse.scale.y = 0.956; // 41.1 mm high, wheel included
 const curve = pts => v => { let i = 0; while (i < pts.length - 2 && v > pts[i + 1][0]) i++; const [a, b] = [pts[i], pts[i + 1]]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0]))); };
 const soft = pts => { const c = curve(pts); return v => [-45, -30, -15, 0, 15, 30, 45].reduce((a, d) => a + c(v + d * Math.min(1, (1480 - v) / 60)), 0) / 7; }; // rounds the corners of the traced outline
 const mL = soft([[15, 264], [45, 214], [250, 180], [380, 150], [600, 114], [700, 134], [830, 166], [1000, 200], [1060, 214], [1200, 212], [1300, 250], [1390, 320], [1440, 390], [1465, 445], [1480, 520]]); // left edge of the deck
@@ -595,8 +607,8 @@ tag(mouse, 'Souris Logitech G502 X Lightspeed noire', 'Sans fil, 13 × 8 cm, 102
 const laptop = group(desk, 0.51, 0.7575, 0.05);
 {
   const alu = std('#5c5f67', { roughness: 0.55, metalness: 0.15 }), dark = std('#141518', { roughness: 0.6 });
-  mesh(rbox(0.085, 0.01, 0.2, 0.004), dark, 0, 0.005, 0, laptop);
-  for (const x of [-0.017, 0.017]) mesh(rbox(0.008, 0.055, 0.16, 0.003), dark, x, 0.0365, 0, laptop);
+  mesh(rbox(0.085, 0.01, 0.16, 0.004), dark, 0, 0.005, 0, laptop); // UGREEN stand, 160 × 85 × 55 mm
+  for (const x of [-0.017, 0.017]) mesh(rbox(0.008, 0.047, 0.15, 0.003), dark, x, 0.0315, 0, laptop);
   mesh(rbox(0.0137, 0.251, 0.355, 0.004), dark, -0.0031, 0.1365, 0, laptop); // black base with its hinge edge, then the grey lid
   mesh(rbox(0.0058, 0.236, 0.355, 0.0025), alu, 0.0069, 0.129, 0, laptop);
   const slash = new THREE.Shape([[0, 0], [0.05, 0], [0.058, 0.011], [0, 0.011]].map(([x, y]) => new THREE.Vector2(x, y))); // blue accent, flush with the lid's edge
@@ -604,17 +616,17 @@ const laptop = group(desk, 0.51, 0.7575, 0.05);
 }
 tag(laptop, 'Laptop Gigabyte Aero X16', "Fermé, debout sur un support vertical UGREEN noir : 35,5 × 25,1 × 2 cm, 1,9 kg. Ryzen 9 270, RTX 5060, 16 Go, 1 To. Il se branche à l'écran MSI en HDMI 2.1 et prend 9 cm de large sur le bureau.");
 
-const ps5 = group(desk, 0.36, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
-{ // chrome ring + dark base; glossy black core between two white shells that open out toward the top
-  const ring = mesh(new THREE.TorusGeometry(0.118, 0.0045, 16, 96), std('#dfe2e6', { metalness: 1, roughness: 0.08 }), 0, 0.005, 0, ps5); ring.rotation.x = Math.PI / 2;
-  mesh(rbox(0.078, 0.012, 0.225, 0.004), std('#1a1e28', { roughness: 0.55 }), 0, 0.01, 0, ps5);
+const ps5 = group(desk, 0.34, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
+{ // PS5 Slim Digital, 358 × 216 × 80 mm, on Sony's 19 cm ring: glossy black core between two white shells that open out toward the top
+  const ring = mesh(new THREE.TorusGeometry(0.0905, 0.0045, 16, 96), std('#dfe2e6', { metalness: 1, roughness: 0.08 }), 0, 0.005, 0, ps5); ring.rotation.x = Math.PI / 2;
+  mesh(rbox(0.06, 0.012, 0.18, 0.004), std('#1a1e28', { roughness: 0.55 }), 0, 0.01, 0, ps5);
   const PH = 0.358, PD = 0.216, gloss = std('#08090b', { roughness: 0.12 }), shellMat = std('#f3f4f6', { roughness: 0.42 });
   const bend = (geo, f) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, ...f(p.getX(i), p.getY(i), p.getZ(i))); geo.computeVertexNormals(); return geo; };
-  const gap = y => 0.017 + 0.011 * (y / PH + 0.5) ** 2 + 0.004 * (0.5 - y / PH) ** 3; // half width of the core at height y
+  const gap = y => 0.012 + 0.007 * (y / PH + 0.5) ** 2 + 0.003 * (0.5 - y / PH) ** 3; // half width of the core at height y
   mesh(bend(box(2, PH - 0.02, PD - 0.012, 1, 24, 1), (x, y, z) => [Math.sign(x) * gap(y), y, z]), gloss, 0, 0.016 + PH / 2 - 0.008, 0.002, ps5);
   for (const sx of [-1, 1]) {
     const edge = y => { const r = 0.03, k = Math.max(0, Math.abs(y) - (PH / 2 - r)); return (PD / 2 - r + Math.sqrt(Math.max(0, r * r - k * k))) / (PD / 2); };
-    mesh(bend(box(0.012, PH, PD, 2, 36, 18), (x, y, z) => { const zz = z * edge(y), n = zz / (PD / 2); return [sx * (gap(y) + 0.006 + 0.009 * (1 - n * n)) + x * (1 - 0.55 * n * n), y, zz]; }), shellMat, 0, 0.016 + PH / 2, 0, ps5);
+    mesh(bend(box(0.012, PH, PD, 2, 36, 18), (x, v, z) => { const y = PH / 2 * Math.sin(v / PH * Math.PI), zz = z * edge(y), n = zz / (PD / 2); return [sx * (gap(y) + 0.006 + 0.009 * (1 - n * n)) + x * (1 - 0.55 * n * n), y, zz]; }), shellMat, 0, 0.016 + PH / 2, 0, ps5);
     mesh(bend(box(0.0125, 0.0022, PD * 0.97, 2, 1, 18), (x, y, z) => { const n = z / (PD / 2); return [sx * (gap(0.03) + 0.0064 + 0.009 * (1 - n * n)) + x * (1 - 0.55 * n * n), y, z]; }), gloss, 0, 0.046 + PH / 2, 0, ps5); // seam between the upper and lower cover
     mesh(bend(box(0.0014, PH * 0.8, 0.002, 1, 24, 1), (x, y, z) => [sx * (gap(y) + 0.0002) + x, y, z]), std('#dfe9ff', { emissive: '#6fa0ff', emissiveIntensity: 0.9 }), 0, 0.03 + PH / 2, -PD / 2 + 0.006, ps5).castShadow = false; // status light along the core
   }
@@ -622,8 +634,8 @@ const ps5 = group(desk, 0.36, 0, DD / 2 - 0.18); // bed-side end of the desk, ag
 }
 tag(ps5, 'PlayStation 5 sur le support vertical Sony', "Sous le bureau, côté lit, contre le mur : rien sur le plateau. Le HDMI et l'alimentation montent dans le passe-câbles jusqu'au bras d'écran ; laissez assez de câble pour que le bureau monte. Gardez 10 cm d'air autour pour la ventilation.");
 
-// Sihoo Doro C300 Pro V2, white, with footrest: shapes read off the product photos, sizes from the spec sheet (seat 52 cm, base Ø 70 cm), facing the desk
-const chair = group(scene, DX - DD / 2 - 0.22, 0, DZ, Math.PI / 2);
+// Sihoo Doro C300 Pro V2 with footrest, facing the desk. Shapes and heights read off the front and side photos; from the spec sheet: seat 52 cm wide and 46 cm up at its lowest, back 52 cm above it, base Ø 70 cm
+const chair = group(scene, DX - DD / 2 - 0.28, 0, DZ, Math.PI / 2);
 const weave = document.createElement('canvas'); weave.width = weave.height = 64;
 { const c = weave.getContext('2d'); c.fillStyle = '#ffffff'; c.fillRect(0, 0, 64, 64); c.globalCompositeOperation = 'destination-out';
   for (const [x, y] of [[16, 16], [48, 48], [48, -16], [-16, 48], [80, 16], [16, 80]]) { c.beginPath(); c.ellipse(x, y, 12, 9, 0, 0, TAU); c.fill(); } }
@@ -633,68 +645,70 @@ const chairBand = std('#96979b', { name: 'band', roughness: 0.95, side: THREE.Do
 const chrome = std('#e2e5e9', { metalness: 1, roughness: 0.1 }), silver = std('#c9ccd1', { metalness: 0.85, roughness: 0.25 });
 const v3 = p => new THREE.Vector3(...p);
 const tube = (pts, r, m, parent, closed = false) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(v3), closed), closed ? 96 : 28, r, 10, closed), m, 0, 0, 0, parent);
-// curved panel: see-through weave inside, dense woven band around it, moulded rim. low = width at the bottom / width at the top; bend(x, y) gives the depth; dip lowers the middle of the top edge
-const panel = (w, h, low, bend, rim, parent, { band = 0.78, dip = 0, n = 3.2 } = {}) => {
+// curved panel: see-through weave inside, dense woven band around it, moulded rim. low = width at the bottom / width at the top; bend(x, y) gives the depth; dip lowers the middle of the top edge; wrap folds the band back over the frame
+const panel = (w, h, low, bend, rim, parent, { band = 0.78, dip = 0, n = 3.2, wrap = 0 } = {}) => {
   const at = (a, r) => {
     const f = (v, e) => Math.sign(v) * Math.abs(v) ** (2 / e), y0 = f(Math.sin(a), n) * h / 2, x = f(Math.cos(a), n) * w / 2 * (low + (1 - low) * (y0 / h + 0.5)) * r;
     const y = y0 * r - (y0 > 0 ? dip * r * Math.exp(-((x / (w * 0.2)) ** 2)) : 0);
-    return [x, y, bend(x, y)];
+    return [x, y, bend(x, y) - wrap * Math.max(0, (r - band) / (1 - band)) ** 2];
   };
   const ringMesh = (r0, r1, steps, m) => {
     const pos = [], uv = [], idx = [], N = 72;
-    for (let i = 0; i <= steps; i++) for (let k = 0; k <= N; k++) { const q = at(k / N * TAU, r0 + (r1 - r0) * i / steps); pos.push(...q); uv.push(q[0] / 0.016, q[1] / 0.016); }
+    for (let i = 0; i <= steps; i++) for (let k = 0; k <= N; k++) { const q = at(k / N * TAU, r0 + (r1 - r0) * i / steps); pos.push(...q); uv.push(q[0] / 0.009, q[1] / 0.009); }
     for (let i = 0; i < steps; i++) for (let k = 0; k < N; k++) { const o = i * (N + 1) + k; idx.push(o, o + N + 1, o + 1, o + 1, o + N + 1, o + N + 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     return mesh(g, m, 0, 0, 0, parent);
   };
-  ringMesh(0, band, 10, chairMesh); ringMesh(band, 1, 4, chairBand);
+  ringMesh(0, band, 10, chairMesh); ringMesh(band, 1, 8, chairBand);
   tube(Array.from({ length: 48 }, (_, k) => at(k / 48 * TAU, 1)), rim, frameWhite, parent, true);
 };
 // base: five arched arms, twin-wheel casters
 for (let i = 0; i < 5; i++) {
-  const leg = group(chair); leg.rotation.y = i / 5 * TAU + Math.PI / 2;
-  for (const dz of [-0.009, 0.009]) tube([[0.02, 0.125, dz * 1.6], [0.15, 0.118, dz * 1.3], [0.26, 0.092, dz], [0.322, 0.066, dz * 0.7]], 0.0135, chrome, leg);
-  mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.03, 10), chrome, 0.322, 0.055, 0, leg);
+  const leg = group(chair); leg.rotation.y = i / 5 * TAU - Math.PI / 2;
+  for (const dz of [-0.009, 0.009]) tube([[0.02, 0.135, dz * 1.6], [0.16, 0.128, dz * 1.3], [0.275, 0.1, dz], [0.335, 0.074, dz * 0.7]], 0.0135, chrome, leg);
+  mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.03, 10), chrome, 0.335, 0.062, 0, leg);
   for (const dz of [-0.015, 0.015]) {
-    mesh(new THREE.CylinderGeometry(0.029, 0.029, 0.018, 24), casterBlack, 0.322, 0.029, dz, leg).rotation.x = Math.PI / 2;
-    mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.0195, 24), std('#4a4c51', { roughness: 0.5 }), 0.322, 0.029, dz, leg).rotation.x = Math.PI / 2;
+    mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.018, 24), casterBlack, 0.335, 0.031, dz, leg).rotation.x = Math.PI / 2;
+    mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.0195, 24), std('#4a4c51', { roughness: 0.5 }), 0.335, 0.031, dz, leg).rotation.x = Math.PI / 2;
   }
 }
-mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.1, 24), chrome, 0, 0.12, 0, chair);
-mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.08, 20), chrome, 0, 0.2, 0, chair);
-mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.16, 16), frameWhite, 0, 0.29, 0, chair);
-// mechanism and seat: waterfall front edge, sides slightly raised at the back
-mesh(rbox(0.2, 0.075, 0.24, 0.02, 4), frameWhite, 0, 0.385, 0, chair);
-mesh(rbox(0.43, 0.035, 0.38, 0.016), frameWhite, 0, 0.428, -0.015, chair);
-const seat = group(chair, 0, 0.47, 0); seat.rotation.x = -Math.PI / 2; // the panel's top edge is the back of the seat, its depth axis points up
-panel(0.515, 0.46, 1, (x, y) => 0.45 * x * x * (0.6 + y * 1.6) - 2.6 * Math.max(0, -y - 0.09) ** 2, 0.015, seat, { band: 0.88, n: 3.6 });
+mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.1, 24), chrome, 0, 0.125, 0, chair);
+mesh(new THREE.CylinderGeometry(0.0135, 0.0135, 0.1, 20), casterBlack, 0, 0.21, 0, chair);
+// mechanism, seat pan and seat: waterfall front edge, sides slightly raised at the back
+mesh(rbox(0.2, 0.11, 0.32, 0.02, 4), frameWhite, 0, 0.295, 0.045, chair);
+mesh(rbox(0.42, 0.05, 0.38, 0.016), frameWhite, 0, 0.385, 0.09, chair);
+const seat = group(chair, 0, 0.47, 0.09); seat.rotation.x = -Math.PI / 2; // the panel's top edge is the back of the seat, its depth axis points up
+panel(0.494, 0.444, 1, (x, y) => 0.45 * x * x * (0.6 + y * 1.6) - 2.6 * Math.max(0, -y - 0.09) ** 2, 0.013, seat, { band: 0.88, n: 3.6, wrap: 0.04 });
 // wide J-shaped spine from under the seat up to mid-back, ribbed plate on its rear face
-const J = new THREE.Shape(); J.moveTo(-0.04, 0.37); J.quadraticCurveTo(-0.35, 0.36, -0.368, 0.6); J.lineTo(-0.358, 0.88); J.quadraticCurveTo(-0.345, 0.925, -0.33, 0.88); J.lineTo(-0.33, 0.62); J.quadraticCurveTo(-0.315, 0.41, -0.04, 0.41);
-mesh(new THREE.ExtrudeGeometry(J, { depth: 0.08, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.012, bevelSegments: 4, curveSegments: 20 }), frameWhite, 0.04, 0, 0, chair).rotation.y = -Math.PI / 2;
-for (let k = -3; k <= 3; k++) mesh(rbox(0.005, 0.25 - Math.abs(k) * 0.012, 0.006, 0.002), std('#c9ccd0', { roughness: 0.3, name: 'rib' }), k * 0.0125, 0.74, -0.375, chair).rotation.x = 0.035;
+const J = new THREE.Shape(); J.moveTo(0.02, 0.265); J.quadraticCurveTo(-0.3, 0.25, -0.318, 0.5); J.lineTo(-0.326, 0.776); J.lineTo(-0.288, 0.776); J.lineTo(-0.272, 0.5); J.quadraticCurveTo(-0.265, 0.31, 0.02, 0.325);
+mesh(new THREE.ExtrudeGeometry(J, { depth: 0.1, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.014, bevelSegments: 4, curveSegments: 20 }), frameWhite, 0.05, 0, 0, chair).rotation.y = -Math.PI / 2;
+mesh(new THREE.CylinderGeometry(0.064, 0.064, 0.054, 48), frameWhite, 0, 0.78, -0.307, chair).rotation.x = Math.PI / 2; // rounded top
+for (let k = -3; k <= 3; k++) mesh(rbox(0.005, 0.25 - Math.abs(k) * 0.012, 0.006, 0.002), std('#c9ccd0', { roughness: 0.3, name: 'rib' }), k * 0.0125, 0.65, -0.331, chair).rotation.x = 0.03;
 // back, lumbar pad and headrest
-const back = group(chair, 0, 0.86, -0.25); back.rotation.x = -0.12;
-panel(0.52, 0.48, 0.84, (x, y) => 0.7 * x * x - 0.35 * y * y, 0.014, back, { band: 0.84, n: 4.4 });
-const lumbar = group(back, 0, -0.215, 0.045); lumbar.rotation.x = 0.1;
-panel(0.49, 0.225, 0.92, (x, y) => 0.95 * x * x - 1.2 * y * y, 0.012, lumbar, { band: 0.74, n: 2.9 });
-const head = group(back, 0, 0.345, 0.045); head.rotation.x = 0.12;
-panel(0.35, 0.18, 0.9, (x, y) => 1.5 * x * x - 1.5 * y * y, 0.013, head, { band: 0.76, dip: 0.009, n: 3.4 });
-tube([[0, 0.15, -0.012], [0, 0.17, -0.05], [0, 0.24, -0.078], [0, 0.31, -0.07], [0, 0.345, 0.025]], 0.017, frameWhite, back); // headrest neck
-mesh(rbox(0.12, 0.022, 0.02, 0.008), frameWhite, 0, 0.345, 0.028, back);
-mesh(rbox(0.08, 0.1, 0.09, 0.02), frameWhite, 0, -0.03, -0.045, back); // back to spine
-tube([[-0.2, -0.17, 0.06], [-0.13, -0.225, 0.0], [0, -0.245, -0.03], [0.13, -0.225, 0.0], [0.2, -0.17, 0.06]], 0.0095, silver, back); // metal arc behind the lumbar pad
-// armrests: curved carrier from under the seat, collar, pivot, soft pad
+const back = group(chair, 0, 0.804, -0.15); back.rotation.x = -0.15;
+panel(0.474, 0.362, 0.86, (x, y) => 0.35 * x * x - y * y, 0.013, back, { band: 0.84, n: 4.4, wrap: 0.075 });
+const lumbar = group(chair, 0, 0.588, -0.055);
+panel(0.465, 0.216, 0.72, (x, y) => 0.2 * x * x - 4.5 * y * y, 0.012, lumbar, { band: 0.74, n: 2.9, wrap: 0.045 });
+const head = group(chair, 0, 1.074, -0.151);
+panel(0.343, 0.15, 0.95, (x, y) => -6 * y * y, 0.0125, head, { band: 0.72, dip: 0.009, n: 3.4, wrap: 0.05 });
+mesh(rbox(0.032, 0.14, 0.012, 0.005), frameWhite, 0, 0, -0.03, head); // bar between its two windows
+tube([[0, 0.915, -0.235], [0, 0.915, -0.315], [0, 0.97, -0.345], [0, 1.03, -0.315], [0, 1.07, -0.235]], 0.017, frameWhite, chair); // headrest neck
+mesh(rbox(0.12, 0.022, 0.05, 0.008), frameWhite, 0, 1.07, -0.205, chair);
+mesh(rbox(0.1, 0.16, 0.075, 0.02), frameWhite, 0, 0.72, -0.245, chair); // back to spine
+tube([[-0.205, 0.605, -0.095], [-0.14, 0.54, -0.195], [0, 0.505, -0.262], [0.14, 0.54, -0.195], [0.205, 0.605, -0.095]], 0.0095, silver, chair); // metal arc behind the lumbar pad
+// armrests: curved carrier from under the seat, collar, pivot, soft pad; 66 cm over all
 for (const sx of [-1, 1]) {
-  tube([[sx * 0.08, 0.395, -0.09], [sx * 0.22, 0.385, -0.09], [sx * 0.292, 0.41, -0.085], [sx * 0.305, 0.48, -0.08]], 0.018, frameWhite, chair);
-  mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.006, 24), silver, sx * 0.305, 0.485, -0.08, chair);
-  tube([[sx * 0.305, 0.485, -0.08], [sx * 0.306, 0.56, -0.08], [sx * 0.303, 0.63, -0.075], [sx * 0.292, 0.668, -0.045]], 0.024, frameWhite, chair);
-  mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.046, 20), std('#c3c6ca', { name: 'pivot', metalness: 0.3, roughness: 0.4 }), sx * 0.3, 0.645, -0.068, chair).rotation.z = Math.PI / 2;
-  const pad = mesh(new THREE.CapsuleGeometry(0.048, 0.17, 8, 24), std('#75818d', { roughness: 0.6, name: 'pad' }), sx * 0.287, 0.69, -0.015, chair); pad.rotation.x = Math.PI / 2; pad.scale.z = 0.36;
+  tube([[sx * 0.08, 0.3, 0], [sx * 0.2, 0.3, 0], [sx * 0.27, 0.325, 0], [sx * 0.283, 0.385, 0]], 0.018, frameWhite, chair);
+  mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.006, 24), silver, sx * 0.283, 0.39, 0, chair);
+  tube([[sx * 0.283, 0.39, 0], [sx * 0.283, 0.47, 0.003], [sx * 0.282, 0.56, 0.01], [sx * 0.28, 0.61, 0.018]], 0.024, frameWhite, chair);
+  mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.052, 20), std('#c3c6ca', { name: 'pivot', metalness: 0.3, roughness: 0.4 }), sx * 0.28, 0.61, 0.018, chair).rotation.z = Math.PI / 2;
+  tube([[sx * 0.28, 0.615, 0.02], [sx * 0.28, 0.634, 0.07], [sx * 0.28, 0.645, 0.13]], 0.014, frameWhite, chair);
+  const pad = mesh(new THREE.CapsuleGeometry(0.052, 0.176, 8, 24), std('#75818d', { roughness: 0.6, name: 'pad' }), sx * 0.28, 0.66, 0.074, chair); pad.rotation.x = Math.PI / 2; pad.scale.z = 0.36;
 }
 // footrest folded under the front of the seat
-const foot = group(chair, 0, 0.335, 0.165); foot.rotation.x = -0.95;
-panel(0.4, 0.15, 0.92, (x, y) => 0.5 * x * x + 2 * y * y, 0.011, foot, { band: 0.72, n: 3 });
-for (const sx of [-1, 1]) tube([[sx * 0.13, 0.405, 0.03], [sx * 0.13, 0.4, 0.09], [sx * 0.135, 0.378, 0.112]], 0.012, frameWhite, chair);
+const foot = group(chair, 0, 0.235, 0.292); foot.rotation.x = 0.7;
+panel(0.336, 0.15, 0.96, (x, y) => -4.6 * y * y, 0.011, foot, { band: 0.72, n: 3.6 });
+for (const sx of [-1, 1]) tube([[sx * 0.16, 0.375, 0.2], [sx * 0.16, 0.37, 0.29], [sx * 0.16, 0.315, 0.318]], 0.012, frameWhite, chair);
 tag(chair, 'Sihoo Doro C300 Pro V2 avec repose-pieds', "Dossier et assise en maille aérée, repose-pieds qui se replie sous l'assise. Appui-tête large, soutien lombaire qui suit le dos, assise réglable en profondeur, accoudoirs 8D. Garantie 3 ans. Elle roule sur le bord du tapis. Environ 60 cm entre la chaise et le lit : on se lève sans le toucher.");
 
 // ---------- rug ----------
@@ -719,14 +733,14 @@ mesh(box(0.045, 0.2, 1.3), M.white, 0.022, 0.04 + WH + 0.13, WZ, win).castShadow
 mesh(box(0.03, 0.12, 0.02), M.white, 0.06, 1.0, WZ - 0.06, win);
 // sheer curtain: just wider than the window, and stopping before the bed head
 const CW = 1.9, CZ = 0.5;
-const cg = new THREE.PlaneGeometry(CW, 2.56, Math.round(CW * 100), 1), cp = cg.attributes.position;
+const cg = new THREE.PlaneGeometry(CW, H - 0.05, Math.round(CW * 100), 1), cp = cg.attributes.position;
 for (let i = 0; i < cp.count; i++) { const x = cp.getX(i); cp.setZ(i, 0.022 * Math.sin(x * 52) + 0.007 * Math.sin(x * 117 + 1)); }
 cg.computeVertexNormals();
-const curtain = mesh(cg, std('#ffffff', { map: tex(voile(), [CW / 0.6, 1]), transparent: true, side: THREE.DoubleSide, roughness: 1, emissive: '#ffffff', emissiveIntensity: 0.1, depthWrite: false }), -W / 2 + 0.085, 1.29, CZ, G.left);
+const curtain = mesh(cg, std('#ffffff', { map: tex(voile(), [CW / 0.6, 1]), transparent: true, side: THREE.DoubleSide, roughness: 1, emissive: '#ffffff', emissiveIntensity: 0.1, depthWrite: false }), -W / 2 + 0.085, H / 2 - 0.01, CZ, G.left);
 curtain.rotation.y = Math.PI / 2;
 curtain.castShadow = false;
 curtain.renderOrder = 2;
-mesh(box(0.03, 0.03, CW + 0.04), M.white, -W / 2 + 0.085, 2.57, CZ, G.left).castShadow = false;
+mesh(box(0.03, 0.03, CW + 0.04), M.white, -W / 2 + 0.085, H - 0.015, CZ, G.left).castShadow = false;
 tag(G.left, 'Porte-fenêtre 116 × 205', 'Rien n’est posé devant : le tapis longe la fenêtre et le lit s’arrête à environ 25 cm de son bord, côté fond de la pièce.');
 
 // ---------- evening mood (« Soir »): warm 2700 K LED layers + the black spot rail ----------
@@ -751,14 +765,14 @@ const warm = std('#d9cdb8', { emissive: '#ffb468', emissiveIntensity: 0, roughne
 const ledBody = std('#141416', { roughness: 0.6 });
 const led = (len, x, y, z, parent, face, ry = 0) => { // face: which way the diffuser looks, 1 up, -1 down
   const g = group(parent, x, y, z, ry);
-  mesh(box(len, 0.012, 0.012), ledBody, 0, 0, 0, g).castShadow = false;
-  mesh(box(len - 0.024, 0.0015, 0.009), warm, 0, face * 0.0064, 0, g).castShadow = false;
+  mesh(box(len, 0.008, 0.008), ledBody, 0, 0, 0, g).castShadow = false;
+  mesh(box(len - 0.01, 0.0015, 0.006), warm, 0, face * 0.0044, 0, g).castShadow = false;
 };
-led(0.9, -0.75, 1.236, -L / 2 + 0.026, G.far, 1); led(0.9, 0.15, 1.236, -L / 2 + 0.026, G.far, 1); led(0.6, 0.9, 1.236, -L / 2 + 0.026, G.far, 1); // on top of the band behind the bed
+led(W - 0.01, 0, 1.204, -L / 2 + 0.0045, G.far, 1); // 8 mm strip along the top edge of the panels
 halo(W - 0.06, 0.9, false, '#ff9a45', 0.55, 0, 1.65, -L / 2 + 0.012, 0, G.far);
 lamp('#ffb468', 0.9, 0, 1.45, -L / 2 + 0.55);
 const mid = group(G.right); // everything on the wall that stays centred on the desk when its length changes
-led(0.4, W / 2 - 0.028, MY, DZ, mid, 1, Math.PI / 2); // sixth bar, behind the monitor
+led(0.4, W / 2 - 0.026, MY, DZ, mid, 1, Math.PI / 2); // behind the monitor
 halo(1.3, 0.75, true, '#ff9a45', 0.22, W / 2 - 0.0055, MY, DZ, -Math.PI / 2, mid);
 lamp('#ffb468', 0.2, W / 2 - 0.12, MY, DZ);
 let night = false, nk = 0;
@@ -768,7 +782,7 @@ $('night').addEventListener('click', () => { night = !night; $('night').setAttri
 // ---------- decor from the research: black shelf + prints + plant above the slats, print above the bed ----------
 const shelfG = group(G.right);
 mesh(grain(rbox(0.2, 0.04, TW, 0.002), ['x', 'y'], 'z', 0.3, 1.6), std('#eceae5', { roughness: 0.6, name: 'shelf' }), W / 2 - 0.1, 1.575, DZ, shelfG); // LAMO 120 x 20 x 4, solid ash, white, hidden brackets
-led(0.6, W / 2 - 0.18, 1.549, DZ - 0.2, mid, -1, Math.PI / 2); led(0.4, W / 2 - 0.18, 1.549, DZ + 0.3, mid, -1, Math.PI / 2); // under the lip, grazing the slats
+led(0.98, W / 2 - 0.18, 1.551, DZ, mid, -1, Math.PI / 2); // under the lip, grazing the slats
 halo(TW, 0.5, false, '#ff9a45', 0.45, W / 2 - 0.026, 1.31, DZ, [0, -Math.PI / 2, Math.PI], mid);
 tag(shelfG, 'Étagère LAMO Manufaktur 120 × 20, frêne massif blanc', 'Bord droit. Posée sur le haut des lattes, avec une LED chaude 2700 K dessous qui fait ressortir le relief du bois. Dessus : des livres et la plante, avec l’horloge au mur, au-dessus.');
 const plant = group(G.right), PZ = DZ + 0.45, PTX = W / 2 - 0.1;
@@ -847,7 +861,7 @@ const clockN = onWall(1.99); { // Decoray Eclissi, 40 x 20 x 5 cm
 tag(clockN, 'Horloge murale Decoray Eclissi, 40 × 20', 'Accrochée au mur, au-dessus du milieu de l’étagère. Noir mat avec un balancier doré qui répond au noyer. Mouvement silencieux.');
 const bigFrame = group(G.far, -0.145, 1.34, -L / 2 + 0.005);
 mesh(box(1.2, 0.6, 0.02), std('#ffffff', { map: tex(artCanvas()), roughness: 0.95 }), 0, 0.3, 0.01, bigFrame); // matte canvas on a wooden stretcher
-tag(bigFrame, 'Tableau 120 × 60, sans cadre', 'Montagnes dans la brume, noir et blanc. Toile mate tendue sur châssis en bois, imprimée jusqu’au bord. Il est centré sur le lit, bas à 134 cm : 10 cm au-dessus de la LED.');
+tag(bigFrame, 'Tableau 120 × 60, sans cadre', 'Montagnes dans la brume, noir et blanc. Toile mate tendue sur châssis en bois, imprimée jusqu’au bord. Il est centré sur le lit, bas à 134 cm : 13 cm au-dessus de la LED.');
 
 // wall sockets, 8 x 7.5 cm, 23 cm above the floor (measured). Window side: 18.8 cm to the right of the window, just beside the headboard. Desk side: said to be the same one opposite; shortcut: same z assumed, move it once measured
 for (const [sx, wall] of [[-1, G.left], [1, G.right]]) {
@@ -912,7 +926,7 @@ deskLamp.traverse(m => { if (m.isMesh && m.material.name === 'glow') pendMats.pu
 // ---------- near wall: built-in oak wardrobe, light switch, door ----------
 const ward = group(G.near);
 const WD = 1.28, wx = -W / 2 + WD / 2, wz = L / 2 + 0.01; // fully inside the wall: the fronts are flush with the wall face
-mesh(box(WD, 2.56, 0.09), M.oak, wx, 1.28, wz + 0.045, ward);
+mesh(box(WD, H, 0.09), M.oak, wx, H / 2, wz + 0.045, ward);
 mesh(box(WD, 0.05, 0.03), M.oak, wx, 1.905, wz - 0.015, ward);
 mesh(box(WD, 0.06, 0.03), M.oak, wx, 0.03, wz - 0.015, ward);
 for (const dx of [-WD / 4, WD / 4]) {
@@ -965,7 +979,7 @@ const V = {
 };
 const view = name => {
   const [p, t] = V[name].map(a => new THREE.Vector3(...a));
-  const far = { ensemble: 1.2, gear: 1.95, rangement: 1.5 }[name];
+  const far = { ensemble: 1.33, plan: 1.17, gear: 1.95, rangement: 1.5 }[name]; // phone: the whole room stays between the title and the buttons
   if (far && camera.aspect < 0.8) p.sub(t).multiplyScalar(far).add(t);
   return [p, t];
 };
@@ -1131,7 +1145,7 @@ new ResizeObserver(() => {
 }).observe(host);
 camera.aspect = host.clientWidth / host.clientHeight;
 // ---------- desk-corner palette: black and walnut ----------
-const LOOK = { metal: '#18191b', felt: '#18191b', arm: '#0e0f11', weave: '#26272b', band: '#1b1c1f', frame: '#131416', rib: '#2c2d31', pivot: '#55575c', pad: '#1a1b1d', pot: '#121212', top: 's#856a56', slat: 's#7e6e59', backing: '#1f2022', wall: '#cac0b7', col: 'w#6a5038', shelf: 'k#262321', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248', kcase: '#17181a', kcap: '#1d1e21' };
+const LOOK = { metal: '#3b3c3d', felt: '#18191b', arm: '#0e0f11', weave: '#212329', band: '#33363b', frame: '#35383d', rib: '#45484e', pivot: '#55575c', pad: '#2b2d34', pot: '#121212', top: 's#795d49', slat: 's#7e6e59', backing: '#1f2022', wall: '#cabcb0', col: 'w#6a5038', shelf: 'k#262321', end: '#18191b', bk0: '#2a2b2e', bk1: '#d8cfc2', bk2: '#8a6248', kcase: '#0b0c0d', kcap: '#141416' };
 const woods = {}, wood = v => woods[v] ??= tex(v[0] === 'w' ? woodCanvas(v.slice(1)) : v[0] === 'v' ? veneer(v.slice(1), '34,18,9', 0.65) : v[0] === 's' ? veneer(v.slice(1), '45,28,20', 0.6) : veneer(v.slice(1), '0,0,0', 0.9)); // w: wood, v: walnut veneer, s: softer grey walnut, k: black-stained wood
 scene.traverse(({ material: m }) => {
   const v = m && LOOK[m.name];
@@ -1148,9 +1162,9 @@ for (const o of [shelfG, plant, books, clockN, bigFrame, pend, deskLamp, ground]
 let small = false;
 const SMALL = [ // [object, key, value at 100 cm]; the value at 120 cm is read from the scene
   ...[desk, chair].flatMap(o => [[o.position, 'z', 0.5], [o.userData.home[0], 'z', 0.5]]), [mid.position, 'z', 0.1], [books.position, 'z', 0.18],
-  [desk.children[0].scale, 'x', 1 / 1.2], [desk.children[1].position, 'x', -0.42], [desk.children[2].position, 'x', 0.42], [desk.children[3].scale, 'x', 0.8 / 0.88], [desk.children[4].scale, 'x', 0.8 / 0.88], // top, legs, rails
+  [desk.children[0].scale, 'x', 1 / 1.2], [desk.children[1].position, 'x', -0.42], [desk.children[2].position, 'x', 0.42], [desk.children[3].scale, 'x', 0.8 / 0.91], [desk.children[4].scale, 'x', 0.8 / 0.91], // top, legs, rails
   [kb.position, 'x', 0.18], [ninja.position, 'x', -0.25], [mouse.position, 'x', -0.24], [ps5.position, 'x', 0.23],
-  ...[slats, shelfG].flatMap(o => [[o.children[0].position, 'z', 0.5], [o.children[0].scale, 'z', 1 / 1.2]]), [seam.position, 'z', 0.5], [seam.scale, 'z', 1 / 1.2], ...slats.children.slice(1, 6).map(o => [o, 'visible', false]),
+  ...[slats, shelfG].flatMap(o => [[o.children[0].position, 'z', 0.5], [o.children[0].scale, 'z', 1 / 1.2]]), [seam.position, 'z', 0.5], [seam.scale, 'z', 1 / 1.2], ...slats.children.slice(28, 33).map(o => [o, 'visible', false]),
   [laptop.position, 'x', 0.44],
   [desk.userData.label, 'name', 'Bureau Direkt Interiör Professional 100 × 60, noyer / noir'], [shelfG.userData.label, 'name', 'Étagère LAMO 100 × 20, noire'], [LINKS.get(shelfG)[0], 0, 'Étagère LAMO, vue en 120 cm'],
   [LINKS.get(desk), 0, ['Bureau 100 × 60, noyer / noir', '384 €', 'https://www.dpj-workspace.com/fr/bureaux-reglables-en-hauteur/14690-184704-bureau-assis-debout-electrique-professional.html#/82-stativ-noir/1395-plateau-noyer/2566-taille-100_x_60_cm']],
@@ -1185,7 +1199,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       books(y(0) + 0.018, z0 + 0.03, 11, 0.15, 0.19); cup(y(0) + 0.018, Z - 0.08, 0.15); stack(y(4) + 0.018, z0 + 0.16, 0.15); pot(y(4) + 0.018, Z - 0.13, 0.15); books(y(8) + 0.018, z0 + 0.3, 8, 0.15, 0.19);
     },
     () => { // three EKET cubes, 35 × 35 × 35: open, two drawers (above the bed, so they open), glass door; the top is level with the black shelf
-      const m = timber('s#7d604d'), s = 0.35, z0 = Z - s, zc = Z - s / 2, y0 = 0.545, F = X - s + 0.006, white = std('#ecebe7', { roughness: 0.4 });
+      const m = timber('s#977a63'), s = 0.35, z0 = Z - s, zc = Z - s / 2, y0 = 0.545, F = X - s + 0.006, white = std('#ecebe7', { roughness: 0.4 });
       for (let i = 0; i < 3; i++) cube(y0 + i * s, z0, s, s, m);
       B(0.004, 0.306, 0.306, blk, F + 0.008, y0 + 1.5 * s, zc); for (const k of [-1, 1]) B(0.012, 0.149, 0.3, m, F, y0 + 1.5 * s + k * 0.0765, zc);
       books(y0 + T, z0 + T + 0.008, 8, s, 0.25); pot(y0 + 2 * s + T, zc, s);
@@ -1220,11 +1234,12 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
         for (let i = 0; i < 3; i++) { const h = 0.2 + rnd() * 0.035, b = B(0.018, h, 0.145 + rnd() * 0.015, std(COL[Math.floor(rnd() * 7)], { roughness: 0.6 }), X - 0.05, y + 0.007 + h / 2, z + (i - 1) * 0.178); b.rotation.z = -0.12; mesh(box(0.001, 0.022, 0.09), paper, -0.0093, h * 0.22, 0, b); }
       }
     },
-    () => { // KALLAX 42 × 39 × 147, no back, one two-drawer insert
-      const m = timber('s#7d604d'), d = 0.39, z0 = Z - 0.42, zc = Z - 0.21, E = 0.04, p = 0.3515; // p: from one cube to the next
-      for (const z of [z0 + E / 2, Z - E / 2]) B(d, 1.47, E, m, X - d / 2, 0.735, z);
-      for (const y of [0, 1.43]) board(y, z0 + E, Z - E, d, m, E); for (const i of [1, 2, 3]) board(E + i * p - 0.0165, z0 + E, Z - E, d, m, 0.0165);
-      B(0.34, 0.33, 0.334, blk, X - d / 2 + 0.01, E + 2 * p + 0.1675, zc); for (const i of [0, 1]) { const y = E + 2 * p + 0.084 + i * 0.167; B(0.014, 0.164, 0.332, m, X - d + 0.013, y, zc); mesh(new THREE.SphereGeometry(0.009, 14, 10), std('#a98a5c', { metalness: 0.7, roughness: 0.35 }), X - d - 0.002, y, zc, g); }
+    () => { // KALLAX 41.5 × 39 × 146.5, no back: the top and bottom boards run over the sides; one two-drawer insert, 33 cm, steel knobs
+      const m = timber('s#977a63'), d = 0.39, z0 = Z - 0.415, zc = Z - 0.2075, E = 0.04, p = 0.35; // p: from one cube to the next
+      const plank = (w, h, q, along, x, y, z) => mesh(grain(box(w, h, q), ['x', 'y', 'z'].filter(a => a !== along), along, 0.5, 2, rnd()), m, x, y, z, g);
+      for (const z of [z0 + E / 2, Z - E / 2]) plank(d, 1.385, E, 'y', X - d / 2, 0.7325, z);
+      for (const y of [0.02, 1.445]) plank(d, E, 0.415, 'z', X - d / 2, y, zc); for (const i of [1, 2, 3]) plank(d, 0.015, 0.335, 'z', X - d / 2, E + i * p - 0.0075, zc);
+      B(0.36, 0.33, 0.33, blk, X - d + 0.2, E + 2 * p + 0.1675, zc); for (const i of [0, 1]) { const y = E + 2 * p + 0.084 + i * 0.167; plank(0.014, 0.163, 0.33, 'z', X - d + 0.012, y, zc); mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.02, 24), std('#c9ccd0', { metalness: 0.8, roughness: 0.3 }), X - d - 0.005, y, zc, g).rotation.z = Math.PI / 2; }
       ['#1d1e20', '#8a5a3c', '#1d1e20', '#d9d4c8'].forEach((c, i) => { // four 8 cm binders, spine label and finger ring
         const z = z0 + E + 0.045 + i * 0.081, x = X - d + 0.02; B(0.285, 0.318, 0.077, std(c, { roughness: 0.7 }), x + 0.1425, E + 0.159, z); B(0.002, 0.12, 0.05, paper, x - 0.0005, E + 0.215, z);
         mesh(new THREE.TorusGeometry(0.011, 0.002, 10, 28), std('#b9bcc0', { metalness: 0.9, roughness: 0.25 }), x - 0.0005, E + 0.06, z, g).rotation.y = Math.PI / 2;
@@ -1255,14 +1270,14 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       books(0.036, z0 + 0.03, 9, d, 0.27); stack(0.403, zc, d); pot(0.773, zc, d); books(1.143, z0 + 0.05, 7, d, 0.24);
     },
     () => { // BILLY / OXBERG 40 × 30 × 106: framed walnut door above a plinth
-      const m = timber('s#7d604d'), d = 0.28, z0 = Z - 0.4, zc = Z - 0.2, x = X - d - 0.009, y0 = 0.085, y1 = 1.055, yc = (y0 + y1) / 2;
+      const m = timber('s#977a63'), d = 0.28, z0 = Z - 0.4, zc = Z - 0.2, x = X - d - 0.009, y0 = 0.085, y1 = 1.055, yc = (y0 + y1) / 2;
       for (const z of [z0 + 0.009, Z - 0.009]) B(d, 1.06, 0.018, m, X - d / 2, 0.53, z);
       board(1.03, z0 + 0.018, Z - 0.018, d, m); board(0.075, z0 + 0.018, Z - 0.018, d, m); B(0.016, 0.075, 0.364, m, X - d + 0.03, 0.0375, zc); B(0.006, 1.0, 0.364, m, X - 0.003, 0.55, zc);
       B(0.01, y1 - y0 - 0.1, 0.29, m, x + 0.002, yc, zc); for (const k of [-1, 1]) { B(0.018, y1 - y0, 0.052, m, x, yc, zc + k * 0.172); B(0.018, 0.052, 0.292, m, x, yc + k * ((y1 - y0) / 2 - 0.026), zc); }
       mesh(new THREE.SphereGeometry(0.009, 14, 10), std('#4a3a30', { roughness: 0.5 }), x - 0.017, 0.62, Z - 0.03, g); stack(1.06, z0 + 0.13, d); pot(1.06, Z - 0.09, d);
     },
     () => { // two EKET cubes on black hairpin legs, 35 × 35 × 80: open above, door below
-      const m = timber('s#7d604d'), s = 0.35, z0 = Z - s, zc = Z - s / 2, F = X - s;
+      const m = timber('s#977a63'), s = 0.35, z0 = Z - s, zc = Z - s / 2, F = X - s;
       for (const x of [X - 0.05, F + 0.05]) for (const z of [z0 + 0.05, Z - 0.05]) { const o = z < zc ? 1 : -1; for (const k of [0, 1]) rod([x, 0.1, z + o * k * 0.06], [x, 0.006, z], 0.004, blk, g); mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.012, 20), blk, x, 0.006, z, g); }
       for (const y of [0.1, 0.45]) cube(y, z0, s, s, m); B(0.012, 0.3, 0.3, m, F + 0.012, 0.275, zc);
       books(0.472, z0 + T + 0.008, 7, s, 0.25); pot(0.8, zc, s);
@@ -1285,7 +1300,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
     ['Meuble fermé BESTÅ', 'Brun-noir, 60 × 22 × 64 cm. Pousse la porte pour ouvrir. Cache tout. Mur à percer.', [['Meuble mural BESTÅ', '60 €', 'https://www.ikea.com/fr/fr/p/besta-combinaison-rangement-murale-brun-noir-lappviken-brun-noir-s49429665/']]],
     ['Panneau SKÅDIS', 'Noir, 56 × 56 cm, vendu avec 3 boîtes et 5 crochets : câbles, stylos, manettes. Mur à percer.', [['Panneau SKÅDIS complet', '24,50 €', 'https://www.ikea.com/fr/fr/p/skadis-panneau-perfore-combinaison-noir-s09546505/']]],
     ['Tablettes MOSSLANDA', 'Noires, 55 × 12 cm : les livres et mangas se voient de face. Mur à percer.', [['Tablette 55 cm (3 en tout)', '5,99 €', 'https://www.ikea.com/fr/fr/p/mosslanda-tablette-pour-photos-noir-20291767/']]],
-    ['Colonne KALLAX', 'Seulement avec le bureau de 100. 42 × 39 × 147 cm, effet noyer. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
+    ['Colonne KALLAX', 'Seulement avec le bureau de 100. 41,5 × 39 × 146,5 cm, effet noyer. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
     ['Métal FJÄLLBO', 'Seulement avec le bureau de 100. 51 × 36 × 136 cm, métal noir et dessus en bois. À fixer au mur.', [['Étagère FJÄLLBO', '59,99 €', 'https://www.ikea.com/fr/fr/p/fjaellbo-etagere-noir-70342199/']], true],
     ['Colonne Levanna', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer, 40 × 36 × 160 cm, deux portes, étagères en verre. Vendue pour la salle de bains. À fixer au mur, cache la prise.', [['Colonne GoodHome Levanna', '189 €', 'https://www.castorama.fr/colonne-de-salle-de-bains-effet-noyer-2-portes-l-40-x-h-160-x-p-36-cm-levanna/5059340765433_CAFR.prd']], true],
     ['Vitrine BLÅLIDEN', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Métal noir et verre, 35 × 32 × 151 cm. Protège de la poussière, montre tout. Bloque la prise. À fixer au mur.', [['Vitrine BLÅLIDEN', '99,95 €', 'https://www.ikea.com/fr/fr/p/blaliden-vitrine-noir-00520519/']], true],
@@ -1298,7 +1313,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
     if (built[cur]) built[cur].visible = false;
     cur = (n + V.length) % V.length;
     const [name, note, links, only100] = INFO[cur];
-    if (!built[cur]) { g = built[cur] = group(); V[cur](); tag(g, `Rangement ${cur + 1} : ${name}`, note); if (links) LINKS.set(g, links); }
+    if (!built[cur]) { g = built[cur] = group(); V[cur](); tag(g, `Rangement ${cur + 1} : ${name}`, note); if (links) LINKS.set(g, links); if (only100) g.position.x = -0.01; } // floor units stand clear of the skirting
     if (only100) setDesk(true);
     built[cur].visible = true; built[cur].position.z = small ? 0.2 : 0;
     $('sname').textContent = `${cur + 1}/${V.length} ${name}`;
