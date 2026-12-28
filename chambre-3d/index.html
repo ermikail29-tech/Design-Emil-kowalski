@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a rustic brown standing desk with keyboard, mouse and mouse pad against the side wall, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, a walnut standing desk on a black frame with keyboard, mouse and mouse pad against the side wall, walnut slat panels behind the bed and the desk, a black wall shelf, a black and white mountain canvas, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in wardrobe. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ header.min h1{margin:0}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
 header p{margin:0;color:var(--mut);font-size:15px}
 header small{display:block;margin-top:6px;color:var(--mut);font-size:13px}
-@media(max-width:600px){header p{font-size:14px}}
+@media(max-width:600px){header p{display:none}}
 .dock{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px clamp(16px,3vw,32px) max(16px,env(safe-area-inset-bottom));pointer-events:none}
 nav,.tools{display:flex;flex-wrap:wrap;gap:8px}
 button{font:600 15px/1 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;pointer-events:auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .15s ease,color .15s ease,transform .12s ease-out}
@@ -59,20 +59,20 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout brun rustique contre le mur de droite, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
+<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout noyer et noir contre le mur de droite, lattes en noyer derrière le lit et le bureau, tableau de montagnes en noir et blanc, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1><!-- the private page shows the owner's first name in this heading and in <title>; this repository is public, so it stays out of here -->
-<p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, touchez un meuble pour voir son prix et son lien, ou « Modifier » pour le déplacer (sans détection de collision).</p>
+<p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, « Modifier » pour déplacer les meubles (sans détection de collision).</p>
 <details><summary>Pourquoi ce placement</summary><ul>
 <li>Pièce 2,45 × 3,46 m, plafond 2,55 m, porte 72 cm, fenêtre 116 cm, placard 128 cm, plinthes 6,5 cm : vos mesures.</li>
 <li>Lit dans le coin du fond, dossier contre le mur de la fenêtre, à côté du rideau ; pieds vers le mur de droite.</li>
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI mini-LED 27″ sur son pied, un peu à gauche pour laisser la place au tapis de souris ; PlayStation sous le bureau, clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout au bout du bureau.</li>
 <li>Ton tapis Herat le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Le coin bureau est en noir et brun, le lit reste gris. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
+<li>Tout le bois est en noyer, le reste en noir, le lit reste gris. Lattes derrière le lit (1,20 m de haut) et derrière le bureau, avec l’étagère noire juste au-dessus. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
 <li>Un rangement au choix entre le lit et le bureau : KALLAX avec 2 tiroirs dans ta liste, 12 autres avec les flèches en bas.</li>
 </ul></details>
-<small>518,63 € en tout avec le bureau de 100, prix du 28 décembre 2026. PC, écran, clavier, souris et LED en plus.</small>
+<small>Touchez un meuble : prix et lien. 796,92&nbsp;€ en tout, lit et appareils en plus (28 décembre 2026).</small>
 </header>
 <div class="dock">
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><div id="buy"></div><button id="cx" aria-label="Fermer">×</button></div>
@@ -163,37 +163,34 @@ const slab = (shape, h, b = 0) => new THREE.ExtrudeGeometry(shape, { depth: h - 
 const leaf = (g, len, wid) => { g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(wid, -len / 2, 0, -len); g.quadraticCurveTo(-wid, -len / 2, 0, 0); g.fill(); };
 
 // ---------- procedural textures ----------
-// IVC Genova vinyl, light oak: tones and grain from the shop photo; the plank size is not published (taken as 10 x 66.7 cm). One tile is three planks long and ten rows wide (2 x 1 m)
+// IVC Genova vinyl, oak: joints and tones read off the shop photo; the size is not published, the usual 2 x 1.5 m drawing is assumed, which makes planks of 20 x 150 cm. One tile is that drawing
 function vinyl() {
-  const S = 2048, P = S / 3, rows = 10, ph = 102.4, c = cv(S, 1024), g = c.getContext('2d');
-  const plank = (x, y, hue, sat, lig, kx, ky, kr) => {
-    g.save(); g.beginPath(); g.rect(x, y, P, ph); g.clip();
-    g.fillStyle = `hsl(${hue} ${sat}% ${lig}%)`; g.fillRect(x, y, P, ph);
-    for (let k = 0; k < 36; k++) {
-      g.strokeStyle = `hsla(${hue - 5} ${sat}% ${lig - 16 - (k % 4) * 4}% / ${0.08 + (k % 5) * 0.04})`;
-      g.lineWidth = 0.5 + (k % 3) * 0.7;
-      const y0 = y + ((k * 37) % ph), a = 1 + (k % 4);
-      g.beginPath();
-      for (let t = 0; t <= P; t += 32) g.lineTo(x + t, y0 + Math.sin(t * 0.009 + k) * a);
-      g.stroke();
+  const w = 1536, ph = 204.8, c = cv(w, 2048), g = c.getContext('2d');
+  [[0.05, '#c0a68c'], [0.55, '#bda48b'], [0.18, '#bda389'], [0.92, '#bea48b'], [0.28, '#bea58c'], [0.06, '#bea389'], [0.62, '#bfa68d'], [0.34, '#bda38a'], [0.94, '#bea48a'], [0.23, '#c0a58b']].forEach(([cut, tone], r) => {
+    const y0 = r * ph, f = [rand() * TAU, rand() * TAU], heart = ph * (0.3 + rand() * 0.4);
+    const sway = x => 9 * Math.sin(x / w * TAU + f[0]) + 5 * Math.sin(x / w * TAU * 3 + f[1]); // the same at both ends: the drawing repeats
+    const line = (y, a, lw, col) => { g.strokeStyle = `rgba(${col},${a})`; g.lineWidth = lw; g.beginPath(); for (let x = 0; x <= w; x += 24) g.lineTo(x, y0 + y + sway(x) * (0.4 + 0.6 * y / ph)); g.stroke(); };
+    g.save(); g.beginPath(); g.rect(0, y0, w, ph); g.clip();
+    g.fillStyle = tone; g.fillRect(0, y0, w, ph);
+    for (let k = 0; k < 9; k++) line(rand() * ph, 0.1, 14 + rand() * 30, k % 2 ? '232,214,190' : '150,122,94');
+    line(heart, 0.16, 46, '142,113,85');
+    for (let k = 0; k < 70; k++) line(rand() * ph, 0.05 + rand() * 0.13, 0.6 + rand() * 1.8, '118,90,64');
+    for (let n = 0; n < 3; n++) { // growth rings cut lengthwise, long flames along the heart
+      const x = rand() * w, l = 120 + rand() * 120;
+      for (const X of [x, x - w]) for (let k = 1; k < 7; k++) { g.strokeStyle = `rgba(122,94,68,${0.3 - k * 0.03})`; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, y0 + heart + sway(x), l * k * 0.42, 4.5 * k, 0, 0, TAU); g.stroke(); }
     }
-    g.strokeStyle = `hsla(${hue - 5} ${sat}% ${lig - 24}% / .22)`; g.lineWidth = 1.3;
-    for (let k = 1; k < 8; k++) { g.beginPath(); g.ellipse(x + kx, y + ky, kr * k * 9, kr * k, 0, 0, TAU); g.stroke(); } // growth rings, cut lengthwise
-    g.fillStyle = 'rgba(92,72,46,.5)'; g.fillRect(x, y, 1.6, ph);
+    for (let n = 0; n < 2; n++) { // small knots
+      const x = rand() * w, q = 2.5 + rand() * 3.5, y = y0 + heart + sway(x) + (rand() - 0.5) * 40;
+      for (const X of [x, x - w]) for (let k = 4; k; k--) { g.fillStyle = `rgba(86,66,48,${0.12 + (4 - k) * 0.08})`; g.beginPath(); g.ellipse(X, y, q * k * 1.7, q * k * 0.6, 0.12, 0, TAU); g.fill(); }
+    }
+    for (let n = 0; n < 60; n++) { // short dark cracks along the heart
+      const x = rand() * w, y = y0 + heart + sway(x) + (rand() + rand() - 1) * 34, l = 8 + rand() * 46; g.strokeStyle = `rgba(92,70,50,${0.12 + rand() * 0.3})`; g.lineWidth = 0.8 + rand() * 1.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + (rand() - 0.5) * 7); g.stroke();
+    }
     g.restore();
-  };
-  for (let r = 0; r < rows; r++) {
-    const off = rand() * P;
-    for (let i = 0; i < 3; i++) {
-      const x = off + i * P, look = [33.5 + rand() * 4, 30 + rand() * 8, 57 + rand() * 9, rand() * P, 20 + rand() * 62, 4 + rand() * 4];
-      plank(x, r * ph, ...look);
-      if (x + P > S) plank(x - S, r * ph, ...look);
-    }
-    g.fillStyle = 'rgba(92,72,46,.4)'; g.fillRect(0, r * ph, S, 1.6);
-  }
+    g.fillStyle = 'rgba(84,64,45,.6)'; g.fillRect(cut * w, y0, 1.8, ph); g.fillRect(0, y0, w, 1.8);
+  });
   return c;
 }
-
 function sheet(title) {
   const c = cv(256, 330), g = c.getContext('2d');
   g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, 256, 330);
@@ -261,28 +258,59 @@ const puff = (w, h, d, pinch = 0.07, crease = 0.004) => {
   }
   geo.computeVertexNormals(); return geo;
 };
-const woods = {}, wood = v => woods[v] ??= tex(v[0] === 's' ? veneer(v.slice(1), '45,28,20', 0.6) : veneer(v.slice(1), '0,0,0', 0.4)); // s: softer grey walnut, k: black-stained wood
-// rustic brown laminate, colours measured on the shop photos: warm fibres, and patches of short near-black cracks, all along v; covers the whole desk top once
-function rustic() {
-  const w = 1024, h = 2048, c = cv(w, h), g = c.getContext('2d');
-  g.drawImage(veneer('#7d5531', '58,30,14', 0.9), 0, 0, w, h);
-  for (let n = 0; n < 90; n++) { // worn, darker areas
-    g.save(); g.translate(rand() * w, rand() * h); g.scale(30 + rand() * 90, 90 + rand() * 260);
-    const k = g.createRadialGradient(0, 0, 0, 0, 0, 1), a = 0.12 + rand() * 0.26; k.addColorStop(0, `rgba(38,21,12,${a})`); k.addColorStop(0.5, `rgba(38,21,12,${a * 0.6})`); k.addColorStop(1, 'rgba(38,21,12,0)');
-    g.fillStyle = k; g.fillRect(-1, -1, 2, 2); g.restore();
+const woods = {}, wood = v => woods[v] ??= tex(veneer(v.slice(1), ...{ s: ['45,28,20', 0.6], f: ['45,28,20', 0.35], k: ['0,0,0', 0.4] }[v[0]])); // s: walnut, f: walnut with a finer grain, k: black-stained wood
+// EKBACKEN walnut laminate: one tone every 2 cm across the depth, read off the straightened shop photo, and fibres that follow the same slow waves. Covers the whole desk top once
+function ekbacken() {
+  const w = 1024, h = 2048, c = cv(w, h), g = c.getContext('2d'), band = cv(w, 1), b = band.getContext('2d'), k = b.createLinearGradient(0, 0, w, 0);
+  '#7a5a43 #5f4432 #644c3b #6a503e #56412f #554234 #594636 #6e5140 #785844 #6a4e3b #684d3c #63493a #5a4336 #6b4e3a #6d4f3c #584233 #594434 #5c4636 #7a583f #68492f #644a38 #624737 #573f2f #6a4c38 #6c4d38 #73533c #65493a #5b4333 #594232 #573f2d #72503a #704f38'.split(' ').forEach((v, i) => k.addColorStop(i / 31, v));
+  b.fillStyle = k; b.fillRect(0, 0, w, 1);
+  const sway = (y, x) => 11 * Math.sin(y * 0.0034 + x * 0.004) + 6 * Math.sin(y * 0.009 + x * 0.011);
+  for (let y = 0; y < h; y += 2) g.drawImage(band, sway(y, 0) - 20, y, w + 40, 2);
+  for (let i = 0; i < 1500; i++) {
+    const x = rand() * w, y0 = rand() * h - 300, len = 200 + rand() * 1100, dark = rand() < 0.68;
+    g.strokeStyle = dark ? `rgba(36,24,17,${0.08 + rand() * 0.3})` : `rgba(176,124,84,${0.06 + rand() * 0.2})`; g.lineWidth = 0.6 + rand() * 2.6;
+    g.beginPath(); for (let y = y0; y <= y0 + len; y += 24) g.lineTo(x + sway(y, x), y); g.stroke();
   }
-  g.lineCap = 'round';
-  for (let n = 0; n < 330; n++) { // clusters of cracks
-    const x = rand() * w, y = rand() * h, sx = 8 + rand() * 50, sy = 30 + rand() * 150, a = 0.16 + rand() ** 2 * 0.78;
-    for (let i = 0; i < 64; i++) {
-      const X = x + (rand() + rand() - 1) * sx, Y = y + (rand() + rand() - 1) * sy;
-      g.strokeStyle = `rgba(28,15,9,${a * (0.35 + rand() * 0.65)})`; g.lineWidth = 0.5 + rand() * 2.1;
-      g.beginPath(); g.moveTo(X, Y); g.lineTo(X + (rand() - 0.5) * 4, Y + 5 + rand() * 32); g.stroke();
-    }
+  for (const x of [330, 640]) for (let y = -100; y < h; y += 34 + rand() * 50) { // flames of the heartwood, nested along two lines
+    const r = 14 + rand() * 20; g.strokeStyle = `rgba(38,25,17,${0.18 + rand() * 0.25})`; g.lineWidth = 1.5 + rand() * 2;
+    g.beginPath(); g.moveTo(x - r + sway(y, x), y + 110); g.quadraticCurveTo(x + sway(y, x), y - 90, x + r + sway(y, x), y + 110); g.stroke();
   }
   return c;
 }
 
+// black and white mountains and pines in the mist, after the shop's canvas; the soft patches are gradients because canvas filters are missing in Safari
+function artCanvas() {
+  const w = 1200, h = 800, c = cv(w, h), g = c.getContext('2d');
+  const mist = (x, y, rx, ry, v, a) => { const k = g.createRadialGradient(0, 0, 0, 0, 0, 1); k.addColorStop(0, `rgba(${v},${v},${v},${a})`); k.addColorStop(1, `rgba(${v},${v},${v},0)`); g.save(); g.translate(x, y); g.scale(rx, ry); g.fillStyle = k; g.fillRect(-1, -1, 2, 2); g.restore(); };
+  const mists = (n, x, y, dx, dy, r, v, a) => { for (let i = 0; i < n; i++) mist(x + (rand() - 0.5) * dx, y + (rand() - 0.5) * dy, r * (0.6 + rand()), r * (0.35 + rand() * 0.5), v, a * (0.4 + rand() * 0.6)); };
+  // a slope through [x, y] points: dark along its crest, melting into the mist `deep` px lower, and fading at the ends that stop inside the picture
+  const slope = (pts, rough, v, deep) => {
+    const p = Array.from({ length: 6 }, () => rand() * TAU), at = x => { let i = 1; while (i < pts.length - 1 && pts[i][0] < x) i++; const [[x0, y0], [x1, y1]] = [pts[i - 1], pts[i]], t = Math.min(1, Math.max(0, (x - x0) / (x1 - x0))); return y0 + (y1 - y0) * t * t * (3 - 2 * t); };
+    const y = x => at(x) + p.reduce((n, f, i) => n + Math.sin(x * 0.011 * 1.9 ** i + f) * rough / 1.55 ** i, 0), [from, to] = [pts[0][0], pts.at(-1)[0]];
+    for (let x = from; x < to; x += 2) {
+      const e = Math.min(1, from > 0 ? (x - from) / 130 : 1, to < w ? (to - x) / 130 : 1), k = g.createLinearGradient(0, at(x), 0, at(x) + deep);
+      for (const [o, d, q] of [[0, 0, 1], [0.35, 14, 0.85], [1, 60, 0]]) k.addColorStop(o, `rgba(${v + d},${v + d},${v + d},${q * e})`);
+      g.fillStyle = k; g.fillRect(x, y(x), 2, deep + 30);
+    }
+    return y;
+  };
+  const pine = (x, y, t, v) => { // trunk and ragged tiers, t px tall, standing on y
+    g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x - t * 0.012, y - t, t * 0.024, t * 1.05);
+    for (let i = 0; i < 12; i++) { const q = i / 12, Y = y - t * (0.98 - 0.92 * q), [l, r] = [0, 0].map(() => t * (0.03 + 0.23 * q) * (0.6 + rand() * 0.7)); g.beginPath(); g.moveTo(x, Y - t * 0.08); g.quadraticCurveTo(x + r * 0.35, Y, x + r, Y + t * (0.03 + rand() * 0.04)); g.lineTo(x + r * 0.45, Y + t * 0.03); g.lineTo(x, Y + t * 0.07); g.lineTo(x - l * 0.45, Y + t * 0.03); g.lineTo(x - l, Y + t * (0.03 + rand() * 0.04)); g.quadraticCurveTo(x - l * 0.35, Y, x, Y - t * 0.08); g.fill(); }
+  };
+  const forest = (y, x0, x1, step, t, v) => { for (let x = x0; x < x1; x += step * (0.35 + rand() * 1.3)) pine(x, y(x) + t * 0.16, t * (0.35 + rand() ** 1.6 * 1.05), v + Math.floor(rand() * 9)); };
+  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#cfd0cf'); sky.addColorStop(0.35, '#f1f1ee'); sky.addColorStop(1, '#ebebe9'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  mists(40, 800, 40, 900, 170, 90, 150, 0.22); mists(30, 560, 160, 900, 140, 90, 252, 0.6);
+  slope([[0, 230], [130, 150], [320, 235], [560, 195], [780, 262], [1000, 225], [1200, 200]], 10, 176, 180);
+  slope([[60, 330], [250, 225], [430, 150], [560, 235], [690, 320], [820, 400]], 15, 66, 270); mists(60, 430, 380, 700, 90, 64, 244, 0.6);
+  slope([[720, 400], [880, 300], [1060, 185], [1200, 225]], 15, 60, 240); mists(40, 1000, 360, 520, 80, 60, 243, 0.6);
+  slope([[360, 500], [560, 390], [690, 425], [880, 510]], 8, 118, 130); mists(40, 640, 520, 560, 50, 62, 247, 0.65);
+  forest(slope([[520, 560], [760, 485], [980, 385], [1200, 320]], 8, 36, 300), 640, 1200, 15, 78, 28);
+  forest(slope([[0, 280], [200, 325], [360, 430], [540, 540], [760, 640]], 9, 18, 380), 0, 640, 21, 150, 15);
+  mists(26, 210, 500, 420, 150, 70, 120, 0.3); mists(90, 860, 660, 800, 190, 74, 241, 0.6);
+  forest(slope([[0, 600], [220, 640], [430, 705], [660, 745], [960, 800]], 7, 15, 280), 0, 830, 25, 128, 12);
+  return c;
+}
 function wallpaper() {
   const c = cv(512, 288), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 512, 288);
   gr.addColorStop(0, '#16171b'); gr.addColorStop(1, '#4a3d33');
@@ -304,10 +332,10 @@ const backChannel = lines(128, 256, (g, w, h) => { g.beginPath(); g.moveTo(w / 2
 
 // ---------- materials ----------
 const M = {
-  wall: std('#ddc7ad', { roughness: 0.65, name: 'wall' }),
+  wall: std('#beb1a3', { roughness: 0.65, name: 'wall' }),
   ceil: std('#f8f5ef', { roughness: 0.95 }),
   slab: std('#cdc7bb'),
-  floor: std('#ffffff', { map: tex(vinyl(), [W / 2, L]), roughness: 0.7 }),
+  floor: std('#dbd1c8', { map: tex(vinyl(), [W / 1.5, L / 2]), roughness: 0.7 }),
   velvet: new THREE.MeshPhysicalMaterial({ color: '#151f48', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#5068b8') }),
   bedVelvet: new THREE.MeshPhysicalMaterial({ color: '#7f7d7a', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#c4c2be') }),
   plaid: new THREE.MeshPhysicalMaterial({ color: '#72706d', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8c8a86') }), // bed throw: grey, same family as the bed
@@ -334,7 +362,7 @@ function tag(obj, name, note) {
 // ---------- room shell (each wall group hides when the camera is behind it) ----------
 const G = { left: group(), right: group(), far: group(), near: group(), ceil: group() };
 const outside = { left: p => p.x < -W / 2 + 0.14, /* the curtain hangs that far out */ right: p => p.x > W / 2, far: p => p.z < -L / 2, near: p => p.z > L / 2, ceil: p => p.y > H };
-const wall = (g, w, h, d, x, y, z, m = M.wall) => { const o = mesh(box(w, h, d), m, x, y, z, g); o.castShadow = false; if (m === M.wall) o.userData.label = { name: 'Peinture GoodHome beige, satin', note: '2 pots de 2,5 L pour deux couches.' }; };
+const wall = (g, w, h, d, x, y, z, m = M.wall) => { const o = mesh(box(w, h, d), m, x, y, z, g); o.castShadow = false; if (m === M.wall) o.userData.label = { name: 'Peinture GoodHome Tijuana, satin', note: 'Gris-beige. 2 pots de 2,5 L pour deux couches. Teinte prise sur la photo du couvercle : compare en vrai avant de peindre.' }; };
 wall(G.far, W + 0.2, H, 0.1, 0, H / 2, -L / 2 - 0.05);
 wall(G.near, W + 0.2, H, 0.1, 0, H / 2, L / 2 + 0.05);
 wall(G.left, 0.1, H, L, -W / 2 - 0.05, H / 2, 0);
@@ -344,7 +372,7 @@ wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
 for (const [g, w, d, x, z] of [[G.far, W, 0.01, 0, -L / 2 + 0.005], [G.right, 0.01, L, W / 2 - 0.005, 0], [G.left, 0.01, 1.51, -W / 2 + 0.005, -0.975], [G.left, 0.01, 0.79, -W / 2 + 0.005, 1.335], [G.near, 0.45, 0.01, 0.28, L / 2 - 0.005]]) mesh(box(w, 0.065, d), M.white, x, 0.0325, z, g).userData.label = { name: 'Plinthe blanche', note: '6,5 cm de haut, mesurée sur place.' };
 mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
 const ground = mesh(box(W, 0.02, L), M.floor, 0, -0.01, 0, scene); ground.castShadow = false;
-ground.userData.label = { name: 'Sol vinyle Genova, effet chêne clair', note: 'Rouleau de 4 m de large, vendu à la coupe : 11 m², soit 4 × 2,75 m. 2 mm, mat, se pose sans colle, compatible avec le chauffage au sol. Largeur des lames estimée sur la photo.' };
+ground.userData.label = { name: 'Sol vinyle Genova, effet chêne', note: 'Rouleau de 4 m de large, vendu à la coupe : 11 m², soit 4 × 2,75 m. 2 mm, se pose sans colle, compatible avec le chauffage au sol. Largeur des lames estimée sur la photo.' };
 
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight('#ffffff', '#a39b8f', 0.75);
@@ -362,7 +390,7 @@ scene.add(sun, sun.target);
 // ---------- bedroom furniture ----------
 // Bed 120×200 along the far wall: headboard against the window wall, feet toward the right wall: the user must not sleep with the feet toward the window side
 const BW = 1.2, BL = 2.0, HB = 0.06;
-const bed = group(scene, -W / 2 + 0.02 + HB + BL / 2, 0.045, -L / 2 + 0.03 + BW / 2, Math.PI / 2); // headboard against the window wall, beside the curtain; real bed: frame ~12.5 cm off the floor, nothing under it (robot vacuum)
+const bed = group(scene, -W / 2 + 0.02 + HB + BL / 2, 0.045, -L / 2 + 0.06 + BW / 2, Math.PI / 2); // headboard against the window wall, beside the curtain; real bed: frame ~12.5 cm off the floor, nothing under it (robot vacuum)
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(box(0.05, 0.125, 0.05), M.black, sx * (BW / 2 - 0.08), 0.0175, sz * (BL / 2 - 0.08), bed);
 mesh(rbox(BW, 0.24, BL, 0.04), M.bedVelvet, 0, 0.2, 0, bed);
 mesh(rbox(BW - 0.05, 0.2, BL - 0.05, 0.06, 4), M.white, 0, 0.41, 0, bed);
@@ -372,39 +400,58 @@ for (const x of [-0.28, 0.28]) mesh(puff(0.56, 0.17, 0.42), M.white, x, 0.57, -B
 mesh(rbox(BW, 0.82, HB, 0.03, 4), bumped(backChannel, [4, 1], 0.8, M.bedVelvet), 0, 0.62, -BL / 2 - HB / 2, bed);
 tag(bed, 'Lit 120 × 200', "Gris. Dossier contre le mur de la fenêtre, à côté du rideau ; les pieds sont vers le mur de droite, jamais vers la fenêtre. Le cadre est à environ 12 cm du sol : rien dessous, l'aspirateur robot passe. Il reste environ 37 cm entre le pied du lit et le mur. LED collée sous le cadre, côté pièce et au pied.");
 
-// Songmics electric desk, rustic brown and black, 120 × 60 or 100 × 60, set to 75.8 cm (it goes from 72 to 120); against the right wall, right after the door's swing; the user faces the wall, window behind. Board thickness, legs, seams and cable covers are read off the shop photos: they are not published
-const DD = 0.6, TW = 1.2, DX = W / 2 - 0.04 - DD / 2, DZ = 0.4; // desk z -0.2..1.0: even a 72 cm door leaf (z >= 1.005) opens flat; 4 cm behind it for the skirting, the slats and the cables
-const desk = group(scene, DX, 0, DZ, Math.PI / 2), steel = std('#3b3c3e', { roughness: 0.5 });
-const deskTop = mesh(grain(slab(roundRect(TW, DD, 0.02), 0.018, 0.002), ['y', 'z'], 'x', 0.6, 1.2), std('#ffffff', { map: tex(rustic()), roughness: 0.5 }), 0, 0.7395, 0, desk);
-const profile = (pts, t, parent) => { mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), { depth: t, bevelEnabled: false }), steel, t / 2, 0, 0, parent).rotation.y = -Math.PI / 2; }; // [z, y] outline, t thick along x
-const legs = [-1, 1].map(sx => { // the wide tube stands on the foot, the thin one slides out of it under the top
-  const leg = group(desk, sx * 0.467);
-  profile([[-0.29, 0.014], [-0.29, 0.03], [-0.262, 0.044], [0.262, 0.044], [0.29, 0.03], [0.29, 0.014]], 0.06, leg);
-  for (const z of [-0.25, 0.25]) mesh(new THREE.CylinderGeometry(0.0275, 0.0275, 0.014, 28), steel, 0, 0.007, z, leg);
-  mesh(rbox(0.06, 0.62, 0.068, 0.004), steel, 0, 0.35, 0, leg);
-  mesh(rbox(0.05, 0.08, 0.058, 0.003), steel, 0, 0.69, 0, leg);
-  profile([[-0.25, 0.7395], [-0.25, 0.725], [-0.06, 0.705], [0.06, 0.705], [0.25, 0.725], [0.25, 0.7395]], 0.05, leg); // tapered bracket under the board
+// IKEA EKBACKEN worktop (186 × 63.5 × 2.8 cm) cut to 120 or 100 cm, on the black Songmics LSD021 frame (72 to 120 cm without the top, 59.6 cm deep, 90 to 140 cm wide); against the right wall, right after the door's swing; the user faces the wall, window behind. The tubes are read off the shop photo: they are not published
+const DD = 0.635, TW = 1.2, DX = W / 2 - 0.04 - DD / 2, DZ = 0.4; // desk z -0.2..1.0: even a 72 cm door leaf (z >= 1.005) opens flat; 4 cm behind it for the skirting, the slats and the cables
+const desk = group(scene, DX, 0, DZ, Math.PI / 2), steel = std('#2c2d2f', { roughness: 0.5 });
+const deskTop = mesh(grain(rbox(TW, 0.028, DD, 0.002), ['y', 'z'], 'x', DD, 1.2), std('#d7d7d7', { map: tex(ekbacken()), roughness: 0.55 }), 0, 0.7435, 0, desk);
+const profile = (pts, t, x, parent) => { mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), { depth: t, bevelEnabled: false }), steel, x + t / 2, 0, 0, parent).rotation.y = -Math.PI / 2; }; // [z, y] outline, t thick along x
+const legs = [-1, 1].map(sx => { // the thin tube stands on the foot, the wide one slides over it
+  const leg = group(desk, sx * 0.51);
+  profile([[-0.298, 0.014], [-0.298, 0.022], [-0.27, 0.038], [0.27, 0.038], [0.298, 0.022], [0.298, 0.014]], 0.07, 0, leg);
+  for (const z of [-0.262, 0.262]) mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.014, 28), steel, 0, 0.007, z, leg);
+  mesh(rbox(0.05, 0.1, 0.075, 0.003), steel, 0, 0.08, 0, leg);
+  mesh(rbox(0.06, 0.61, 0.085, 0.004), steel, 0, 0.405, 0, leg);
+  profile([[-0.298, 0.7295], [-0.298, 0.714], [-0.11, 0.689], [0.11, 0.689], [0.298, 0.714], [0.298, 0.7295]], 0.032, sx * 0.02, leg); // tapered bracket under the board
+  mesh(new THREE.TorusGeometry(0.014, 0.003, 10, 24, Math.PI), steel, sx * 0.02, 0.703, -0.262, leg).rotation.x = Math.PI; // hook for a bag
   return leg;
 });
-const rails = [-0.035, 0.035].map(z => mesh(rbox(0.9, 0.034, 0.022, 0.003), steel, 0, 0.7225, z, desk));
-const keypad = group(desk, -0.45); // height display and six keys, under the front edge
-mesh(rbox(0.15, 0.026, 0.07, 0.006), steel, 0, 0.7265, -0.267, keypad);
+const rail = mesh(rbox(0.98, 0.05, 0.03, 0.003), steel, 0, 0.7, 0, desk); // the single crossbar
+const keypad = group(desk, -0.3); // height display, two arrows, three memories, under the front edge
+mesh(rbox(0.13, 0.03, 0.05, 0.006), steel, 0, 0.7145, -0.29, keypad);
 {
-  const c = cv(840, 112), g = c.getContext('2d');
-  g.fillStyle = '#131416'; g.fillRect(0, 0, 840, 112); g.fillStyle = '#e9eef3'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  ['75.8', '∧', '∨', 'M1', 'M2', 'M3', 'M4'].forEach((t, i) => { g.font = `600 ${i ? 38 : 58}px Figtree, sans-serif`; g.fillText(t, i ? 180 + i * 96 : 110, 58); });
-  mesh(new THREE.PlaneGeometry(0.14, 0.0187), std('#ffffff', { map: tex(c), roughness: 0.4 }), 0, 0.7265, -0.3022, keypad).rotation.y = Math.PI;
+  const c = cv(780, 150), g = c.getContext('2d');
+  g.fillStyle = '#17181a'; g.fillRect(0, 0, 780, 150); g.fillStyle = g.strokeStyle = '#e9eef3'; g.lineWidth = 4; g.textAlign = 'center'; g.textBaseline = 'middle';
+  ['73.0', '∧', '∨', '1', '2', '3'].forEach((t, i) => { g.font = `600 ${i ? 50 : 58}px Figtree, sans-serif`; g.fillText(t, i ? 180 + i * 98 : 118, 82); if (i) g.strokeRect(140 + i * 98, 42, 80, 80); });
+  mesh(new THREE.PlaneGeometry(0.12, 0.023), std('#ffffff', { map: tex(c), roughness: 0.4 }), 0, 0.7145, -0.3153, keypad).rotation.y = Math.PI;
 }
-const plugs = [-0.456, 0.456].map(x => mesh(new THREE.CylinderGeometry(0.029, 0.031, 0.003, 36), steel, x, 0.759, 0.235, desk)); // covers of the two cable holes
-const seams = [[0.6, 0.0014, 0], [0.0014, 0.596, -0.3], [0.0014, 0.596, 0.3]].map(([w, d, x]) => mesh(box(w, 0.0004, d), std('#1a100a', { roughness: 0.9 }), x, 0.7576, 0, desk)); // the top comes in several parts
-tag(desk, 'Bureau Songmics 120 × 60, brun rustique / noir', "Électrique assis-debout, de 72 à 120 cm, 4 hauteurs en mémoire, 70 kg maximum. Le plateau arrive en plusieurs morceaux : on voit les joints.");
+tag(desk, 'Bureau 120 × 63,5, noyer / noir', "Plateau IKEA EKBACKEN de 186 cm, à couper (bande de finition fournie), sur des pieds électriques Songmics : 3 hauteurs en mémoire, 70 kg maximum. Avec l'écran dessus, s'arrêter à 1,08 m : plus haut, il touche l'étagère noire.");
 
-// Action slat panels, 30 × 60 cm, four in a pack: two rows high, as wide as the desk. 13 mm slats every 4 cm on 9 mm of black backing, read off the shop photo
-const slats = group(G.right), slatMat = std('#ffffff', { map: wood('s#7e6e59'), roughness: 0.85 });
-const backing = mesh(box(0.009, 1.2, TW), std('#1f2022', { roughness: 1 }), W / 2 - 0.0045, 1.32, DZ, slats); backing.castShadow = false;
-for (let k = 0; k < 30; k++) for (const y of [1.02, 1.62]) mesh(grain(box(0.013, 0.598, 0.027), ['x', 'z'], 'y', 0.16, 1.2, k * 0.137 + y), slatMat, W / 2 - 0.0155, y, DZ + TW / 2 - 0.02 - k * 0.04, slats); // from the door-side end
-tag(slats, 'Lattes Action 30 × 60, 2 paquets', "Huit panneaux : 120 cm de haut à partir du plateau, et la largeur du bureau. Avec celui de 100, il y a 20 cm à couper. Le raccord se voit au milieu. Couleur prise sur la photo du magasin : compare en vrai avant d'acheter.");
+// walnut slat panels, 3 of 240 × 60 cm (Castorama). From the sheet: slats 27 mm wide, 12 mm thick, 13 mm apart, on 9 mm of black felt
+const slatMat = std('#ffffff', { map: wood('f#796b65'), roughness: 0.85 }), felt = std('#1f2022', { roughness: 1 }), SP = 0.04, SH = 0.8, SY = 0.72 + SH / 2;
+const slats = group(G.right); // behind the desk, 72 to 152 cm high
+const backing = mesh(box(0.009, SH, TW), felt, W / 2 - 0.0045, SY, DZ, slats); backing.castShadow = false;
+for (let k = 0; k < 30; k++) mesh(grain(box(0.012, SH, 0.027), ['x', 'z'], 'y', 0.16, 1.2, k * 0.137), slatMat, W / 2 - 0.015, SY, DZ + TW / 2 - 0.0135 - k * SP, slats); // from the door-side end
+tag(slats, 'Lattes noyer, feutre noir', "Le troisième panneau de 240 × 60 cm, coupé en morceaux de 80 cm : ils se posent côte à côte derrière le bureau, sans raccord en hauteur. Placage bois sur MDF, 21 mm d'épaisseur.");
+const bedSlats = group(G.far); // behind the bed, floor to 1.20 m: panels cut in half, so no seam
+mesh(box(W, 1.2, 0.009), felt, 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
+for (let k = 0; k < 61; k++) mesh(grain(box(0.027, 1.2, 0.012), ['x', 'z'], 'y', 0.16, 1.2, k * 0.173), slatMat, W / 2 - 0.0135 - k * SP, 0.6, -L / 2 + 0.015, bedSlats); // from the right-hand corner; the filler strip ends up by the window
+tag(bedSlats, 'Lattes derrière le lit', 'Deux des trois panneaux, coupés en deux : quatre morceaux de 60 × 120 cm, sans raccord. Il reste 5 cm côté fenêtre, à combler avec les chutes. Retirer la plinthe derrière avant de coller.');
 
+// IKEA LACK wall shelf, 110 × 26 × 5 cm, smooth black-brown, resting just above the slats, with a few books lying on it
+const shelfG = group(G.right, W / 2, 1.545, 0.45); // z -0.1..1.0: clear of the door leaf
+mesh(rbox(0.26, 0.05, 1.1, 0.002), std('#27272a', { roughness: 0.55 }), -0.13, 0, 0, shelfG);
+[[0.032, '#2a2b2e', 0.05], [0.026, '#d8cfc2', -0.06], [0.036, '#8a6248', 0.09], [0.022, '#1d1e20', -0.12]].reduce((y, [t, c, turn]) => { // hard cover, paper inside, spine to the room
+  const b = group(shelfG, -0.14, y + t / 2, -0.36, turn), m = std(c, { roughness: 0.75 });
+  for (const k of [-1, 1]) mesh(box(0.155, 0.003, 0.225), m, 0, k * (t / 2 - 0.0015), 0, b);
+  mesh(rbox(0.006, t, 0.225, 0.003), m, -0.0775, 0, 0, b); mesh(box(0.148, t - 0.006, 0.216), std('#efe8d8', { roughness: 1 }), 0, 0, 0, b);
+  return y + t;
+}, 0.025);
+tag(shelfG, 'Étagère murale LACK 110 × 26, brun noir', 'Juste au-dessus des lattes, fixations cachées fournies, vis à ajouter. 10 kg maximum. Dessus : quelques livres à toi.');
+
+// black and white canvas, 90 × 60 × 3 cm, no frame, centred on the bed
+const toile = group(G.far, -0.145, 1.36, -L / 2);
+mesh(box(0.9, 0.6, 0.03), std('#ffffff', { map: tex(artCanvas()), roughness: 0.95 }), 0, 0.3, 0.015, toile);
+tag(toile, 'Tableau 90 × 60, sans cadre', "Montagnes et forêt dans le brouillard, noir et blanc. Toile tendue sur un châssis de 3 cm. Ici le dessin est refait d'après la photo du magasin, la vraie toile est plus fine. Bas à 136 cm.");
 // MSI MAG 274QPF X30MV on its own stand, at its lowest: 613.1 × 424 × 228.2 mm, the back of the foot 5 mm inside the desk's edge. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
 const mon = group(desk, 0.08, 0, DD / 2 - 0.045, -Math.PI / 2), FX = -0.1626, SC = 1.0006, BF = FX - 0.0256; // FX: front of the chin; SC: middle of the frame; BF: front of the foot
 const shell = std('#3d3f43', { roughness: 0.5 }), inky = std('#2e2f32', { roughness: 0.4 });
@@ -838,19 +885,22 @@ function glow(o) {
   }
 }
 // ---------- product pages: [text, price seen on 28 Dec 2026, address] ----------
-const PAINT = [['Peinture beige (2 pots)', '20,90 € / pot', 'https://www.castorama.fr/peinture-mur-beige-satin-goodhome-2-5-l/3663602590392_CAFR.prd']];
+const PAINT = [['Peinture Tijuana (2 pots)', '29,90 € / pot', 'https://www.castorama.fr/peinture-murs-et-boiseries-beige-tijuana-satin-goodhome-2-5-l/5059340274805_CAFR.prd']];
+const PANELS = [['Lattes noyer (lot de 3)', '127,39 €', 'https://www.castorama.fr/departments/lot-de-3-240-x-60-cm-panneau-tasseau-bois-ch-ne-noyer-fond-en-feutrine-noir-p-21mm-tasseaux-de-12mm-et-fond-de-9mm/5944169787868_CAFR.prd'], ['Colle Pattex (2 tubes)', '8,99 € / tube', 'https://www.castorama.fr/colle-pattex-ni-clou-ni-vis-extra-fort-et-rapide-cartouche-380g/3178041355261_CAFR.prd']];
 const LINKS = new Map([
   [bed, [['LED 5 m, port compris', '35,98 €', 'https://www.castorama.fr/mkp/ruban-led-cct-5-m-set-complet-connecteur-m-le-230-v-dimmable-et-t-l-commande/4064161258850_CAFR.prd']]],
-  [desk, [['Bureau 120 × 60, brun rustique', '103,99 €', 'https://www.songmics.fr/products/songmics-bureau-electrique-assis-debout-reglable-en-4-hauteurs-memorisables-b34lsd132?variant=56550191038796']]],
-  [slats, [['Lattes Action (2 paquets)', '14,99 € / paquet', 'https://www.action.com/fr-fr/p/3221610/panneaux-muraux-en-bois/'], ['Colle Pattex', '8,99 €', 'https://www.castorama.fr/colle-pattex-ni-clou-ni-vis-extra-fort-et-rapide-cartouche-380g/3178041355261_CAFR.prd']]],
+  [desk, [['Plateau EKBACKEN noyer', '69 €', 'https://www.ikea.com/fr/fr/p/ekbacken-plan-de-travail-brun-motif-noyer-stratifie-90442980/'], ['Pieds électriques noirs', '91,99 €', 'https://www.songmics.fr/products/vasagle-bureau-reglable-sans-plateau-lsd021?variant=51815186825548']]],
+  [slats, PANELS], [bedSlats, PANELS],
+  [shelfG, [['Étagère LACK', '16,99 €', 'https://www.ikea.com/fr/fr/p/lack-etagere-murale-brun-noir-40103633/']]],
+  [toile, [['Tableau 90 × 60', '39,90 €', 'https://www.castorama.fr/mkp/image-sur-toile-montagnes-et-for-t-dans-le-brouillard-paysage-minimaliste-90x60cm/5907889323068_CAFR.prd']]],
   [mon, [['Écran MSI mini-LED', '299,90 €', 'https://fr-store.msi.com/products/mag-274qpf-x30mv-gaming-monitor']]],
   [kb, [['Clavier Gamakay', '81,95 €', 'https://gamakay.com/products/gamakay-tk75he-v2-8k-polling-rate-rt-accuracy-hall-effect-keyboard?variant=44792900616381']]],
   [ninja, [['Tapis Artisan', '64,90 €', 'https://maxesport.gg/fr/products/artisan-fx-zero-soft-xl-noir']]],
   [mouse, [['Souris Logitech', '96,30 €', 'https://www.amazon.fr/dp/B07W6JNY7T']]],
   [laptop, [['Laptop Gigabyte', '1 349,99 €', 'https://www.fnac.com/PC-portable-Gaming-Gigabyte-Aero-X16-3VHL3FRC94DH-16-WQXGA-165-Hz-Copilot-PC-AMD-Ryzen-AI-9-16-Go-RAM-1-To-SSD-Nvidia-GeForce-RTX-5060-Gris-sideral/a22676556/w-4'], ['Support UGREEN, en option', '22,09 €', 'https://www.amazon.fr/dp/B0CBJLM51J']]],
   [ps5, [['Support Sony, en option', '25,60 €', 'https://www.amazon.fr/dp/B0CMXKVZDX']]],
-  [chair, [['Chaise Sihoo M102C', '169,99 €', 'https://fr.sihoo.com/products/m102c-office-chair?variant=49852791488827']]],
-  [ground, [['Sol vinyle (11 m²)', '8,99 € / m²', 'https://www.castorama.fr/sol-vinyle-rouleau-genova-effet-chene-clair-l-4m-ivc-vendu-au-m-a-la-coupe-/5063022625595_CAFR.prd']]],
+  [chair, [['Chaise Sihoo M102C', '199,99 €', 'https://fr.sihoo.com/products/m102c-office-chair?variant=49852791488827']]],
+  [ground, [['Sol vinyle (11 m²)', '8,99 € / m²', 'https://www.castorama.fr/sol-vinyle-rouleau-genova-effet-chene-l-4m-ivc/5063022625618_CAFR.prd']]],
 ]);
 const bounds = o => { // size of a piece, without the light halos around the bed
   const b = new THREE.Box3(); o.updateWorldMatrix(true, true);
@@ -875,6 +925,7 @@ function select(o, stay) {
   const b = bounds(o), c = b.getCenter(new THREE.Vector3());
   const dir = camera.position.clone().sub(controls.target).normalize();
   for (const [k, half] of [['x', W / 2], ['z', L / 2]]) if (Math.abs(c[k]) > half - 0.5) dir[k] = -Math.sign(c[k]) * Math.max(Math.abs(dir[k]), 0.5); // against a wall: from inside the room
+  if (o === ps5) dir.set(-0.7, 0.5, -0.5); // under the desk: from between the bed and the chair
   dir.y = Math.max(dir.y, 0.5); dir.normalize(); // and from high enough to see over the back of the chair
   press(null);
   fly(c.clone().addScaledVector(dir, Math.max(1.1, b.getSize(new THREE.Vector3()).length() * 1.3) * (rise ? 1.4 : 1)), c);
@@ -986,13 +1037,11 @@ camera.aspect = host.clientWidth / host.clientHeight;
 let small = false;
 const SMALL = [ // [object, key, value at 100 cm]; the value at 120 cm is read from the scene
   ...[desk, chair].flatMap(o => [[o.position, 'z', 0.5], [o.userData.home[0], 'z', 0.5]]),
-  [deskTop.scale, 'x', 1 / 1.2], [legs[0].position, 'x', -0.39], [legs[1].position, 'x', 0.39], ...rails.map(r => [r.scale, 'x', 0.83]), [keypad.position, 'x', -0.36], [plugs[0].position, 'x', -0.38], [plugs[1].position, 'x', 0.38],
-  [seams[0].scale, 'x', 1 / 0.6], [seams[1], 'visible', false], [seams[2], 'visible', false], // on the shop photo the 100 cm top shows one long joint only
+  [deskTop.scale, 'x', 1 / 1.2], [legs[0].position, 'x', -0.425], [legs[1].position, 'x', 0.425], [rail.scale, 'x', 0.83], [keypad.position, 'x', -0.22],
   [mon.position, 'x', 0.133], [laptop.position, 'x', 0.457], // the screen's foot clears the mouse pad, its edge clears the laptop
   [kb.position, 'x', 0.18], [ninja.position, 'x', -0.25], [mouse.position, 'x', -0.24], [ps5.position, 'x', 0.23],
-  [backing.position, 'z', 0.5], [backing.scale, 'z', 1 / 1.2], ...slats.children.slice(51).map(o => [o, 'visible', false]),
-  [desk.userData.label, 'name', 'Bureau Songmics 100 × 60, brun rustique / noir'],
-  [LINKS.get(desk), 0, ['Bureau 100 × 60, brun rustique', '93,99 €', 'https://www.songmics.fr/products/songmics-bureau-electrique-assis-debout-reglable-en-4-hauteurs-memorisables-b34lsd132?variant=56550192677196']],
+  [backing.position, 'z', 0.5], [backing.scale, 'z', 1 / 1.2], ...slats.children.slice(26).map(o => [o, 'visible', false]),
+  [desk.userData.label, 'name', 'Bureau 100 × 63,5, noyer / noir'],
 ].map(([o, k, v]) => [o, k, o[k], v]);
 const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b : a; $('size').setAttribute('aria-pressed', s); };
 
@@ -1024,7 +1073,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       books(y(0) + 0.018, z0 + 0.03, 11, 0.15, 0.19); cup(y(0) + 0.018, Z - 0.08, 0.15); stack(y(4) + 0.018, z0 + 0.16, 0.15); pot(y(4) + 0.018, Z - 0.13, 0.15); books(y(8) + 0.018, z0 + 0.3, 8, 0.15, 0.19);
     },
     () => { // three EKET cubes, 35 × 35 × 35: open, two drawers (above the bed, so they open), glass door; the top is level with the black shelf
-      const m = timber('s#977a63'), s = 0.35, z0 = Z - s, zc = Z - s / 2, y0 = 0.545, F = X - s + 0.006, white = std('#ecebe7', { roughness: 0.4 });
+      const m = timber('f#866b5f'), s = 0.35, z0 = Z - s, zc = Z - s / 2, y0 = 0.545, F = X - s + 0.006, white = std('#ecebe7', { roughness: 0.4 });
       for (let i = 0; i < 3; i++) cube(y0 + i * s, z0, s, s, m);
       B(0.004, 0.306, 0.306, blk, F + 0.008, y0 + 1.5 * s, zc); for (const k of [-1, 1]) B(0.012, 0.149, 0.3, m, F, y0 + 1.5 * s + k * 0.0765, zc);
       books(y0 + T, z0 + T + 0.008, 8, s, 0.25); pot(y0 + 2 * s + T, zc, s);
@@ -1060,7 +1109,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       }
     },
     () => { // KALLAX 41.5 × 39 × 146.5, no back: the top and bottom boards run over the sides; one two-drawer insert, 33 cm, steel knobs
-      const m = timber('k#4c4b49'), d = 0.39, z0 = Z - 0.415, zc = Z - 0.2075, E = 0.04, p = 0.35; // p: from one cube to the next
+      const m = timber('f#866b5f'), d = 0.39, z0 = Z - 0.415, zc = Z - 0.2075, E = 0.04, p = 0.35; // p: from one cube to the next
       const plank = (w, h, q, along, x, y, z) => mesh(grain(box(w, h, q), ['x', 'y', 'z'].filter(a => a !== along), along, 0.5, 2, rnd()), m, x, y, z, g);
       for (const z of [z0 + E / 2, Z - E / 2]) plank(d, 1.385, E, 'y', X - d / 2, 0.7325, z);
       for (const y of [0.02, 1.445]) plank(d, E, 0.415, 'z', X - d / 2, y, zc); for (const i of [1, 2, 3]) plank(d, 0.015, 0.335, 'z', X - d / 2, E + i * p - 0.0075, zc);
@@ -1095,14 +1144,14 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       books(0.036, z0 + 0.03, 9, d, 0.27); stack(0.403, zc, d); pot(0.773, zc, d); books(1.143, z0 + 0.05, 7, d, 0.24);
     },
     () => { // BILLY / OXBERG 40 × 30 × 106: framed walnut door above a plinth
-      const m = timber('s#977a63'), d = 0.28, z0 = Z - 0.4, zc = Z - 0.2, x = X - d - 0.009, y0 = 0.085, y1 = 1.055, yc = (y0 + y1) / 2;
+      const m = timber('f#866b5f'), d = 0.28, z0 = Z - 0.4, zc = Z - 0.2, x = X - d - 0.009, y0 = 0.085, y1 = 1.055, yc = (y0 + y1) / 2;
       for (const z of [z0 + 0.009, Z - 0.009]) B(d, 1.06, 0.018, m, X - d / 2, 0.53, z);
       board(1.03, z0 + 0.018, Z - 0.018, d, m); board(0.075, z0 + 0.018, Z - 0.018, d, m); B(0.016, 0.075, 0.364, m, X - d + 0.03, 0.0375, zc); B(0.006, 1.0, 0.364, m, X - 0.003, 0.55, zc);
       B(0.01, y1 - y0 - 0.1, 0.29, m, x + 0.002, yc, zc); for (const k of [-1, 1]) { B(0.018, y1 - y0, 0.052, m, x, yc, zc + k * 0.172); B(0.018, 0.052, 0.292, m, x, yc + k * ((y1 - y0) / 2 - 0.026), zc); }
       mesh(new THREE.SphereGeometry(0.009, 14, 10), std('#4a3a30', { roughness: 0.5 }), x - 0.017, 0.62, Z - 0.03, g); stack(1.06, z0 + 0.13, d); pot(1.06, Z - 0.09, d);
     },
     () => { // two EKET cubes on black hairpin legs, 35 × 35 × 80: open above, door below
-      const m = timber('s#977a63'), s = 0.35, z0 = Z - s, zc = Z - s / 2, F = X - s;
+      const m = timber('f#866b5f'), s = 0.35, z0 = Z - s, zc = Z - s / 2, F = X - s;
       for (const x of [X - 0.05, F + 0.05]) for (const z of [z0 + 0.05, Z - 0.05]) { const o = z < zc ? 1 : -1; for (const k of [0, 1]) rod([x, 0.1, z + o * k * 0.06], [x, 0.006, z], 0.004, blk, g); mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.012, 20), blk, x, 0.006, z, g); }
       for (const y of [0.1, 0.45]) cube(y, z0, s, s, m); B(0.012, 0.3, 0.3, m, F + 0.012, 0.275, zc);
       books(0.472, z0 + T + 0.008, 7, s, 0.25); pot(0.8, zc, s);
@@ -1125,7 +1174,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
     ['Meuble fermé BESTÅ', 'Brun-noir, 60 × 22 × 64 cm. Pousse la porte pour ouvrir. Cache tout. Mur à percer.', [['Meuble mural BESTÅ', '60 €', 'https://www.ikea.com/fr/fr/p/besta-combinaison-rangement-murale-brun-noir-lappviken-brun-noir-s49429665/']]],
     ['Panneau SKÅDIS', 'Noir, 56 × 56 cm, vendu avec 3 boîtes et 5 crochets : câbles, stylos, manettes. Mur à percer.', [['Panneau SKÅDIS complet', '24,50 €', 'https://www.ikea.com/fr/fr/p/skadis-panneau-perfore-combinaison-noir-s09546505/']]],
     ['Tablettes MOSSLANDA', 'Noires, 55 × 12 cm : les livres et mangas se voient de face. Mur à percer.', [['Tablette 55 cm (3 en tout)', '5,99 €', 'https://www.ikea.com/fr/fr/p/mosslanda-tablette-pour-photos-noir-20291767/']]],
-    ['Colonne KALLAX', 'Seulement avec le bureau de 100. 41,5 × 39 × 146,5 cm, brun noir. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-noir-40275846/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-noir-90286649/']], true],
+    ['Colonne KALLAX', 'Seulement avec le bureau de 100. 41,5 × 39 × 146,5 cm, brun motif noyer. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
     ['Métal FJÄLLBO', 'Seulement avec le bureau de 100. 51 × 36 × 136 cm, métal noir et dessus en bois. À fixer au mur.', [['Étagère FJÄLLBO', '59,99 €', 'https://www.ikea.com/fr/fr/p/fjaellbo-etagere-noir-70342199/']], true],
     ['Colonne Levanna', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer, 40 × 36 × 160 cm, deux portes, étagères en verre. Vendue pour la salle de bains. À fixer au mur, cache la prise.', [['Colonne GoodHome Levanna', '189 €', 'https://www.castorama.fr/colonne-de-salle-de-bains-effet-noyer-2-portes-l-40-x-h-160-x-p-36-cm-levanna/5059340765433_CAFR.prd']], true],
     ['Vitrine BLÅLIDEN', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Métal noir et verre, 35 × 32 × 151 cm. Protège de la poussière, montre tout. Bloque la prise. À fixer au mur.', [['Vitrine BLÅLIDEN', '99,95 €', 'https://www.ikea.com/fr/fr/p/blaliden-vitrine-noir-00520519/']], true],
@@ -1140,7 +1189,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
     const [name, note, links, only100] = INFO[cur];
     if (!built[cur]) { g = built[cur] = group(); V[cur](); tag(g, `Rangement ${cur + 1} : ${name}`, note); if (links) LINKS.set(g, links); if (only100) g.position.x = -0.01; } // floor units stand clear of the skirting
     if (only100) setDesk(true);
-    built[cur].visible = true; built[cur].position.z = small ? 0.2 : 0;
+    built[cur].visible = true; built[cur].position.z = !small ? 0 : bounds(built[cur]).max.y > 1.51 ? 0.13 : 0.213; // the tall ones stop where the black shelf starts
     $('sname').textContent = `${cur + 1}/${V.length} ${name}`;
   };
   const look = () => { shrink(); select(null); press(null); fly(...view('rangement')); };
