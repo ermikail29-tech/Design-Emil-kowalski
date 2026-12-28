@@ -42,7 +42,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #card{position:relative;width:min(360px,100%);padding:14px 52px 14px 16px;background:var(--pane);border:1px solid var(--line);border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto;animation:in .2s ease-out}
 #card[hidden]{display:none}
 #card b{display:block;font-size:17px}
-#card p{margin:2px 0 0;color:var(--mut);font-size:15px}
+#card p{margin:2px -36px 0 0;color:var(--mut);font-size:15px}
 #buy{display:flex;flex-direction:column;gap:6px;margin-right:-36px}
 #buy:empty{display:none}
 #buy a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:8px;padding:8px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none}
@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <body>
 <div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout en noyer contre le mur de droite, chaise ergonomique, écran 27″ sur bras de bureau et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
 <header>
-<h1>La chambre idéale</h1>
+<h1>La chambre idéale</h1><!-- the private page shows the owner's first name in this heading and in <title>; this repository is public, so it stays out of here -->
 <p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, touchez un meuble pour savoir pourquoi il est là, ou « Modifier » pour le déplacer (sans détection de collision).</p>
 <details><summary>Pourquoi ce placement</summary><ul>
 <li>Pièce 2,45 × 3,46 m, plafond 2,55 m, porte 72 cm, fenêtre 116 cm, placard 128 cm, plinthes 6,5 cm : vos mesures.</li>
@@ -586,7 +586,7 @@ const laptop = group(desk, 0.51, 0.7575, 0.05);
   const slash = new THREE.Shape([[0, 0], [0.05, 0], [0.058, 0.011], [0, 0.011]].map(([x, y]) => new THREE.Vector2(x, y))); // blue accent, flush with the lid's edge
   mesh(new THREE.ShapeGeometry(slash), std('#1f9ad6', { roughness: 0.25, metalness: 0.4 }), 0.00995, 0.118, 0.175, laptop).rotation.y = Math.PI / 2;
 }
-tag(laptop, 'Laptop Gigabyte Aero X16', "Fermé, debout sur un support vertical UGREEN noir : 35,5 × 25,1 × 2 cm, 1,9 kg. Ryzen 9 270, RTX 5060, 16 Go, 1 To. Il se branche à l'écran MSI en HDMI 2.1 et prend 9 cm de large sur le bureau.");
+tag(laptop, 'Laptop Gigabyte Aero X16', "Il est trop bien, et il ne faut pas rater l'offre maintenant : il coûtait 1 800 € jusqu'au 25 novembre. Sur 845 PC vérifiés le 28 décembre, c'est la meilleure à ce prix. Choisi pour tenir jusqu'à la fin de mes études et pour tous mes projets : cours, code, 3D, jeux. RTX 5060, 16 Go, 1 To, 1,9 kg.");
 
 const ps5 = group(desk, 0.34, 0, DD / 2 - 0.18); // bed-side end of the desk, against the wall, clear of the legroom
 { // PS5 Slim Digital, 358 × 216 × 80 mm, on Sony's 19 cm ring: glossy black core between two white shells that open out toward the top
