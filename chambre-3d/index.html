@@ -70,7 +70,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Écran MSI mini-LED 27″ sur son pied, un peu à gauche pour laisser la place au tapis de souris ; PlayStation sous le bureau, clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout au bout du bureau.</li>
 <li>Ton tapis Herat le long de la fenêtre, environ 55 cm sous le lit.</li>
 <li>Murs, sol, placard et porte : ceux de la chambre, rien à acheter. Les meubles sont en noyer et noir, le lit reste gris. Lattes derrière le lit (1,20 m de haut) et derrière le bureau, avec l’étagère noire juste au-dessus. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
-<li>Un rangement au choix entre le lit et le bureau : KALLAX avec 2 tiroirs dans ta liste, 12 autres avec les flèches en bas.</li>
+<li>Un rangement au choix entre le lit et le bureau : KALLAX avec 2 tiroirs dans ta liste, 13 autres avec les flèches en bas.</li>
 </ul></details>
 <small>Touchez un meuble : prix et lien. 1&nbsp;153,32&nbsp;€ en tout, écran et LED compris. Lit, PC, clavier et souris en plus (29 décembre 2026).</small>
 </header>
@@ -247,7 +247,7 @@ const puff = (w, h, d, pinch = 0.07, crease = 0.004) => {
   }
   geo.computeVertexNormals(); return geo;
 };
-const woods = {}, wood = v => woods[v] ??= tex(veneer(v.slice(1), ...{ s: ['45,28,20', 0.6], f: ['45,28,20', 0.35], k: ['0,0,0', 0.4] }[v[0]])); // s: walnut, f: walnut with a finer grain, k: black-stained wood
+const woods = {}, wood = v => woods[v] ??= tex(veneer(v.slice(1), ...{ s: ['45,28,20', 0.6], f: ['45,28,20', 0.35], k: ['0,0,0', 0.12] }[v[0]])); // s: walnut, f: walnut with a finer grain, k: black-brown foil, its grain barely shows
 // black and white mountains and pines in the mist, after the shop's canvas; the soft patches are gradients because canvas filters are missing in Safari
 function artCanvas() {
   const w = 1280, h = 640, c = cv(w, h), g = c.getContext('2d');
@@ -1048,7 +1048,7 @@ const SMALL = [ // [object, key, value at 100 cm]; the value at 120 cm is read f
 ].map(([o, k, v]) => [o, k, o[k], v]);
 const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b : a; $('size').setAttribute('aria-pressed', s); };
 
-// ---------- storage beside the desk: thirteen real products; each is built the first time it is shown ----------
+// ---------- storage beside the desk: fourteen real products; each is built the first time it is shown ----------
 {
   const X = W / 2, wal = std('#ffffff', { map: wood('s#7f6d62'), roughness: 0.55 }), blk = std('#18191b', { roughness: 0.45, metalness: 0.3 }), paper = std('#efe8d8', { roughness: 1 }), can = std('#3a3b3f', { roughness: 0.95 });
   let g, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1111,8 +1111,8 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
         for (let i = 0; i < 3; i++) { const h = 0.2 + rnd() * 0.035, b = B(0.018, h, 0.145 + rnd() * 0.015, std(COL[Math.floor(rnd() * 7)], { roughness: 0.6 }), X - 0.05, y + 0.007 + h / 2, z + (i - 1) * 0.178); b.rotation.z = -0.12; mesh(box(0.001, 0.022, 0.09), paper, -0.0093, h * 0.22, 0, b); }
       }
     },
-    () => { // KALLAX 41.5 × 39 × 146.5, no back: the top and bottom boards run over the sides; one two-drawer insert, 33 cm, steel knobs
-      const m = timber('f#866b5f'), d = 0.39, z0 = Z - 0.415, zc = Z - 0.2075, E = 0.04, p = 0.35; // p: from one cube to the next
+    (tone = 'f#866b5f') => { // KALLAX 41.5 × 39 × 146.5, no back: the top and bottom boards run over the sides; one two-drawer insert, 33 cm, steel knobs
+      const m = timber(tone), d = 0.39, z0 = Z - 0.415, zc = Z - 0.2075, E = 0.04, p = 0.35; // p: from one cube to the next
       const plank = (w, h, q, along, x, y, z) => mesh(grain(box(w, h, q), ['x', 'y', 'z'].filter(a => a !== along), along, 0.5, 2, rnd()), m, x, y, z, g);
       for (const z of [z0 + E / 2, Z - E / 2]) plank(d, 1.385, E, 'y', X - d / 2, 0.7325, z);
       for (const y of [0.02, 1.445]) plank(d, E, 0.415, 'z', X - d / 2, y, zc); for (const i of [1, 2, 3]) plank(d, 0.015, 0.335, 'z', X - d / 2, E + i * p - 0.0075, zc);
@@ -1125,6 +1125,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       const y = E + 3 * p, glass = c => std(c, { transparent: true, opacity: 0.8, roughness: 0.08 }), gold = std('#b08d57', { metalness: 0.85, roughness: 0.25 });
       for (const [dz, dx, w, h, c, cap] of [[-0.11, 0.09, 0.06, 0.085, '#c98a3c', blk], [-0.025, 0.12, 0.05, 0.11, '#23262b', gold], [0.05, 0.08, 0.055, 0.075, '#9fb4bf', blk], [0.12, 0.13, 0.045, 0.1, '#7a4a2a', gold]]) { mesh(rbox(0.032, h, w, 0.005), glass(c), X - d + dx, y + h / 2, zc + dz, g); mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.03, 24), cap, X - d + dx, y + h + 0.015, zc + dz, g); } // perfumes
     },
+    () => V[6]('k#3a3837'), // the same KALLAX in black-brown
     () => { // FJÄLLBO 51 × 36 × 136: black metal, curved corner plates, stained pine top
       const d = 0.36, z0 = Z - 0.51, zc = Z - 0.255, s = new THREE.Shape(); s.lineTo(0.08, 0); s.quadraticCurveTo(0.012, -0.012, 0, -0.08); s.closePath(); const plate = new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: false });
       for (const x of [X - 0.0125, X - d + 0.0125]) for (const z of [z0 + 0.0125, Z - 0.0125]) B(0.025, 1.34, 0.025, blk, x, 0.67, z);
@@ -1170,7 +1171,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       books(q + 0.008, z0 + 0.04, 16, d, 0.23); stack(0.923, z0 + 0.16, d); pot(0.923, Z - 0.14, d); books(1.183, z0 + 0.06, 12, d, 0.22);
     },
   ];
-  const INFO = [ // name, note, product pages (prices and stock seen on 26 to 28 Dec 2026), true when it only fits, or only opens, beside the 100 desk
+  const INFO = [ // name, note, product pages (prices and stock seen on 26 to 29 Dec 2026), true when it only fits, or only opens, beside the 100 desk
     ['String Pocket', 'Vrai placage noyer et acier noir. 60 × 15 cm, 50 cm de haut, 25 kg par planche. Mur à percer.', [['String Pocket noyer / noir', '165,84 €', 'https://www.nordicnest.fr/marques-de-design/string/etagere-string-pocket-noyer-noir/']]],
     ['Colonne EKET', 'Trois cubes de 35 cm au mur, 105 cm de haut : une niche, deux tiroirs, une vitrine. La prise reste accessible. Mur à percer.', [['Cube 2 tiroirs', '55 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-a-2-tiroirs-brun-motif-noyer-s89581175/'], ['Cube ouvert', '29,99 €', 'https://www.ikea.com/fr/fr/p/eket-etagere-murale-brun-motif-noyer-s99490274/'], ['Cube vitré', '44,99 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-porte-vitree-brun-motif-noyer-s79533019/']]],
     ['Vitrine MOSSJÖN', 'Métal anthracite et verre strié, 36 × 18 × 102 cm. Montre un peu, protège de la poussière. Mur à percer.', [['Vitrine murale MOSSJÖN', '79,99 €', 'https://www.ikea.com/fr/fr/p/mossjoen-element-mural-tablettes-pte-vitree-anthracite-60567778/']]],
@@ -1178,6 +1179,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
     ['Panneau SKÅDIS', 'Noir, 56 × 56 cm, vendu avec 3 boîtes et 5 crochets : câbles, stylos, manettes. Mur à percer.', [['Panneau SKÅDIS complet', '24,50 €', 'https://www.ikea.com/fr/fr/p/skadis-panneau-perfore-combinaison-noir-s09546505/']]],
     ['Tablettes MOSSLANDA', 'Noires, 55 × 12 cm : les livres et mangas se voient de face. Mur à percer.', [['Tablette 55 cm (3 en tout)', '5,99 €', 'https://www.ikea.com/fr/fr/p/mosslanda-tablette-pour-photos-noir-20291767/']]],
     ['Colonne KALLAX', 'Seulement avec le bureau de 100. 41,5 × 39 × 146,5 cm, brun motif noyer. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
+    ['KALLAX brun noir', 'La même en plus foncé : même taille, même prix, presque noire comme l’étagère au-dessus du bureau. Seulement avec le bureau de 100. À fixer au mur.', [['Étagère KALLAX brun noir', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-noir-40275846/'], ['Bloc 2 tiroirs brun noir', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-noir-90286649/']], true],
     ['Métal FJÄLLBO', 'Seulement avec le bureau de 100. 51 × 36 × 136 cm, métal noir et dessus en bois. À fixer au mur.', [['Étagère FJÄLLBO', '59,99 €', 'https://www.ikea.com/fr/fr/p/fjaellbo-etagere-noir-70342199/']], true],
     ['Colonne Levanna', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer, 40 × 36 × 160 cm, deux portes, étagères en verre. Vendue pour la salle de bains. À fixer au mur, cache la prise.', [['Colonne GoodHome Levanna', '189 €', 'https://www.castorama.fr/colonne-de-salle-de-bains-effet-noyer-2-portes-l-40-x-h-160-x-p-36-cm-levanna/5059340765433_CAFR.prd']], true],
     ['Vitrine BLÅLIDEN', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Métal noir et verre, 35 × 32 × 151 cm. Protège de la poussière, montre tout. Bloque la prise. À fixer au mur.', [['Vitrine BLÅLIDEN', '99,95 €', 'https://www.ikea.com/fr/fr/p/blaliden-vitrine-noir-00520519/']], true],
