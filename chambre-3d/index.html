@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, an oak-effect standing desk on black legs with keyboard, mouse and mouse pad against the side wall, a black-brown bookcase beside it, light oak slat panels behind the bed and the desk, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in oak wardrobe, with the room's own white walls and honey-coloured strip floor. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, an oak-effect standing desk on black legs with keyboard, mouse and mouse pad against the side wall, a walnut bookcase beside it, light oak slat panels behind the bed and the desk, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in oak wardrobe, with the room's own white walls and honey-coloured strip floor. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout effet chêne et noir contre le mur de droite, bibliothèque brun noir à côté, lattes en bois clair derrière le lit et le bureau, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
+<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout effet chêne et noir contre le mur de droite, bibliothèque noyer à côté, lattes en bois clair derrière le lit et le bureau, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1><!-- the private page shows the owner's first name in this heading and in <title>; this repository is public, so it stays out of here -->
 <p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, « Modifier » pour déplacer les meubles (sans détection de collision).</p>
@@ -69,8 +69,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI mini-LED 27″ sur son pied, un peu à gauche pour laisser la place au tapis de souris ; PlayStation sous le bureau, clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout au bout du bureau.</li>
 <li>Ton tapis Herat le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Murs, sol, placard et porte : ceux de la chambre, rien à acheter. Bureau effet chêne, étagère et chaise noires, le lit reste gris. Lattes claires derrière le lit (1,20 m de haut) et derrière le bureau. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
-<li>Un rangement au choix entre le lit et le bureau : KALLAX brun noir avec 2 tiroirs dans ta liste, 13 autres avec les flèches en bas. Elle rentre avec le bureau de 100, pas avec celui de 120.</li>
+<li>Murs, sol, placard et porte : ceux de la chambre, rien à acheter. Bureau effet chêne, étagère noyer, chaise noire, le lit reste gris. Lattes claires derrière le lit (1,20 m de haut) et derrière le bureau. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
+<li>Un rangement au choix entre le lit et le bureau : KALLAX noyer avec 2 tiroirs dans ta liste, 13 autres avec les flèches en bas. Elle rentre avec le bureau de 100, pas avec celui de 120.</li>
 </ul></details>
 <small>Touchez un meuble : prix et lien. 550,74&nbsp;€ : bureau, chaise, KALLAX, 3 panneaux de lattes et colle. Écran, LED, lit, PC, clavier et souris en plus (30 décembre 2026).</small>
 </header>
@@ -163,21 +163,29 @@ const slab = (shape, h, b = 0) => new THREE.ExtrudeGeometry(shape, { depth: h - 
 const leaf = (g, len, wid) => { g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(wid, -len / 2, 0, -len); g.quadraticCurveTo(-wid, -len / 2, 0, 0); g.fill(); };
 
 // ---------- procedural textures ----------
-// wood glued up from strips: `cols` side by side, each cut in `pieces` along v with its own tone and grain; every `board` strips, a dark joint. The last piece of a strip carries on at the other end, so it tiles
-function strips(cols, pieces, [hue, sat, lig], spread, board) {
-  const w = 1024, h = 2048, pw = w / cols, c = cv(w, h), g = c.getContext('2d');
-  for (let r = 0; r < cols; r++) {
-    const y0 = rand() * h, cuts = Array.from({ length: pieces }, (_, k) => (k + rand() * 0.6) / pieces * h);
-    cuts.forEach((a, k) => {
-      const len = Math.ceil((cuts[k + 1] ?? cuts[0] + h) - a) + 1, p = cv(Math.ceil(pw) + 1, len), q = p.getContext('2d'), tone = lig + (rand() - 0.5) * spread, f = rand() * TAU, bow = (rand() - 0.5) * pw * 0.5;
-      const ink = (alpha, wide) => { q.strokeStyle = `hsl(${hue - 5} ${sat + 8}% ${tone * 0.5}% / ${alpha})`; q.lineWidth = wide; q.beginPath(); };
-      q.fillStyle = `hsl(${hue + (rand() - 0.5) * 4} ${sat}% ${tone}%)`; q.fillRect(0, 0, pw + 2, len);
-      for (let i = 0; i < 44; i++) { const x = rand() * (pw + 20) - 10; ink(0.05 + rand() * 0.2, 0.6 + rand() * 2.2); for (let y = 0; y <= len + 24; y += 24) q.lineTo(x + Math.sin(y / h * 7 + f) * bow, y); q.stroke(); }
-      if (rand() < 0.45) for (let y = rand() * 60, x = pw * (0.3 + rand() * 0.4); y < len; y += 40 + rand() * 60) { const e = pw * (0.18 + rand() * 0.2); ink(0.16 + rand() * 0.16, 1.2 + rand() * 1.4); q.moveTo(x - e, y + 130); q.quadraticCurveTo(x, y - 110, x + e, y + 130); q.stroke(); } // flames
-      for (const y of [(y0 + a) % h, (y0 + a) % h - h]) g.drawImage(p, r * pw, y);
-    });
+// the room's own floor, after the user's video: beech-effect boards 20 cm wide and 1.2 m long, three rows of strips on each, honey to orange, broad soft flames, short flecks; one tile is 1.2 x 2.4 m
+function beech() {
+  const w = 1024, h = 2048, pw = w / 18, c = cv(w, h), g = c.getContext('2d');
+  for (let r = 0, end; r < 18; r++) {
+    if (r % 3 === 0) end = rand() * h;
+    for (let k = 0, y = end; k < 8; k++) { // four strips to a board, two boards to a row
+      const to = end + (k + 1 + (k % 4 === 3 ? 0 : (rand() - 0.5) * 0.7)) * h / 8, len = to - y, p = cv(Math.ceil(pw) + 1, Math.ceil(len) + 1), q = p.getContext('2d'), kind = rand();
+      const [hue, sat, lig] = kind < 0.4 ? [36, 47, 60] : kind < 0.72 ? [33, 44, 57] : [32, 42, 53];
+      const ink = (a, wide, l = 36) => { q.strokeStyle = `hsl(${hue - 6} 52% ${l}% / ${a})`; q.lineWidth = wide; q.beginPath(); };
+      q.fillStyle = `hsl(${hue} ${sat}% ${lig + (rand() - 0.5) * 3}%)`; q.fillRect(0, 0, pw + 2, len + 2);
+      for (let i = 0; i < 26; i++) { const x = rand() * pw, a = (rand() - 0.5) * 9, b = (rand() - 0.5) * 9; ink(0.03 + rand() * 0.07, 0.8 + rand() * 4, i % 3 ? 36 : 84); q.moveTo(x, -4); q.bezierCurveTo(x + a, len / 3, x + b, len / 1.5, x + a, len + 4); q.stroke(); }
+      if (kind < 0.86 && rand() < 0.7) { // nested flames: wide faint passes with a thin line on the edge
+        const x = pw * (0.1 + rand() * 0.8), e = pw * 1.3, up = rand() < 0.5 ? 1 : -1, long = 380 + rand() * 420;
+        for (let a = -long + rand() * 90; a < len + long; a += 24 + rand() * 90) { const s = 0.5 + rand() * 0.9; for (const [f, wide, off] of [[0.07, 16, 7], [0.08, 9, 4], [0.13, 2, 0]]) { ink(f * s, wide * (0.6 + s * 0.4)); q.moveTo(x - e, a + up * (long + off)); q.quadraticCurveTo(x, a - up * (long - off), x + e, a + up * (long + off)); q.stroke(); } }
+      }
+      if (kind >= 0.86) for (let i = 60; i--;) { const x = rand() * pw, a = rand() * len; ink(0.08 + rand() * 0.18, 0.9 + rand() * 0.8, 26); q.moveTo(x, a); q.lineTo(x + 3 + rand() * 6, a + rand() * 2 - 1); q.stroke(); } // rays, across the strip
+      for (let i = 18; i--;) { const x = rand() * pw, a = rand() * len; ink(0.1 + rand() * 0.2, 0.9 + rand() * 0.6, 26); q.moveTo(x, a); q.lineTo(x, a + 3 + rand() * 5); q.stroke(); }
+      for (const d of [0, h, 2 * h]) g.drawImage(p, r * pw, y - d);
+      y = to;
+    }
+    if (r % 3 === 2) { g.fillStyle = 'rgba(66,40,18,.45)'; g.fillRect((r - 2) * pw, 0, 1.4, h); for (const d of [-h, -h / 2, 0, h / 2]) g.fillRect((r - 2) * pw, end + d, 3 * pw, 1.4); }
   }
-  for (let r = 0; r < cols; r += board) { g.fillStyle = 'rgba(48,30,14,.6)'; g.fillRect(r * pw, 0, 2, h); for (const k of [0, 0.5]) g.fillRect(r * pw, (k + rand() * 0.4) * h, board * pw, 1.6); }
+  seed = 1151483928; // the other woods keep the grain they had
   return c;
 }
 function sheet(title) {
@@ -290,7 +298,8 @@ const M = {
   wall: std('#f6f5f2', { roughness: 0.95 }),
   ceil: std('#f8f5ef', { roughness: 0.95 }),
   slab: std('#cdc7bb'),
-  floor: std('#ffffff', { map: tex(strips(18, 6, [33, 34, 37], 8, 3)), roughness: 0.6 }), // the room's own floor, read off the user's photos: 20 cm boards of three strips; one tile is 1.2 x 2.4 m
+  floor: std('#cfc2b2', { map: tex(beech()), roughness: 0.55 }), // tinted so that in this light it stands to the rug as it does in the video
+  skirt: std('#a79175', { roughness: 0.4 }), // the room's own skirting: plain beige, a little shiny
   velvet: new THREE.MeshPhysicalMaterial({ color: '#151f48', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#5068b8') }),
   bedVelvet: new THREE.MeshPhysicalMaterial({ color: '#7f7d7a', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#c4c2be') }),
   plaid: new THREE.MeshPhysicalMaterial({ color: '#72706d', roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color('#8c8a86') }), // bed throw: grey, same family as the bed
@@ -323,11 +332,11 @@ wall(G.near, W + 0.2, H, 0.1, 0, H / 2, L / 2 + 0.05);
 wall(G.left, 0.1, H, L, -W / 2 - 0.05, H / 2, 0);
 wall(G.right, 0.1, H, L, W / 2 + 0.05, H / 2, 0);
 wall(G.ceil, W, 0.06, L, 0, H + 0.03, 0, M.ceil);
-// the room's own skirting, same wood as the floor, 6.5 cm high (measured), 1 cm thick: everywhere except across the window, the wardrobe and the door
-for (const [g, w, d, x, z] of [[G.far, W, 0.01, 0, -L / 2 + 0.005], [G.right, 0.01, L, W / 2 - 0.005, 0], [G.left, 0.01, 1.51, -W / 2 + 0.005, -0.975], [G.left, 0.01, 0.79, -W / 2 + 0.005, 1.335], [G.near, 0.45, 0.01, 0.28, L / 2 - 0.005]]) mesh(grain(box(w, 0.065, d), ['y'], w > d ? 'x' : 'z', 1.2, 2.4), M.floor, x, 0.0325, z, g).userData.label = { name: "Plinthe d'origine", note: '6,5 cm de haut, mesurée sur place.' };
+// the room's own skirting, 6.5 cm high (measured), 1 cm thick: everywhere except across the window, the wardrobe and the door
+for (const [g, w, d, x, z] of [[G.far, W, 0.01, 0, -L / 2 + 0.005], [G.right, 0.01, L, W / 2 - 0.005, 0], [G.left, 0.01, 1.51, -W / 2 + 0.005, -0.975], [G.left, 0.01, 0.79, -W / 2 + 0.005, 1.335], [G.near, 0.45, 0.01, 0.28, L / 2 - 0.005]]) mesh(box(w, 0.065, d), M.skirt, x, 0.0325, z, g).userData.label = { name: "Plinthe d'origine", note: '6,5 cm de haut, mesurée sur place.' };
 mesh(box(W + 0.2, 0.1, L + 0.2), M.slab, 0, -0.07, 0, scene);
 const ground = mesh(grain(box(W, 0.02, L), ['z'], 'x', 1.2, 2.4), M.floor, 0, -0.01, 0, scene); ground.castShadow = false;
-ground.userData.label = { name: "Sol d'origine", note: "On garde le sol de la chambre : rien à acheter. Dessiné d'après tes photos." };
+ground.userData.label = { name: "Sol d'origine", note: "On garde le sol de la chambre : rien à acheter. Effet hêtre, dessiné d'après ta vidéo." };
 
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight('#ffffff', '#a39b8f', 0.75);
@@ -1111,7 +1120,7 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
     ['Panneau SKÅDIS', 'Noir, 56 × 56 cm, vendu avec 3 boîtes et 5 crochets : câbles, stylos, manettes. Mur à percer.', [['Panneau SKÅDIS complet', '24,50 €', 'https://www.ikea.com/fr/fr/p/skadis-panneau-perfore-combinaison-noir-s09546505/']]],
     ['Tablettes MOSSLANDA', 'Noires, 55 × 12 cm : les livres et mangas se voient de face. Mur à percer.', [['Tablette 55 cm (3 en tout)', '5,99 €', 'https://www.ikea.com/fr/fr/p/mosslanda-tablette-pour-photos-noir-20291767/']]],
     ['Colonne KALLAX', 'Seulement avec le bureau de 100. 41,5 × 39 × 146,5 cm, brun motif noyer. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
-    ['KALLAX brun noir', 'Seulement avec le bureau de 100. 41,5 × 39 × 146,5 cm, presque noire. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX brun noir', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-noir-40275846/'], ['Bloc 2 tiroirs brun noir', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-noir-90286649/']], true],
+    ['KALLAX brun noir', 'La même en plus foncé : même taille, même prix, presque noire. Seulement avec le bureau de 100. À fixer au mur.', [['Étagère KALLAX brun noir', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-noir-40275846/'], ['Bloc 2 tiroirs brun noir', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-noir-90286649/']], true],
     ['Métal FJÄLLBO', 'Seulement avec le bureau de 100. 51 × 36 × 136 cm, métal noir et dessus en bois. À fixer au mur.', [['Étagère FJÄLLBO', '59,99 €', 'https://www.ikea.com/fr/fr/p/fjaellbo-etagere-noir-70342199/']], true],
     ['Colonne Levanna', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Effet noyer, 40 × 36 × 160 cm, deux portes, étagères en verre. Vendue pour la salle de bains. À fixer au mur, cache la prise.', [['Colonne GoodHome Levanna', '189 €', 'https://www.castorama.fr/colonne-de-salle-de-bains-effet-noyer-2-portes-l-40-x-h-160-x-p-36-cm-levanna/5059340765433_CAFR.prd']], true],
     ['Vitrine BLÅLIDEN', 'Seulement avec le bureau de 100, sinon le lit bloque la porte. Métal noir et verre, 35 × 32 × 151 cm. Protège de la poussière, montre tout. Bloque la prise. À fixer au mur.', [['Vitrine BLÅLIDEN', '99,95 €', 'https://www.ikea.com/fr/fr/p/blaliden-vitrine-noir-00520519/']], true],
@@ -1133,8 +1142,8 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
   $('prev').addEventListener('click', () => { show(cur - 1); look(); });
   $('next').addEventListener('click', () => { show(cur + 1); look(); });
   $('sname').addEventListener('click', look);
-  $('size').addEventListener('click', () => { select(null); setDesk(!small); show(small ? 7 : INFO[cur][3] ? 0 : cur); }); // back to 100: back to the listed KALLAX
-  show(7); // the user's pick: black-brown KALLAX, with the 100 desk
+  $('size').addEventListener('click', () => { select(null); setDesk(!small); show(small ? 6 : INFO[cur][3] ? 0 : cur); }); // back to 100: back to the listed KALLAX
+  show(6); // the user's pick: KALLAX, with the 100 desk
 }
 
 const [p0, t0] = view('ensemble');
