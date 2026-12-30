@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, an oak-effect standing desk on black legs with keyboard, mouse and mouse pad against the side wall, a black-brown bookcase beside it, dark slat panels behind the bed and the desk, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in oak wardrobe, with the room's own white walls and honey-coloured strip floor. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, an oak-effect standing desk on black legs with keyboard, mouse and mouse pad against the side wall, a black-brown bookcase beside it, light oak slat panels behind the bed and the desk, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in oak wardrobe, with the room's own white walls and honey-coloured strip floor. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout effet chêne et noir contre le mur de droite, bibliothèque brun noir à côté, lattes en bois foncé derrière le lit et le bureau, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
+<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout effet chêne et noir contre le mur de droite, bibliothèque brun noir à côté, lattes en bois clair derrière le lit et le bureau, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1><!-- the private page shows the owner's first name in this heading and in <title>; this repository is public, so it stays out of here -->
 <p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, « Modifier » pour déplacer les meubles (sans détection de collision).</p>
@@ -69,7 +69,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI mini-LED 27″ sur son pied, un peu à gauche pour laisser la place au tapis de souris ; PlayStation sous le bureau, clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout au bout du bureau.</li>
 <li>Ton tapis Herat le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Murs, sol, placard et porte : ceux de la chambre, rien à acheter. Bureau effet chêne, étagère et chaise noires, le lit reste gris. Lattes foncées derrière le lit (1,20 m de haut) et derrière le bureau. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
+<li>Murs, sol, placard et porte : ceux de la chambre, rien à acheter. Bureau effet chêne, étagère et chaise noires, le lit reste gris. Lattes claires derrière le lit (1,20 m de haut) et derrière le bureau. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
 <li>Un rangement au choix entre le lit et le bureau : KALLAX brun noir avec 2 tiroirs dans ta liste, 13 autres avec les flèches en bas. Elle rentre avec le bureau de 100, pas avec celui de 120.</li>
 </ul></details>
 <small>Touchez un meuble : prix et lien. 550,74&nbsp;€ : bureau, chaise, KALLAX, 3 panneaux de lattes et colle. Écran, LED, lit, PC, clavier et souris en plus (30 décembre 2026).</small>
@@ -378,16 +378,16 @@ profile([[-0.26, 0.7355], [-0.318, 0.7355], [-0.338, 0.712], [-0.33, 0.7], [-0.2
 }
 tag(desk, 'Bureau BUT LOUIS 120 × 60, effet chêne / noir', "Celui de ta photo. Électrique, de 74 à 114,5 cm, 3 hauteurs en mémoire, 50 kg maximum. Trop long pour la KALLAX : il manque environ 10 cm. Le 100 × 50 rentre.");
 
-// Atmosphera Colva panels, dark wood, 3 of 240 × 60 cm: 15 slats 27 mm wide and 12 mm thick, 13 mm apart, on 9 mm of black felt
-const slatMat = std('#ffffff', { map: wood('f#856a58'), roughness: 0.85 }), felt = std('#1f2022', { roughness: 1 }), SP = 0.04, SH = 0.8, SY = 0.72 + SH / 2;
+// Colva panels, light oak, 3 of 240 × 60 cm: 15 slats 27 mm wide and 12 mm thick, 13 mm apart, on 9 mm of black felt
+const slatMat = std('#ffffff', { map: wood('f#a29079'), roughness: 0.85 }), felt = std('#1f2022', { roughness: 1 }), SP = 0.04, SH = 0.8, SY = 0.72 + SH / 2;
 const slats = group(G.right); // behind the desk, 72 to 152 cm high
 const backing = mesh(box(0.009, SH, TW), felt, W / 2 - 0.0045, SY, DZ, slats); backing.castShadow = false;
 for (let k = 0; k < 30; k++) mesh(grain(box(0.012, SH, 0.027), ['x', 'z'], 'y', 0.16, 1.2, k * 0.137), slatMat, W / 2 - 0.015, SY, DZ + TW / 2 - 0.0135 - k * SP, slats); // from the door-side end
-tag(slats, 'Lattes Colva foncé, derrière le bureau', "Le troisième panneau de 240 × 60 cm, coupé en morceaux de 80 cm : ils se posent côte à côte, sans raccord en hauteur. Effet bois foncé sur MDF, 21 mm d'épaisseur.");
+tag(slats, 'Lattes Colva claires, derrière le bureau', "Le troisième panneau de 240 × 60 cm, coupé en morceaux de 80 cm : ils se posent côte à côte, sans raccord en hauteur. 39,99 € avec la carte Confo+ jusqu'au 5 janvier, sinon 49,99 €.");
 const bedSlats = group(G.far); // behind the bed, floor to 1.20 m: panels cut in half, so no seam
 mesh(box(W, 1.2, 0.009), felt, 0, 0.6, -L / 2 + 0.0045, bedSlats).castShadow = false;
 for (let k = 0; k < 61; k++) mesh(grain(box(0.027, 1.2, 0.012), ['x', 'z'], 'y', 0.16, 1.2, k * 0.173), slatMat, W / 2 - 0.0135 - k * SP, 0.6, -L / 2 + 0.015, bedSlats); // from the right-hand corner; the filler strip ends up by the window
-tag(bedSlats, 'Lattes Colva foncé, derrière le lit', 'Deux des trois panneaux, coupés en deux : quatre morceaux de 60 × 120 cm, sans raccord. Il reste quelques centimètres côté fenêtre, à combler avec les chutes. Retirer la plinthe derrière avant de coller.');
+tag(bedSlats, 'Lattes Colva claires, derrière le lit', 'Deux des trois panneaux, coupés en deux : quatre morceaux de 60 × 120 cm, sans raccord. Il reste quelques centimètres côté fenêtre, à combler avec les chutes. Retirer la plinthe derrière avant de coller.');
 
 // MSI MAG 274QPF X30MV on its own stand, at its lowest: 613.1 × 424 × 228.2 mm, the back of the foot 5 mm inside the desk's edge. mon cancels the desk's rotation, so its axes are the world's (x toward the room is negative)
 const mon = group(desk, 0.08, 0, DD / 2 - 0.045, -Math.PI / 2), FX = -0.1626, SC = 1.0006, BF = FX - 0.0256; // FX: front of the chin; SC: middle of the frame; BF: front of the foot
@@ -822,7 +822,7 @@ function glow(o) {
   }
 }
 // ---------- product pages: [text, price seen on 30 Dec 2026, address] ----------
-const PANELS = [['Lattes Colva foncé (3 panneaux)', '39,99 € / panneau', 'https://www.but.fr/produits/3560233589132/Panneau-mural-deco-240x60-cm-COLVA-Marron-Noir.html'], ['Colle Pattex (2 tubes)', '7,90 € / tube', 'https://www.bricodepot.fr/p/3178046662470/colle-extra-forte-rapide-ni-clou-ni-vis-blanche-cartouche-380-g']];
+const PANELS = [['Lattes Colva claires (3 panneaux)', '39,99 € / panneau', 'https://www.conforama.fr/decoration-textile/decoration-murale/toile-et-image-encadree/240-cm-sound-240-nat-beige/p/123699'], ['Colle Pattex (2 tubes)', '7,90 € / tube', 'https://www.bricodepot.fr/p/3178046662470/colle-extra-forte-rapide-ni-clou-ni-vis-blanche-cartouche-380-g']];
 const LOUIS = [['Bureau LOUIS 120 × 60', '149,99 €', 'https://www.but.fr/produits/4894223248419/Bureau-assis-debout-LOUIS-Imitation-chene-et-noir.html']];
 const LINKS = new Map([
   [bed, [['LED 5 m, port compris', '35,98 €', 'https://www.castorama.fr/mkp/ruban-led-cct-5-m-set-complet-connecteur-m-le-230-v-dimmable-et-t-l-commande/4064161258850_CAFR.prd']]],
