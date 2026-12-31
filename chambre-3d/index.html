@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projet de chambre en 3D</title>
-<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, an oak-effect standing desk on black legs with keyboard, mouse and mouse pad against the side wall, a walnut bookcase beside it, light oak slat panels behind the bed and the desk, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in oak wardrobe, with the room's own white walls and honey-coloured strip floor. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
+<meta name="claude:search" content="An interactive 3D bedroom layout at the real size of a small room (2.45 × 3.46 m): a 120 × 200 bed along the far wall, an oak-effect standing desk on black legs with keyboard, mouse and mouse pad against the side wall, a light-wood bookcase beside it, light oak slat panels behind the bed and the desk, a 27-inch monitor on its stand and a PlayStation under it, a 230 × 160 rug along the French window and a built-in oak wardrobe, with the room's own white walls and honey-coloured strip floor. Orbit, switch viewpoints including a top-down plan, drag furniture around and tap an object to read about it and open its product page. Also called a room planner or bedroom layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout effet chêne et noir contre le mur de droite, bibliothèque noyer à côté, lattes en bois clair derrière le lit et le bureau, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
+<div id="scene" role="img" aria-label="Maquette 3D de la chambre à la taille de votre plan (2,45 × 3,46 m) : lit gris 120 × 200, dossier contre le mur de la fenêtre, bureau assis-debout effet chêne et noir contre le mur de droite, étagère en bois clair à côté, lattes en bois clair derrière le lit et le bureau, chaise ergonomique, écran 27″ sur son pied et PlayStation sous le bureau, tapis 230 × 160 le long de la porte-fenêtre et placard près de la porte"><div id="load">Chargement du modèle 3D…</div></div>
 <header>
 <h1>La chambre idéale</h1><!-- the private page shows the owner's first name in this heading and in <title>; this repository is public, so it stays out of here -->
 <p>Votre pièce, à la taille de votre plan. Glissez pour tourner, pincez pour zoomer, « Modifier » pour déplacer les meubles (sans détection de collision).</p>
@@ -69,10 +69,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <li>Bureau contre le mur de droite, juste après le débattement de la porte ; libre pour les devoirs.</li>
 <li>Écran MSI mini-LED 27″ sur son pied, un peu à gauche pour laisser la place au tapis de souris ; PlayStation sous le bureau, clavier et souris noirs sur le plateau, laptop Gigabyte Aero X16 fermé, debout au bout du bureau.</li>
 <li>Ton tapis Herat le long de la fenêtre, environ 55 cm sous le lit.</li>
-<li>Murs, sol, placard et porte : ceux de la chambre, rien à acheter. Bureau effet chêne, étagère noyer, chaise noire, le lit reste gris. Lattes claires derrière le lit (1,20 m de haut) et derrière le bureau. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
-<li>Un rangement au choix entre le lit et le bureau : KALLAX noyer avec 2 tiroirs dans ta liste, 13 autres avec les flèches en bas. Elle rentre avec le bureau de 100, pas avec celui de 120.</li>
+<li>Murs, sol, placard et porte : ceux de la chambre, rien à acheter. Bureau effet chêne, étagère bois clair, chaise noire, le lit reste gris. Lattes claires derrière le lit (1,20 m de haut) et derrière le bureau. Le bouton « Soir » allume la LED 2700 K collée sous le lit, côté pièce et au pied.</li>
+<li>Un rangement au choix entre le lit et le bureau : ELIO de BUT dans ta liste, 14 autres avec les flèches en bas. Elle rentre avec le bureau de 100, pas avec celui de 120.</li>
 </ul></details>
-<small>Touchez un meuble : prix et lien. 550,74&nbsp;€ : bureau, chaise, KALLAX, 3 panneaux de lattes et colle. Écran, LED, lit, PC, clavier et souris en plus (30 décembre 2026).</small>
+<small>Touchez un meuble : prix et lien. 595,74&nbsp;€ : bureau, chaise, étagère, 3 panneaux de lattes et colle. Écran, LED, lit, PC, clavier et souris en plus (31 décembre 2026).</small>
 </header>
 <div class="dock">
 <div id="card" hidden aria-live="polite"><b id="cname"></b><p id="cnote"></p><div id="buy"></div><button id="cx" aria-label="Fermer">×</button></div>
@@ -275,12 +275,12 @@ function lines(w, h, draw) {
 const knitRibs = lines(64, 64, (g, w, h) => { g.lineWidth = 12; for (const x of [8, 24, 40, 56]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } });
 const backChannel = lines(128, 256, (g, w, h) => { g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke(); });
 
-// BUT LOUIS oak-effect board, after the user's shop photo: close brushed pores along the length, turning round dark cracked knots
-function louis() {
-  const w = 1024, h = 2048, c = cv(w, h), g = c.getContext('2d'), knots = Array.from({ length: 11 }, (_, i) => [w * (0.06 + rand() * 0.88), h * (i + 0.15 + rand() * 0.7) / 11, i % 3 ? 4 + rand() * 3 : 9 + rand() * 5]);
+// BUT LOUIS oak-effect board, after the user's shop photo: close brushed pores along the length, turning round dark cracked knots; ELIO's is the same without knots, paler
+function louis(base = '#bd9552', knotty = 11, force = 1) {
+  const w = 1024, h = 2048, c = cv(w, h), g = c.getContext('2d'), knots = Array.from({ length: knotty }, (_, i) => [w * (0.06 + rand() * 0.88), h * (i + 0.15 + rand() * 0.7) / 11, i % 3 ? 4 + rand() * 3 : 9 + rand() * 5]);
   const line = (x, y) => knots.reduce((n, [a, b, r]) => n + Math.sign(x - a) * r * 3 * Math.exp(-(((y - b) / (r * 9)) ** 2) - Math.abs(x - a) / (r * 6)), x + 12 * Math.sin(y * 0.003 + x * 0.006) + 3 * Math.sin(y * 0.013 + x * 0.02));
   const fibre = (x, y0, len, wide, ink) => { g.strokeStyle = `rgba(${ink})`; g.lineWidth = wide; g.beginPath(); for (let y = y0; y <= y0 + len; y += 14) g.lineTo(line(x, y), y); g.stroke(); };
-  g.fillStyle = '#bd9552'; g.fillRect(0, 0, w, h);
+  g.fillStyle = base; g.fillRect(0, 0, w, h); g.globalAlpha = force;
   for (let i = 0; i < 90; i++) fibre(rand() * w, -20, h + 40, 5 + rand() * 40, (i % 2 ? '104,72,30,' : '255,232,176,') + (0.05 + rand() * 0.11)); // broad tones
   for (let x = 0; x < w; x += 3.5 + rand() * 4) for (let y = -rand() * 300, l; y < h; y += l * (0.75 + rand() * 0.5)) fibre(x, y, l = 50 + rand() * 260, 0.9 + rand() * 1.7, rand() < 0.72 ? '92,62,26,' + (0.2 + rand() * 0.42) : '255,236,184,' + (0.15 + rand() * 0.3)); // pores
   for (const [x, y, r] of knots) {
@@ -385,7 +385,7 @@ profile([[-0.26, 0.7355], [-0.318, 0.7355], [-0.338, 0.712], [-0.33, 0.7], [-0.2
   ['∧', '∨', '1', '2', '3', 'S'].forEach((t, i) => { const x = 215 + i * 122; g.fillStyle = '#26282b'; g.beginPath(); g.roundRect(x - 50, 42, 100, 118, 8); g.fill(); g.fillStyle = '#eef1f4'; g.fillText(t, x, 104); });
   mesh(new THREE.PlaneGeometry(0.146, 0.03), std('#ffffff', { map: tex(c), roughness: 0.4 }), 0, 0.72415, -0.3285, keypad).rotation.set(0.705, Math.PI, 0);
 }
-tag(desk, 'Bureau BUT LOUIS 120 × 60, effet chêne / noir', "Celui de ta photo. Électrique, de 74 à 114,5 cm, 3 hauteurs en mémoire, 50 kg maximum. Trop long pour la KALLAX : il manque environ 10 cm. Le 100 × 50 rentre.");
+tag(desk, 'Bureau BUT LOUIS 120 × 60, effet chêne / noir', "Celui de ta photo. Électrique, de 74 à 114,5 cm, 3 hauteurs en mémoire, 50 kg maximum. Trop long avec l'étagère ELIO : il manque environ 12 cm. Le 100 × 50 rentre.");
 
 // Colva panels, light oak, 3 of 240 × 60 cm: 15 slats 27 mm wide and 12 mm thick, 13 mm apart, on 9 mm of black felt
 const slatMat = std('#ffffff', { map: wood('f#a29079'), roughness: 0.85 }), felt = std('#1f2022', { roughness: 1 }), SP = 0.04, SH = 0.8, SY = 0.72 + SH / 2;
@@ -985,11 +985,11 @@ const SMALL = [ // [object, key, value at 100 × 50]; the value at 120 × 60 is 
   [kb.position, 'x', 0.18], [kb.position, 'z', -0.135], [ninja.position, 'x', -0.2545], [ninja.position, 'z', -0.035], [mouse.position, 'x', -0.24], [mouse.position, 'z', -0.08], [ps5.position, 'x', 0.23], [ps5.position, 'z', 0.07],
   [backing.position, 'z', 0.5], [backing.scale, 'z', 1 / 1.2], ...slats.children.slice(26).map(o => [o, 'visible', false]),
   [LOUIS, 0, ['Bureau LOUIS 100 × 50', '139,99 €', 'https://www.but.fr/produits/4894223256155/Bureau-assis-debout-L-100-cm-LOUIS-chene-et-noir.html']],
-  [desk.userData.label, 'name', 'Bureau BUT LOUIS 100 × 50, effet chêne / noir'], [desk.userData.label, 'note', "Le même que sur ta photo, en 100 cm : avec la KALLAX, le 120 est trop long d'environ 10 cm. Électrique, de 74 à 114,5 cm. Profondeur 50 cm : l'écran sera assez près des yeux."],
+  [desk.userData.label, 'name', 'Bureau BUT LOUIS 100 × 50, effet chêne / noir'], [desk.userData.label, 'note', "Le même que sur ta photo, en 100 cm : avec l'étagère ELIO, le 120 est trop long d'environ 12 cm. Électrique, de 74 à 114,5 cm. Profondeur 50 cm : l'écran sera assez près des yeux."],
 ].map(([o, k, v]) => [o, k, o[k], v]);
 const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b : a; $('size').setAttribute('aria-pressed', s); };
 
-// ---------- storage beside the desk: fourteen real products; each is built the first time it is shown ----------
+// ---------- storage beside the desk: fifteen real products; each is built the first time it is shown ----------
 {
   const X = W / 2, wal = std('#ffffff', { map: wood('s#7f6d62'), roughness: 0.55 }), blk = std('#18191b', { roughness: 0.45, metalness: 0.3 }), paper = std('#efe8d8', { roughness: 1 }), can = std('#3a3b3f', { roughness: 0.95 });
   let g, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1008,6 +1008,16 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
   const reeded = (w, h, x, y, z) => { // fluted glass
     const c = cv(256, 4), k = c.getContext('2d'); for (let i = 0; i < 256; i++) { k.fillStyle = `rgba(205,214,217,${0.26 + 0.3 * Math.abs(Math.sin(i * Math.PI / 8))})`; k.fillRect(i, 0, 1, 4); }
     const p = mesh(new THREE.PlaneGeometry(w, h), std('#ffffff', { map: tex(c), transparent: true, roughness: 0.2 }), x, y, z, g); p.rotation.y = -Math.PI / 2; p.castShadow = false;
+  };
+  const plank = (m, w, h, q, along, x, y, z, su = 0.5, sv = 2, off = rnd()) => mesh(grain(box(w, h, q), ['x', 'y', 'z'].filter(a => a !== along), along, su, sv, off), m, x, y, z, g);
+  const fill = (z0, zc, d, y1, y2, y3) => { // z0: inside of the left-hand side; one height per shelf
+    ['#1d1e20', '#8a5a3c', '#1d1e20', '#d9d4c8'].forEach((c, i) => { // four 8 cm binders, spine label and finger ring
+      const z = z0 + 0.045 + i * 0.081, x = X - d + 0.02; B(0.285, 0.318, 0.077, std(c, { roughness: 0.7 }), x + 0.1425, y1 + 0.159, z); B(0.002, 0.12, 0.05, paper, x - 0.0005, y1 + 0.215, z);
+      mesh(new THREE.TorusGeometry(0.011, 0.002, 10, 28), std('#b9bcc0', { metalness: 0.9, roughness: 0.25 }), x - 0.0005, y1 + 0.06, z, g).rotation.y = Math.PI / 2;
+    });
+    for (let i = 0, z = z0 + 0.008; i < 16; i++) { const t = 0.009 + rnd() * 0.005, big = i % 3 === 0, w = big ? 0.24 : 0.21, h = big ? 0.32 : 0.297; B(w, h, t, std(COL[i % 7], { roughness: 0.75 }), X - d + 0.025 + w / 2, y2 + h / 2, z + t / 2); z += t + 0.0015; } // notebooks, 24 × 32 and A4
+    const glass = c => std(c, { transparent: true, opacity: 0.8, roughness: 0.08 }), gold = std('#b08d57', { metalness: 0.85, roughness: 0.25 });
+    for (const [dz, dx, w, h, c, cap] of [[-0.11, 0.09, 0.06, 0.085, '#c98a3c', blk], [-0.025, 0.12, 0.05, 0.11, '#23262b', gold], [0.05, 0.08, 0.055, 0.075, '#9fb4bf', blk], [0.12, 0.13, 0.045, 0.1, '#7a4a2a', gold]]) { mesh(rbox(0.032, h, w, 0.005), glass(c), X - d + dx, y3 + h / 2, zc + dz, g); mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.03, 24), cap, X - d + dx, y3 + h + 0.015, zc + dz, g); } // perfumes
   };
   const V = [ // same order as INFO
     () => { // String Pocket: wire ladders 50 cm high, three boards 60 × 15
@@ -1052,21 +1062,24 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
         for (let i = 0; i < 3; i++) { const h = 0.2 + rnd() * 0.035, b = B(0.018, h, 0.145 + rnd() * 0.015, std(COL[Math.floor(rnd() * 7)], { roughness: 0.6 }), X - 0.05, y + 0.007 + h / 2, z + (i - 1) * 0.178); b.rotation.z = -0.12; mesh(box(0.001, 0.022, 0.09), paper, -0.0093, h * 0.22, 0, b); }
       }
     },
+    () => { // BUT ELIO half bookcase 44 × 36 × 109, after the user's shop photo: 35 mm frame, its top and bottom boards run over the sides; two 22 mm shelves at 44.9 and 80.4 cm, set back 2.8 cm; white back
+      const m = std('#ffffff', { map: tex(louis('#a38c6e', 0, 0.5)), roughness: 0.6 }), d = 0.36, z0 = Z - 0.44, zc = Z - 0.22, E = 0.035, s = d - 0.028;
+      const P = (w, h, q, along, x, y, z, off) => plank(m, w, h, q, along, x, y, z, 0.6, 1.2, off); // off: each board takes its own stretch of the print, clear of the print's edges
+      P(d, E, 0.44, 'z', X - d / 2, E / 2, zc, 0.4); P(d, E, 0.44, 'z', X - d / 2, 1.09 - E / 2, zc, 0.53);
+      for (const y of [E / 2, 1.09 - E / 2]) for (const z of [z0, Z]) P(d, E, 0.0006, 'x', X - d / 2, y, z, 0.5); // edging on their ends, grain along the depth
+      P(d, 1.02, E, 'y', X - d / 2, 0.545, z0 + E / 2, 0.48); P(d, 1.02, E, 'y', X - d / 2, 0.545, Z - E / 2, 0.52);
+      P(s, 0.022, 0.37, 'z', X - s / 2, 0.438, zc, 0.47); P(s, 0.022, 0.37, 'z', X - s / 2, 0.793, zc, 0.6);
+      B(0.004, 1.02, 0.37, std('#f1efeb', { roughness: 0.6 }), X - 0.006, 0.545, zc);
+      fill(z0 + E, zc, d - 0.02, E, 0.449, 0.804);
+    },
     (tone = 'f#866b5f') => { // KALLAX 41.5 × 39 × 146.5, no back: the top and bottom boards run over the sides; one two-drawer insert, 33 cm, steel knobs
       const m = timber(tone), d = 0.39, z0 = Z - 0.415, zc = Z - 0.2075, E = 0.04, p = 0.35; // p: from one cube to the next
-      const plank = (w, h, q, along, x, y, z) => mesh(grain(box(w, h, q), ['x', 'y', 'z'].filter(a => a !== along), along, 0.5, 2, rnd()), m, x, y, z, g);
-      for (const z of [z0 + E / 2, Z - E / 2]) plank(d, 1.385, E, 'y', X - d / 2, 0.7325, z);
-      for (const y of [0.02, 1.445]) plank(d, E, 0.415, 'z', X - d / 2, y, zc); for (const i of [1, 2, 3]) plank(d, 0.015, 0.335, 'z', X - d / 2, E + i * p - 0.0075, zc);
-      B(0.36, 0.33, 0.33, blk, X - d + 0.2, E + 2 * p + 0.1675, zc); for (const i of [0, 1]) { const y = E + 2 * p + 0.084 + i * 0.167; plank(0.014, 0.163, 0.33, 'z', X - d + 0.012, y, zc); mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.02, 24), std('#c9ccd0', { metalness: 0.8, roughness: 0.3 }), X - d - 0.005, y, zc, g).rotation.z = Math.PI / 2; }
-      ['#1d1e20', '#8a5a3c', '#1d1e20', '#d9d4c8'].forEach((c, i) => { // four 8 cm binders, spine label and finger ring
-        const z = z0 + E + 0.045 + i * 0.081, x = X - d + 0.02; B(0.285, 0.318, 0.077, std(c, { roughness: 0.7 }), x + 0.1425, E + 0.159, z); B(0.002, 0.12, 0.05, paper, x - 0.0005, E + 0.215, z);
-        mesh(new THREE.TorusGeometry(0.011, 0.002, 10, 28), std('#b9bcc0', { metalness: 0.9, roughness: 0.25 }), x - 0.0005, E + 0.06, z, g).rotation.y = Math.PI / 2;
-      });
-      for (let i = 0, z = z0 + E + 0.008; i < 16; i++) { const t = 0.009 + rnd() * 0.005, big = i % 3 === 0, w = big ? 0.24 : 0.21, h = big ? 0.32 : 0.297; B(w, h, t, std(COL[i % 7], { roughness: 0.75 }), X - d + 0.025 + w / 2, E + p + h / 2, z + t / 2); z += t + 0.0015; } // notebooks, 24 × 32 and A4
-      const y = E + 3 * p, glass = c => std(c, { transparent: true, opacity: 0.8, roughness: 0.08 }), gold = std('#b08d57', { metalness: 0.85, roughness: 0.25 });
-      for (const [dz, dx, w, h, c, cap] of [[-0.11, 0.09, 0.06, 0.085, '#c98a3c', blk], [-0.025, 0.12, 0.05, 0.11, '#23262b', gold], [0.05, 0.08, 0.055, 0.075, '#9fb4bf', blk], [0.12, 0.13, 0.045, 0.1, '#7a4a2a', gold]]) { mesh(rbox(0.032, h, w, 0.005), glass(c), X - d + dx, y + h / 2, zc + dz, g); mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.03, 24), cap, X - d + dx, y + h + 0.015, zc + dz, g); } // perfumes
+      for (const z of [z0 + E / 2, Z - E / 2]) plank(m, d, 1.385, E, 'y', X - d / 2, 0.7325, z);
+      for (const y of [0.02, 1.445]) plank(m, d, E, 0.415, 'z', X - d / 2, y, zc); for (const i of [1, 2, 3]) plank(m, d, 0.015, 0.335, 'z', X - d / 2, E + i * p - 0.0075, zc);
+      B(0.36, 0.33, 0.33, blk, X - d + 0.2, E + 2 * p + 0.1675, zc); for (const i of [0, 1]) { const y = E + 2 * p + 0.084 + i * 0.167; plank(m, 0.014, 0.163, 0.33, 'z', X - d + 0.012, y, zc); mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.02, 24), std('#c9ccd0', { metalness: 0.8, roughness: 0.3 }), X - d - 0.005, y, zc, g).rotation.z = Math.PI / 2; }
+      fill(z0 + E, zc, d, E, E + p, E + 3 * p);
     },
-    () => V[6]('k#3a3837'), // the same KALLAX in black-brown
+    () => V[7]('k#3a3837'), // the same KALLAX in black-brown
     () => { // FJÄLLBO 51 × 36 × 136: black metal, curved corner plates, stained pine top
       const d = 0.36, z0 = Z - 0.51, zc = Z - 0.255, s = new THREE.Shape(); s.lineTo(0.08, 0); s.quadraticCurveTo(0.012, -0.012, 0, -0.08); s.closePath(); const plate = new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: false });
       for (const x of [X - 0.0125, X - d + 0.0125]) for (const z of [z0 + 0.0125, Z - 0.0125]) B(0.025, 1.34, 0.025, blk, x, 0.67, z);
@@ -1112,13 +1125,14 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
       books(q + 0.008, z0 + 0.04, 16, d, 0.23); stack(0.923, z0 + 0.16, d); pot(0.923, Z - 0.14, d); books(1.183, z0 + 0.06, 12, d, 0.22);
     },
   ];
-  const INFO = [ // name, note, product pages (prices and stock seen on 26 to 30 Dec 2026), true when it only fits, or only opens, beside the 100 desk
+  const INFO = [ // name, note, product pages (prices and stock seen on 26 to 31 Dec 2026), true when it only fits, or only opens, beside the 100 desk
     ['String Pocket', 'Vrai placage noyer et acier noir. 60 × 15 cm, 50 cm de haut, 25 kg par planche. Mur à percer.', [['String Pocket noyer / noir', '165,84 €', 'https://www.nordicnest.fr/marques-de-design/string/etagere-string-pocket-noyer-noir/']]],
     ['Colonne EKET', 'Trois cubes de 35 cm au mur, 105 cm de haut : une niche, deux tiroirs, une vitrine. La prise reste accessible. Mur à percer.', [['Cube 2 tiroirs', '55 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-a-2-tiroirs-brun-motif-noyer-s89581175/'], ['Cube ouvert', '29,99 €', 'https://www.ikea.com/fr/fr/p/eket-etagere-murale-brun-motif-noyer-s99490274/'], ['Cube vitré', '44,99 €', 'https://www.ikea.com/fr/fr/p/eket-element-mural-porte-vitree-brun-motif-noyer-s79533019/']]],
     ['Vitrine MOSSJÖN', 'Métal anthracite et verre strié, 36 × 18 × 102 cm. Montre un peu, protège de la poussière. Mur à percer.', [['Vitrine murale MOSSJÖN', '79,99 €', 'https://www.ikea.com/fr/fr/p/mossjoen-element-mural-tablettes-pte-vitree-anthracite-60567778/']]],
     ['Meuble fermé BESTÅ', 'Brun-noir, 60 × 22 × 64 cm. Pousse la porte pour ouvrir. Cache tout. Mur à percer.', [['Meuble mural BESTÅ', '60 €', 'https://www.ikea.com/fr/fr/p/besta-combinaison-rangement-murale-brun-noir-lappviken-brun-noir-s49429665/']]],
     ['Panneau SKÅDIS', 'Noir, 56 × 56 cm, vendu avec 3 boîtes et 5 crochets : câbles, stylos, manettes. Mur à percer.', [['Panneau SKÅDIS complet', '24,50 €', 'https://www.ikea.com/fr/fr/p/skadis-panneau-perfore-combinaison-noir-s09546505/']]],
     ['Tablettes MOSSLANDA', 'Noires, 55 × 12 cm : les livres et mangas se voient de face. Mur à percer.', [['Tablette 55 cm (3 en tout)', '5,99 €', 'https://www.ikea.com/fr/fr/p/mosslanda-tablette-pour-photos-noir-20291767/']]],
+    ['Étagère ELIO', 'De BUT, celle de ta photo. Seulement avec le bureau de 100. 44 × 36 × 109 cm, effet châtaignier. Niches de 39, 33 et 25 cm de haut (mesurées sur ta photo) : classeurs, cahiers, parfums et soins. Pas de tiroir. Le fond cache la prise. À fixer au mur.', [['Demi-bibliothèque ELIO 110 cm', '119,99 €', 'https://www.but.fr/produits/3483601192928/Demi-bibliotheque-H-110-cm-ELIO-imitation-chataignier.html']], true],
     ['Colonne KALLAX', 'Seulement avec le bureau de 100. 41,5 × 39 × 146,5 cm, brun motif noyer. De bas en haut : classeurs, cahiers, câbles et soins dans les tiroirs, parfums. Sans fond : la prise reste accessible. À fixer au mur.', [['Étagère KALLAX', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-motif-noyer-80653322/'], ['Bloc 2 tiroirs', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-motif-noyer-40653319/']], true],
     ['KALLAX brun noir', 'La même en plus foncé : même taille, même prix, presque noire. Seulement avec le bureau de 100. À fixer au mur.', [['Étagère KALLAX brun noir', '49,99 €', 'https://www.ikea.com/fr/fr/p/kallax-etagere-brun-noir-40275846/'], ['Bloc 2 tiroirs brun noir', '25 €', 'https://www.ikea.com/fr/fr/p/kallax-bloc-2-tiroirs-brun-noir-90286649/']], true],
     ['Métal FJÄLLBO', 'Seulement avec le bureau de 100. 51 × 36 × 136 cm, métal noir et dessus en bois. À fixer au mur.', [['Étagère FJÄLLBO', '59,99 €', 'https://www.ikea.com/fr/fr/p/fjaellbo-etagere-noir-70342199/']], true],
@@ -1142,8 +1156,8 @@ const setDesk = s => { small = s; for (const [o, k, a, b] of SMALL) o[k] = s ? b
   $('prev').addEventListener('click', () => { show(cur - 1); look(); });
   $('next').addEventListener('click', () => { show(cur + 1); look(); });
   $('sname').addEventListener('click', look);
-  $('size').addEventListener('click', () => { select(null); setDesk(!small); show(small ? 6 : INFO[cur][3] ? 0 : cur); }); // back to 100: back to the listed KALLAX
-  show(6); // the user's pick: KALLAX, with the 100 desk
+  $('size').addEventListener('click', () => { select(null); setDesk(!small); show(small ? 6 : INFO[cur][3] ? 0 : cur); }); // back to 100: back to the listed ELIO
+  show(6); // the listed one: ELIO, with the 100 desk
 }
 
 const [p0, t0] = view('ensemble');
